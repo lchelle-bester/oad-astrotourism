@@ -216,6 +216,17 @@ function formatFigure(figure) {
   return `${(figure.prefix || '').trim()}${number}${(figure.suffix || '').trim()}`
 }
 
+// The three results. Each item reads as one sentence, number first, then the tag
+// and place (the CSS shows the tag above the sentence). The dot between tag and
+// place is hidden from screen readers, which hear a comma instead.
+function renderImpactResults(results) {
+  return results.map((result) => `
+          <li class="proof__result">
+            <p class="proof__result-text"><span class="proof__result-number">${escapeHtml(formatFigure(result))}</span> <span class="proof__result-label">${escapeHtml(result.label.trim())}</span></p>
+            <p class="proof__result-tag">${escapeHtml(result.tag.trim())}<span aria-hidden="true"> · </span><span class="visually-hidden">, </span>${escapeHtml(result.place.trim())}</p>
+          </li>`).join('')
+}
+
 // NEWS AND UPDATES (docs/news/news-design.md)
 // The three newest published posts. Their photos are downloaded at build time,
 // like the pillar photos, wide (15 by 8) for the desktop cards and the first
@@ -674,16 +685,17 @@ async function main() {
   const pillarPhotos = await fetchPillarPhotos(pillarsSection.pillars)
   pillarsSection.cards = renderPillarCards(pillarsSection.pillars, pillarPhotos.photos)
 
-  // Proof: one headline figure and a button (the three results were removed on 29 Nov 2026).
+  // Proof: one headline figure and exactly three results (Sanity enforces this).
   // The source fields are records for editors, so they are not fetched.
   const impactSection = await sanityQuery(
     '*[_id == "impactSection"][0]{eyebrow, heading, headline{prefix, value, suffix, label}, ' +
-      'button{label, page, url}}',
+      'results[]{prefix, value, suffix, label, tag, place}, button{label, page, url}}',
   )
-  if (!impactSection || !impactSection.headline) {
-    throw new Error('"Impact (proof)" needs a published headline figure. Check it in the Studio.')
+  if (!impactSection || !impactSection.headline || !Array.isArray(impactSection.results) || impactSection.results.length !== 3) {
+    throw new Error('"Impact (proof)" needs a headline figure and exactly three published results. Check it in the Studio.')
   }
   impactSection.headlineNumber = formatFigure(impactSection.headline)
+  impactSection.results = renderImpactResults(impactSection.results)
   const buttonHref = impactSection.button?.page || impactSection.button?.url
   if (!/^(\/|https?:\/\/)/.test(buttonHref || '')) {
     throw new Error('"Impact (proof)": the button needs a page or a web address.')

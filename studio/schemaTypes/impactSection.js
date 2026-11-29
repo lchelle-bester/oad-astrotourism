@@ -2,7 +2,7 @@ import {defineField, defineType} from 'sanity'
 import {sitePages} from './sitePages.mjs'
 
 // "Proof": the teal band after the four pillars (design in docs/proof/).
-// One headline figure and a link to the full outcomes. (It had three results too, removed on 29 Nov 2026.)
+// One headline figure, exactly three results and a link to the full outcomes.
 // There is only one, so it is a single document.
 export const impactSection = defineType({
   name: 'impactSection',
@@ -32,6 +32,17 @@ export const impactSection = defineType({
       type: 'impactFigure',
       description: 'The one big number on the left.',
       validation: (Rule) => Rule.required().error('Add the headline figure.'),
+    }),
+    defineField({
+      name: 'results',
+      title: 'Results',
+      type: 'array',
+      description: 'Exactly three, each led by one number. Drag to reorder.',
+      of: [{type: 'impactResult'}],
+      validation: (Rule) => [
+        Rule.required().error('Add the three results.'),
+        Rule.length(3).error('The design has room for exactly three results.'),
+      ],
     }),
     defineField({
       name: 'button',

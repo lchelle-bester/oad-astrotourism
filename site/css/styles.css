@@ -2113,6 +2113,60 @@ h3 {
   margin-top: 1.75rem;
 }
 
+.proof__results {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgb(255 255 255 / 0.22);
+}
+
+/* Each result: the number with its tag beside it on one line, the sentence
+   underneath at full width. The paragraph around the number and sentence steps
+   aside (display: contents) so both can sit in the grid; the reading order is
+   unchanged. */
+.proof__result {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "number tag"
+    "label label";
+  column-gap: 0.875rem;
+  row-gap: 0.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.22);
+}
+
+.proof__result-text {
+  display: contents;
+}
+
+.proof__result-number {
+  grid-area: number;
+  align-self: baseline;
+  font-family: var(--font-heading);
+  font-size: 2.25rem; /* 44px before 30 Oct 2026 */
+  font-weight: 600;
+  line-height: 1;
+}
+
+.proof__result-tag {
+  grid-area: tag;
+  align-self: baseline;
+  margin: 0;
+  color: var(--color-accent-soft);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.proof__result-label {
+  grid-area: label;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
 /* Desktop: two columns, sized from the 1440 design. --px is one design pixel
    (the band's width / 1440, up to 1920 wide). The small text never drops below
    a readable size. From 920px, the same switch as the pillars (decided 29 Oct
@@ -2125,69 +2179,59 @@ h3 {
     --ridge-bottom-image: url("/assets/images/proof/ridge-bottom-desktop.svg");
   }
 
-  /* Reformatted twice on 29 Nov 2026 (L'chelle), after the three results were removed. First a split with the
-     figure far on the right (rejected: too big, and it did not read right). Now one flow: the label and the
-     heading on top, then one row that reads left to right: the figure, its sentence beside it, and the
-     button at the far end. The paragraph around the label, heading and figure steps aside (display:
-     contents) so each can sit in the grid; the reading order in the HTML (label, heading, figure, button)
-     is unchanged. */
+  /* Left column: the heading and headline figure, with the button under them.
+     Right column: the results, centred against the left column's height. */
   .proof__inner {
     --px: calc(min(100vw, 1920px) / 1440);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: calc(560 * var(--px)) 1fr;
     grid-template-areas:
-      "eyebrow eyebrow"
-      "heading heading"
-      "headline button";
-    align-content: center;
-    column-gap: calc(64 * var(--px));
+      "main results"
+      "button results";
+    column-gap: calc(76 * var(--px));
     /* Made less tall on 30 Oct 2026 (top 140 and bottom 28 before) */
-    padding: calc(96 * var(--px)) var(--gutter) calc(8 * var(--px) + var(--ridge-bottom));
+    padding: calc(104 * var(--px)) var(--gutter) calc(8 * var(--px) + var(--ridge-bottom));
   }
 
   .proof__main {
-    display: contents;
+    grid-area: main;
+  }
+
+  .proof__results {
+    grid-area: results;
+    align-self: center;
+    margin: 0;
+  }
+
+  .proof__button {
+    grid-area: button;
+    justify-self: start;
+    align-self: start;
   }
 
   .proof__eyebrow {
-    grid-area: eyebrow;
     font-size: max(0.75rem, 14 * var(--px));
     line-height: 1.4;
   }
 
   .proof__heading {
-    grid-area: heading;
     margin-top: calc(10 * var(--px));
     font-size: max(1.625rem, 34 * var(--px)); /* 40 before 30 Oct 2026 */
     line-height: 1.12;
   }
 
-  /* The figure and its sentence side by side, the sentence level with the foot of the figure */
   .proof__headline {
-    grid-area: headline;
-    display: flex;
-    align-items: flex-end;
-    gap: calc(28 * var(--px));
-    margin-top: calc(40 * var(--px));
+    margin-top: calc(36 * var(--px));
   }
 
   .proof__headline-number {
-    flex: none;
-    font-size: calc(76 * var(--px)); /* 92 before 29 Nov 2026 */
+    font-size: calc(92 * var(--px)); /* 112 before 30 Oct 2026 */
   }
 
   .proof__headline-label {
-    max-width: max(15rem, calc(300 * var(--px)));
-    margin: 0 0 calc(10 * var(--px));
+    margin-top: calc(18 * var(--px));
     font-size: max(1rem, 18 * var(--px)); /* 21 before 30 Oct 2026 */
-    line-height: 1.4;
-  }
-
-  .proof__button {
-    grid-area: button;
-    justify-self: end;
-    align-self: end;
-    margin-bottom: calc(8 * var(--px));
+    line-height: 1.45;
   }
 
   /* Same size as the news button (15px text, 36px circle at 1440), changed 30 Oct 2026 */
@@ -2197,6 +2241,39 @@ h3 {
     gap: calc(14 * var(--bpx));
     padding: calc(6 * var(--bpx)) calc(6 * var(--bpx)) calc(6 * var(--bpx)) calc(22 * var(--bpx));
     font-size: max(0.9375rem, 15 * var(--bpx));
+  }
+
+  /* Each result: the number in its own column, the tag above the sentence beside
+     it. The paragraph around the number and sentence steps aside (display:
+     contents) so both can sit in the grid; the reading order is unchanged. */
+  .proof__result {
+    grid-template-columns: calc(84 * var(--px)) 1fr; /* 132 before 30 Oct 2026, narrower for the smaller numbers */
+    grid-template-areas:
+      "number tag"
+      "number label";
+    column-gap: calc(28 * var(--px));
+    row-gap: 0;
+    padding: calc(18 * var(--px)) 0; /* 24 before 30 Oct 2026 */
+  }
+
+  .proof__result-number {
+    align-self: center;
+    font-size: calc(60 * var(--px)); /* 76 before 30 Oct 2026 */
+  }
+
+  .proof__result-tag {
+    align-self: end;
+    margin-bottom: calc(6 * var(--px));
+    font-size: max(0.75rem, 12 * var(--px));
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+  }
+
+  .proof__result-label {
+    grid-area: label;
+    align-self: start;
+    font-size: max(1rem, 18 * var(--px)); /* 22 before 30 Oct 2026 */
+    line-height: 1.35;
   }
 }
 
