@@ -2132,6 +2132,14 @@ h3 {
   border-top: 1px solid rgb(255 255 255 / 0.22);
 }
 
+/* Phones (below 920px) do not show the three results (L'chelle, 29 Nov 2026): the band is the heading, the
+   headline figure and the button. Desktop still shows them. */
+@media not all and (min-width: 57.5em) {
+  .proof__results {
+    display: none;
+  }
+}
+
 /* Each result: the number with its tag beside it on one line, the sentence
    underneath at full width. The paragraph around the number and sentence steps
    aside (display: contents) so both can sit in the grid; the reading order is
@@ -5980,6 +5988,9 @@ a.news-pager__link:focus-visible {
   font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
+  /* Never squeezed by a long title beside it: on a phone "Show" wrapped into "Sho / w" (fixed 29 Nov 2026) */
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .toc-fold[hidden] {
@@ -6808,7 +6819,7 @@ a.news-pager__link:focus-visible {
 
 .impact-chapter--1 .impact-chapter__img {
   aspect-ratio: 4 / 3;
-  border-radius: 0.5rem;
+  border-radius: 0.125rem; /* 2px, was 8px: less rounded on phones (L'chelle, 29 Nov 2026) */
 }
 
 /* Chapter 3: no photo on a phone (the phone mock-up has none, and the photo is never downloaded there) */
@@ -6869,7 +6880,7 @@ a.news-pager__link:focus-visible {
   .impact-chapter--2 .impact-chapter__img {
     height: auto;
     aspect-ratio: 4 / 3;
-    border-radius: 0.5rem;
+    border-radius: 0.125rem; /* 2px, was 8px (L'chelle, 29 Nov 2026) */
   }
 
   .impact-chapter--2 .impact-chapter__caption {
