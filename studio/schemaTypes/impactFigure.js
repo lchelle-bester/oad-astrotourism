@@ -102,35 +102,3 @@ export const impactFigure = defineType({
   preview,
 })
 
-// A result in the list: a figure plus the small line above its sentence,
-// shown as "TOURISM · MALAYSIA"
-export const impactResult = defineType({
-  name: 'impactResult',
-  title: 'Result',
-  type: 'object',
-  fields: [
-    ...figureFields,
-    defineField({
-      name: 'tag',
-      title: 'Tag',
-      type: 'string',
-      description: 'Who or what changed, for example "Tourism" or "Local government".',
-      validation: (Rule) => [
-        Rule.required().error('Add the tag.'),
-        Rule.max(20).warning('Keep the tag short.'),
-      ],
-    }),
-    defineField({
-      name: 'place',
-      title: 'Place',
-      type: 'string',
-      description: 'Where, for example "Malaysia".',
-      validation: (Rule) => [
-        Rule.required().error('Add the place.'),
-        Rule.max(20).warning('Keep the place short.'),
-      ],
-    }),
-    ...sourceFields,
-  ],
-  preview,
-})

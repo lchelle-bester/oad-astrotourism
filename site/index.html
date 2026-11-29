@@ -155,7 +155,8 @@
 
     <!-- Proof: what OAD-funded projects have achieved (design in docs/proof/proof-design.md).
          All words and numbers come from Sanity, with the real final numbers written here,
-         so nobody ever sees or hears a half-counted figure. -->
+         so nobody ever sees or hears a half-counted figure. The three results (7, 37, 3) were removed
+         on 29 Nov 2026 (L'chelle): the band is the heading, the headline figure and the button. -->
     <section class="proof" aria-labelledby="proof-heading">
       <div class="proof__inner">
         <div class="proof__main">
@@ -163,9 +164,6 @@
           <h2 id="proof-heading" class="proof__heading">{{impactSection.heading}}</h2>
           <p class="proof__headline"><span class="proof__headline-number">{{impactSection.headlineNumber}}</span> <span class="proof__headline-label">{{impactSection.headline.label}}</span></p>
         </div>
-        <ul class="proof__results">{{{impactSection.results}}}
-        </ul>
-        <!-- After the results, as on phones; the desktop grid places it under the headline -->
         <a class="pill-button proof__button" href="{{impactSection.buttonHref}}">{{impactSection.button.label}} <span class="pill-button__icon" aria-hidden="true">&rarr;</span></a>
       </div>
     </section>
