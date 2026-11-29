@@ -279,9 +279,9 @@ function renderHero(s, page, h) {
         return []
       }
       const swatch = s.continents.find((k) => k.value === c.continent).swatch
-      // 8px plus a part that grows with the square root of the count: with 14 answers the biggest dot is 62px, one
-      // answer is 22px (it was 27px until 29 Nov 2026, L'chelle: "a bit smaller")
-      const d = Math.round(8 + 54 * Math.sqrt(c.count / max))
+      // 7px plus a part that grows with the square root of the count: with 14 answers the biggest dot is 53px, one
+      // answer is 19px (all dots about 15% smaller on 29 Nov 2026, L'chelle; one answer was 27px, then 22px)
+      const d = Math.round(7 + 46 * Math.sqrt(c.count / max))
       // The words shown on hover (main.js), for example "India: 14 initiatives"
       const label = `${c.name}: ${c.count} ${plural(c.count, 'initiative')}`
       return [`<span class="survey-map__dot" data-s="${swatch}" style="left: ${at.x}%; top: ${y.toFixed(2)}%; --d: ${d}" data-label="${h.escapeHtml(label)}"></span>`]
