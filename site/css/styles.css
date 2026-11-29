@@ -2125,21 +2125,41 @@ h3 {
     --ridge-bottom-image: url("/assets/images/proof/ridge-bottom-desktop.svg");
   }
 
-  /* The heading and headline figure, with the button under them, in one column on the left (the three
-     results on the right were removed on 29 Nov 2026) */
+  /* Reformatted on 29 Nov 2026 (L'chelle), after the three results on the right were removed: the label,
+     heading and button are in a column on the left, the headline figure is on the right, centred against
+     them, so the band is balanced without centring everything. The paragraph around the label, heading and
+     figure steps aside (display: contents) so each can sit in the grid; the reading order in the HTML (label,
+     heading, figure, button) is unchanged. */
   .proof__inner {
     --px: calc(min(100vw, 1920px) / 1440);
     display: grid;
     grid-template-columns: calc(560 * var(--px)) 1fr;
     grid-template-areas:
-      "main ."
-      "button .";
+      "eyebrow headline"
+      "heading headline"
+      "button headline";
+    grid-template-rows: auto auto auto;
+    align-content: center;
+    column-gap: calc(76 * var(--px));
     /* Made less tall on 30 Oct 2026 (top 140 and bottom 28 before) */
     padding: calc(104 * var(--px)) var(--gutter) calc(8 * var(--px) + var(--ridge-bottom));
   }
 
   .proof__main {
-    grid-area: main;
+    display: contents;
+  }
+
+  .proof__eyebrow {
+    grid-area: eyebrow;
+    font-size: max(0.75rem, 14 * var(--px));
+    line-height: 1.4;
+  }
+
+  .proof__heading {
+    grid-area: heading;
+    margin-top: calc(10 * var(--px));
+    font-size: max(1.625rem, 34 * var(--px)); /* 40 before 30 Oct 2026 */
+    line-height: 1.12;
   }
 
   .proof__button {
@@ -2148,23 +2168,14 @@ h3 {
     align-self: start;
   }
 
-  .proof__eyebrow {
-    font-size: max(0.75rem, 14 * var(--px));
-    line-height: 1.4;
-  }
-
-  .proof__heading {
-    margin-top: calc(10 * var(--px));
-    font-size: max(1.625rem, 34 * var(--px)); /* 40 before 30 Oct 2026 */
-    line-height: 1.12;
-  }
-
   .proof__headline {
-    margin-top: calc(36 * var(--px));
+    grid-area: headline;
+    align-self: center;
+    margin-top: 0;
   }
 
   .proof__headline-number {
-    font-size: calc(92 * var(--px)); /* 112 before 30 Oct 2026 */
+    font-size: calc(104 * var(--px)); /* 92 before 29 Nov 2026, now there is room beside the heading */
   }
 
   .proof__headline-label {
