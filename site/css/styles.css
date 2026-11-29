@@ -2125,24 +2125,24 @@ h3 {
     --ridge-bottom-image: url("/assets/images/proof/ridge-bottom-desktop.svg");
   }
 
-  /* Reformatted on 29 Nov 2026 (L'chelle), after the three results on the right were removed: the label,
-     heading and button are in a column on the left, the headline figure is on the right, centred against
-     them, so the band is balanced without centring everything. The paragraph around the label, heading and
-     figure steps aside (display: contents) so each can sit in the grid; the reading order in the HTML (label,
-     heading, figure, button) is unchanged. */
+  /* Reformatted twice on 29 Nov 2026 (L'chelle), after the three results were removed. First a split with the
+     figure far on the right (rejected: too big, and it did not read right). Now one flow: the label and the
+     heading on top, then one row that reads left to right: the figure, its sentence beside it, and the
+     button at the far end. The paragraph around the label, heading and figure steps aside (display:
+     contents) so each can sit in the grid; the reading order in the HTML (label, heading, figure, button)
+     is unchanged. */
   .proof__inner {
     --px: calc(min(100vw, 1920px) / 1440);
     display: grid;
-    grid-template-columns: calc(560 * var(--px)) 1fr;
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      "eyebrow headline"
-      "heading headline"
-      "button headline";
-    grid-template-rows: auto auto auto;
+      "eyebrow eyebrow"
+      "heading heading"
+      "headline button";
     align-content: center;
-    column-gap: calc(76 * var(--px));
+    column-gap: calc(64 * var(--px));
     /* Made less tall on 30 Oct 2026 (top 140 and bottom 28 before) */
-    padding: calc(104 * var(--px)) var(--gutter) calc(8 * var(--px) + var(--ridge-bottom));
+    padding: calc(96 * var(--px)) var(--gutter) calc(8 * var(--px) + var(--ridge-bottom));
   }
 
   .proof__main {
@@ -2162,26 +2162,32 @@ h3 {
     line-height: 1.12;
   }
 
-  .proof__button {
-    grid-area: button;
-    justify-self: start;
-    align-self: start;
-  }
-
+  /* The figure and its sentence side by side, the sentence level with the foot of the figure */
   .proof__headline {
     grid-area: headline;
-    align-self: center;
-    margin-top: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: calc(28 * var(--px));
+    margin-top: calc(40 * var(--px));
   }
 
   .proof__headline-number {
-    font-size: calc(104 * var(--px)); /* 92 before 29 Nov 2026, now there is room beside the heading */
+    flex: none;
+    font-size: calc(76 * var(--px)); /* 92 before 29 Nov 2026 */
   }
 
   .proof__headline-label {
-    margin-top: calc(18 * var(--px));
+    max-width: max(15rem, calc(300 * var(--px)));
+    margin: 0 0 calc(10 * var(--px));
     font-size: max(1rem, 18 * var(--px)); /* 21 before 30 Oct 2026 */
-    line-height: 1.45;
+    line-height: 1.4;
+  }
+
+  .proof__button {
+    grid-area: button;
+    justify-self: end;
+    align-self: end;
+    margin-bottom: calc(8 * var(--px));
   }
 
   /* Same size as the news button (15px text, 36px circle at 1440), changed 30 Oct 2026 */
