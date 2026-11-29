@@ -8984,11 +8984,13 @@ a.news-pager__link:focus-visible {
     grid-column: 1 / -1;
   }
 
-  /* Smaller than the full width (28 Nov 2026, L'chelle: "the map is too big on desktop"): at most 58rem
-     (928px) wide, so about 460px tall like the mock-up, centred */
+  /* Smaller than the full width (28 Nov 2026, L'chelle: "the map is too big on desktop"): 58rem (928px) wide,
+     then a little bigger again on 29 Nov 2026 (L'chelle): at most 66rem (1056px) wide, about 520px tall,
+     centred. The dots keep their size: they reach full size at a map 880px wide, so a wider map does not
+     make them bigger. */
   .survey-map {
     width: 100%;
-    max-width: 58rem;
+    max-width: 66rem;
     margin: 3rem auto 0;
   }
 
