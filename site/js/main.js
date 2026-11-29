@@ -1162,3 +1162,43 @@ document.querySelectorAll('.survey-donut').forEach((ring) => {
     })
   })
 })
+
+
+// THE GLOBAL SURVEY REPORT PAGE: the label on the map
+// Pointing at a dot shows the country and the number of initiatives (from data-label) just above it
+// (L'chelle, 29 Nov 2026). A tap does the same on a touch screen, and a tap anywhere else hides it. The
+// country list below the map has the same facts for keyboards and screen readers, so the label is
+// hidden from them.
+
+const surveyMap = document.querySelector('.survey-map__frame')
+if (surveyMap) {
+  const mapTip = surveyMap.querySelector('.survey-map__tip')
+
+  function showMapTip(dot) {
+    const frame = surveyMap.getBoundingClientRect()
+    const box = dot.getBoundingClientRect()
+    mapTip.textContent = dot.dataset.label
+    mapTip.hidden = false
+    // above the middle of the dot, kept inside the map's edges
+    const half = mapTip.offsetWidth / 2
+    const middle = box.left + box.width / 2 - frame.left
+    mapTip.style.left = `${Math.min(Math.max(middle, half), frame.width - half)}px`
+    mapTip.style.top = `${box.top - frame.top}px`
+  }
+
+  surveyMap.addEventListener('pointerover', (event) => {
+    const dot = event.target.closest('.survey-map__dot')
+    if (dot && event.pointerType === 'mouse') showMapTip(dot)
+  })
+  surveyMap.addEventListener('pointerout', (event) => {
+    if (event.target.closest('.survey-map__dot') && event.pointerType === 'mouse') mapTip.hidden = true
+  })
+  surveyMap.addEventListener('click', (event) => {
+    const dot = event.target.closest('.survey-map__dot')
+    if (dot) showMapTip(dot)
+    else mapTip.hidden = true
+  })
+  document.addEventListener('click', (event) => {
+    if (!surveyMap.contains(event.target)) mapTip.hidden = true
+  })
+}

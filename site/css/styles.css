@@ -8501,6 +8501,42 @@ a.news-pager__link:focus-visible {
   outline: 1.5px solid var(--color-night);
 }
 
+/* A bigger area to point at than the dot itself, because the small dots are only a few pixels wide on a phone */
+.survey-map__dot::before {
+  content: "";
+  position: absolute;
+  inset: -0.2rem;
+  border-radius: 50%;
+}
+
+@media (hover: hover) {
+  .survey-map__dot:hover {
+    z-index: 1;
+    outline: 2px solid var(--white);
+  }
+}
+
+/* The label over a hovered or tapped dot (main.js): the country and the number of initiatives */
+.survey-map__tip {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  padding: 0.3125rem 0.625rem;
+  border-radius: 0.25rem;
+  background: var(--white);
+  color: var(--color-night);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  translate: -50% calc(-100% - 0.5rem);
+}
+
+.survey-map__tip[hidden] {
+  display: none;
+}
+
 @container (min-width: 480px) {
   .survey-map__dot { --k: 0.62; }
 }

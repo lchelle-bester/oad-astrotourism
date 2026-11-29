@@ -279,9 +279,12 @@ function renderHero(s, page, h) {
         return []
       }
       const swatch = s.continents.find((k) => k.value === c.continent).swatch
-      const d = Math.round(14 + 48 * Math.sqrt(c.count / max))
-      const title = `${c.name}: ${c.count} ${plural(c.count, 'answer')}`
-      return [`<span class="survey-map__dot" data-s="${swatch}" style="left: ${at.x}%; top: ${y.toFixed(2)}%; --d: ${d}" title="${h.escapeHtml(title)}"></span>`]
+      // 8px plus a part that grows with the square root of the count: with 14 answers the biggest dot is 62px, one
+      // answer is 22px (it was 27px until 29 Nov 2026, L'chelle: "a bit smaller")
+      const d = Math.round(8 + 54 * Math.sqrt(c.count / max))
+      // The words shown on hover (main.js), for example "India: 14 initiatives"
+      const label = `${c.name}: ${c.count} ${plural(c.count, 'initiative')}`
+      return [`<span class="survey-map__dot" data-s="${swatch}" style="left: ${at.x}%; top: ${y.toFixed(2)}%; --d: ${d}" data-label="${h.escapeHtml(label)}"></span>`]
     })
     .join('\n          ')
 
@@ -302,6 +305,7 @@ function renderHero(s, page, h) {
         <div class="survey-map__frame" role="img" aria-label="A world map with a dot in each country that answered. The dot is bigger where more initiatives answered, and coloured by continent. The countries and their numbers are listed below.">
           <div class="survey-map__land" aria-hidden="true"></div>
           ${dots}
+          <p class="survey-map__tip" aria-hidden="true" hidden></p>
         </div>
         <figcaption class="visually-hidden">Where the answers came from</figcaption>
       </figure>
