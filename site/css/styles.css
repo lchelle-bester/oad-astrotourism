@@ -7842,10 +7842,10 @@ a.news-pager__link:focus-visible {
     linear-gradient(var(--color-night), var(--color-night)) left bottom / 100% var(--ridge-bottom) no-repeat;
 }
 
+/* No lines between the outcomes (L'chelle, 1 Dec 2026) */
 .course-outcomes {
   margin: 1.25rem 0 0;
   padding: 0;
-  border-top: 1px solid var(--course-line);
   counter-reset: outcome;
   list-style: none;
 }
@@ -7853,7 +7853,6 @@ a.news-pager__link:focus-visible {
 .course-outcome {
   position: relative;
   padding: 0.875rem 0 0.875rem 2.5rem;
-  border-bottom: 1px solid var(--course-line);
   font-size: 1.0625rem;
   line-height: 1.45;
   counter-increment: outcome;
