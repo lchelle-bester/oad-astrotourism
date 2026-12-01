@@ -12,6 +12,7 @@ const {loadTheory, renderTheoryPage} = require('./theory')
 const {loadImpact, renderImpactPage} = require('./impact')
 const {loadCourse, renderCoursePage} = require('./course')
 const {loadSurvey, renderSurveyPage} = require('./survey')
+const {loadCommunity, renderCommunityPage} = require('./community')
 
 const ROOT = path.join(__dirname, '..')
 const SITE_DIR = path.join(ROOT, 'site')
@@ -241,6 +242,7 @@ const NEWS_DIR = 'assets/images/news'
 const PROJECT_DIR = 'assets/images/projects'
 const IMPACT_DIR = 'assets/images/impact'
 const COURSE_DIR = 'assets/images/course'
+const COMMUNITY_DIR = 'assets/images/community'
 // One shape: wide (15 by 8). The square shape for the phone rows was dropped on
 // 30 Oct 2026, when the photos of posts 2 and 3 were taken off phones.
 // feature (16 by 9, was 16 by 10 until 6 Nov 2026) is the big photo of the newest post
@@ -808,12 +810,23 @@ async function main() {
     }
   }
 
+  // The Community page (Phase 13): its optional photo, at its own shape (the stylesheet cuts it around the editor's
+  // hotspot). Sessions are sorted by today's date (UTC; BUILD_DATE=YYYY-MM-DD overrides it for testing). Left out,
+  // with a note, until the document is published.
+  const today = /^\d{4}-\d{2}-\d{2}$/.test(process.env.BUILD_DATE || '') ? process.env.BUILD_DATE : new Date().toISOString().slice(0, 10)
+  const community = await loadCommunity({sanityQuery, safeUrl, today})
+  const communityFiles = []
+  let communityImage = null
+  if (community && community.photo) {
+    communityImage = await fetchArticleImage(community.photo, {slug: 'community', title: 'Community page'}, communityFiles, {tag: 'hero', widths: [800, 1280, 1920, 2560], dir: COMMUNITY_DIR, native: true, quality: {webp: 78, jpg: 82}})
+  }
+
   const siteSettings = await fetchSiteSettings()
 
   const footer = renderFooter(siteSettings)
 
   // newsCurrent marks "News" in the header on the News section's pages
-  const data = {hero, caseSection, pillarsSection, impactSection, newsSection, siteSettings, footer, nav: {newsCurrent: '', projectsCurrent: '', directoryCurrent: '', theoryCurrent: '', impactCurrent: '', resourcesCurrent: '', courseCurrent: '', surveyCurrent: ''}}
+  const data = {hero, caseSection, pillarsSection, impactSection, newsSection, siteSettings, footer, nav: {newsCurrent: '', projectsCurrent: '', directoryCurrent: '', theoryCurrent: '', impactCurrent: '', resourcesCurrent: '', courseCurrent: '', surveyCurrent: '', communityCurrent: ''}}
 
   // Start from a clean dist/ and copy everything from site/ into it,
   // apart from the partials, which only exist to be inserted into pages.
@@ -851,6 +864,12 @@ async function main() {
   if (courseFiles.length) {
     fs.mkdirSync(path.join(DIST_DIR, COURSE_DIR), {recursive: true})
     for (const file of courseFiles) fs.writeFileSync(path.join(DIST_DIR, COURSE_DIR, file.name), file.data)
+  }
+
+  // The Community page photo downloaded from Sanity
+  if (communityFiles.length) {
+    fs.mkdirSync(path.join(DIST_DIR, COMMUNITY_DIR), {recursive: true})
+    for (const file of communityFiles) fs.writeFileSync(path.join(DIST_DIR, COMMUNITY_DIR, file.name), file.data)
   }
 
   // The partner logos downloaded from Sanity
@@ -959,6 +978,18 @@ async function main() {
     console.log(`Online course page: written, ${course.parts.length} parts, ${modules} modules, ${course.outcomes.length} outcomes, ${course.video ? (courseVideoStill ? 'preview video with thumbnail' : 'preview video (no thumbnail found, plain card)') : 'no preview video (block left out)'}, ${courseImage ? 'photo' : 'no photo'}`)
   } else {
     console.log('Online course page: not published in Sanity yet, so the page is not written.')
+  }
+
+  // The Community page (Phase 13)
+  if (community) {
+    const {file, page} = renderCommunityPage(community, {escapeHtml, siteUrl: SITE_URL}, {image: communityImage})
+    const communityTemplate = insertPartials(fs.readFileSync(path.join(SITE_DIR, 'templates', 'community.html'), 'utf8'))
+    const target = path.join(DIST_DIR, file)
+    fs.mkdirSync(path.dirname(target), {recursive: true})
+    fs.writeFileSync(target, renderTemplate(communityTemplate, {...data, nav: {...data.nav, resourcesCurrent: ' aria-current="true"', communityCurrent: ' aria-current="page"'}, page}))
+    console.log(`Community page: written, ${community.reasons.length} reasons, ${community.upcoming.length} upcoming and ${community.past.length} past sessions, ${communityImage ? 'photo' : 'no photo'}`)
+  } else {
+    console.log('Community page: not published in Sanity yet, so the page is not written.')
   }
 
   // The Global Survey Report page (Phase 12): counted from the survey response documents. Left out, with a note,

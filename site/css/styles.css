@@ -9160,3 +9160,589 @@ a.news-pager__link:focus-visible {
     transition: none;
   }
 }
+
+
+/* 25. THE COMMUNITY PAGE (/resources/community/, Phase 13, 1 Dec 2026; mock-ups in docs/community/).
+   Phone first; the desktop rules start at 920px (57.5em), like the other pages. Five bands: the top (night, with
+   the photo), Why join (night), Live sessions (navy), Community sessions (night) and the last band (teal).
+   Colours: white on night 17.3:1, sand on night 8.9:1, yellow on night 10.7:1, white on navy 12.5:1, yellow on navy
+   7.7:1, white on teal 8.9:1, night on yellow 10.7:1. The coloured dots beside the reasons are decoration. */
+
+.cm {
+  --cm-side: max(var(--gutter), (100% - 1312px) / 2); /* the page margin, 64px at 1440 */
+  --cm-line: rgb(255 255 255 / 0.14);
+  --cm-text: rgb(255 255 255 / 0.84);
+  --cm-dim: rgb(255 255 255 / 0.74);
+  /* A long unbroken word in any text wraps instead of widening the page */
+  overflow-wrap: anywhere;
+  background: var(--color-night);
+  color: var(--color-text);
+}
+
+.cm .cm-eyebrow {
+  margin: 0 0 0.625rem;
+  color: var(--brand-sand);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.cm .cm-eyebrow--yellow {
+  color: var(--brand-yellow);
+}
+
+.cm-heading {
+  margin: 0 0 1rem;
+  font-size: 1.875rem;
+  line-height: 1.1;
+}
+
+.cm-subheading {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.cm-prose {
+  margin: 0 0 1rem;
+  color: var(--cm-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* The Discord button: yellow, as wide as its words */
+.cm-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 3.25rem;
+  padding: 0.5rem 1.625rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-night);
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.25s ease-out;
+}
+
+.cm-button__arrow {
+  font-size: 1.125em;
+  line-height: 1;
+}
+
+@media (hover: hover) {
+  .cm-button:hover {
+    background: var(--white);
+  }
+}
+
+/* ---- THE TOP: on a phone the photo runs across the top (behind the header) and fades into the night; on desktop
+   it fills the right two thirds and fades into the night on its left ---- */
+.cm-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 7.4rem var(--cm-side) 3rem;
+}
+
+.cm-hero--photo {
+  padding-top: 0;
+}
+
+.cm-hero__photo {
+  position: relative;
+  z-index: -2; /* under the dark shade of the text column (.cm-hero--photo::before, z-index -1) */
+  margin: 0 calc(-1 * var(--cm-side)) -3.5rem;
+}
+
+.cm-hero__photo picture {
+  display: block;
+}
+
+.cm-hero__img {
+  display: block;
+  width: 100%;
+  height: clamp(18rem, 82vw, 26rem);
+  object-fit: cover;
+}
+
+/* dark at the top (under the header) and fading into the night at the bottom, where the title starts */
+.cm-hero__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(15 27 43 / 0.75) 0%, rgb(15 27 43 / 0) 30%, rgb(15 27 43 / 0) 62%, var(--color-night) 100%);
+  pointer-events: none;
+}
+
+.cm-hero__credit {
+  position: absolute;
+  right: var(--cm-side);
+  bottom: 4rem;
+  z-index: 1;
+  margin: 0;
+  /* on a small dark backing, so it can be read over any photo (as on the Impact page) */
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  background: rgb(15 27 43 / 0.88);
+  color: rgb(255 255 255 / 0.9);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.cm-hero__title {
+  margin: 0 0 1rem;
+  font-size: 2.75rem;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.cm-hero__intro {
+  margin: 0 0 1.75rem;
+  max-width: 36rem;
+  color: var(--cm-text);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+/* ---- THE SECTIONS ---- */
+.cm-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  padding: 3rem var(--cm-side);
+}
+
+/* Why join: the paragraph and the big figure, then the reasons */
+.cm-figure {
+  display: flex;
+  flex-direction: column;
+  margin: 1.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--cm-line);
+}
+
+.cm-figure__value {
+  color: var(--brand-yellow);
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.cm-figure__sentence {
+  margin-top: 0.75rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.cm-reasons {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--cm-line);
+  list-style: none;
+}
+
+.cm-reason {
+  position: relative;
+  padding: 1rem 0 1rem 1.5rem;
+  border-bottom: 1px solid var(--cm-line);
+}
+
+/* a small coloured dot before each title, in the brand colours in turn (decoration) */
+.cm-reason::before {
+  content: "";
+  position: absolute;
+  top: 1.45rem;
+  left: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--dot, var(--brand-yellow));
+}
+
+.cm-reason[data-n="2"] { --dot: var(--brand-terracotta); }
+.cm-reason[data-n="3"] { --dot: #8fa8a0; }
+.cm-reason[data-n="4"] { --dot: var(--brand-sand); }
+.cm-reason[data-n="5"] { --dot: var(--brand-yellow); }
+
+.cm-reason__title {
+  margin: 0 0 0.375rem;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.cm-reason__text {
+  margin: 0;
+  color: var(--cm-text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* ---- LIVE SESSIONS: the navy band ---- */
+.cm-live {
+  padding: 3rem var(--cm-side);
+  background: var(--brand-navy);
+}
+
+.cm-live__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.cm-live__text > :last-child {
+  margin-bottom: 0;
+}
+
+.cm-steps {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--cm-line);
+  list-style: none;
+}
+
+.cm-step {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--cm-line);
+}
+
+.cm-step__num {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--brand-yellow);
+  color: var(--color-night);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* h4s are not in the base heading rule (h1 to h3), so they take the heading font here */
+.cm-step__title,
+.cm-session__title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.cm-step__title {
+  margin: 0.25rem 0 0.375rem;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.cm-step__text {
+  margin: 0;
+  color: var(--cm-text);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+/* ---- COMMUNITY SESSIONS ---- */
+.cm-sessions__heading {
+  margin: 0;
+}
+
+.cm-upcoming {
+  margin-bottom: 1rem;
+  padding: 1.25rem 1.25rem 1.375rem;
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 0.06);
+}
+
+.cm-upcoming__meta {
+  margin: 0 0 0.375rem;
+  color: var(--brand-sand);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.cm-upcoming__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.cm-upcoming__text {
+  margin: 0;
+  color: var(--cm-dim);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.cm-upcoming .cm-session__link {
+  display: inline-block;
+  margin-top: 0.75rem;
+}
+
+.cm-past__title {
+  margin: 2rem 0 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--cm-line);
+  font-size: 1.25rem;
+}
+
+.cm-past {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-session {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--cm-line);
+}
+
+.cm-session__meta {
+  margin: 0 0 0.375rem;
+  color: var(--brand-sand);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.cm-session__title {
+  margin: 0 0 0.375rem;
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+
+.cm-session__text {
+  margin: 0;
+  color: var(--cm-dim);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.cm-session__link {
+  display: inline-block;
+  margin-top: 0.625rem;
+  color: var(--white);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.55);
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) {
+  .cm-session__link:hover {
+    color: var(--brand-yellow);
+    text-decoration-color: currentColor;
+  }
+}
+
+/* ---- THE LAST BAND: teal ---- */
+.cm-cta {
+  padding: 3rem var(--cm-side);
+  background: var(--panel-teal);
+}
+
+.cm-cta__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.cm-cta__heading {
+  margin: 0 0 0.75rem;
+  font-size: 1.875rem;
+  line-height: 1.1;
+}
+
+.cm-cta__sentence {
+  margin: 0;
+  max-width: 40rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.cm a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Desktop: from 920px */
+@media (min-width: 57.5em) {
+  /* The photo fills the right of the top band and fades into the night on its left; the words sit on the left */
+  .cm-hero {
+    display: flex;
+    align-items: center;
+    min-height: clamp(34rem, 51vw, 46rem);
+    padding: clamp(8rem, 10vw, 9rem) var(--cm-side) 4rem;
+  }
+
+  .cm-hero--photo {
+    padding-top: clamp(8rem, 10vw, 9rem);
+  }
+
+  .cm-hero__photo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 68%;
+    margin: 0;
+  }
+
+  .cm-hero__photo picture {
+    height: 100%;
+  }
+
+  .cm-hero__img {
+    height: 100%;
+  }
+
+  .cm-hero__photo::after {
+    background:
+      linear-gradient(to right, var(--color-night) 0%, rgb(15 27 43 / 0.7) 14%, rgb(15 27 43 / 0) 42%),
+      linear-gradient(to bottom, rgb(15 27 43 / 0.88) 0%, rgb(15 27 43 / 0.5) 12%, rgb(15 27 43 / 0) 26%, rgb(15 27 43 / 0) 85%, var(--color-night) 100%);
+  }
+
+  /* The words must stay readable over any photo at any width: the night stays solid under the text column and
+     fades out just after it (measured from the page margin, not from the photo, so on narrower screens, where
+     the photo reaches under the words, they still sit on the dark) */
+  .cm-hero--photo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to right, var(--color-night) 0, var(--color-night) calc(var(--cm-side) + 34rem), rgb(15 27 43 / 0) calc(var(--cm-side) + 50rem));
+    pointer-events: none;
+  }
+
+  .cm-hero__credit {
+    bottom: 1.25rem;
+  }
+
+  .cm-hero__text {
+    position: relative;
+    max-width: 38rem;
+  }
+
+  .cm-hero__title {
+    margin-bottom: 1.5rem;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .cm-hero__intro {
+    margin-bottom: 2.25rem;
+    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  }
+
+  .cm-section {
+    grid-template-columns: minmax(0, 0.715fr) minmax(0, 1fr);
+    column-gap: clamp(2.5rem, 5.5vw, 5rem);
+    padding: 5rem var(--cm-side);
+  }
+
+  .cm-heading {
+    font-size: clamp(2rem, 3.1vw, 2.75rem);
+  }
+
+  .cm-prose {
+    font-size: 1.125rem;
+  }
+
+  .cm-why {
+    align-items: start;
+  }
+
+  .cm-figure {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+  }
+
+  .cm-figure__value {
+    font-size: clamp(3.5rem, 4.4vw, 4rem);
+  }
+
+  .cm-reasons {
+    border-top: 0;
+  }
+
+  .cm-live {
+    padding: 6rem var(--cm-side);
+  }
+
+  .cm-live__inner {
+    grid-template-columns: minmax(0, 0.715fr) minmax(0, 1fr);
+    column-gap: clamp(2.5rem, 5.5vw, 5rem);
+    align-items: start;
+  }
+
+  /* Community sessions: the heading on the left, the list on the right (wider than the other sections' right side) */
+  .cm-sessions {
+    grid-template-columns: minmax(0, 0.53fr) minmax(0, 1fr);
+    padding-top: 6rem;
+  }
+
+  .cm-upcoming {
+    padding: 1.75rem;
+  }
+
+  .cm-past__title {
+    margin-top: 2.5rem;
+  }
+
+  /* each past session in a row: the date, the title and line, the link on the right */
+  .cm-session {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr) auto;
+    column-gap: 1.75rem;
+    align-items: start;
+    padding: 1.5rem 0;
+  }
+
+  .cm-session__meta {
+    margin: 0.25rem 0 0;
+  }
+
+  .cm-session__title {
+    font-size: 1.3125rem;
+  }
+
+  .cm-session > .cm-session__link {
+    margin-top: 0.25rem;
+    white-space: nowrap;
+  }
+
+  .cm-cta {
+    padding: 4.5rem var(--cm-side);
+  }
+
+  .cm-cta__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .cm-cta__heading {
+    font-size: clamp(2rem, 3.1vw, 2.75rem);
+  }
+
+  .cm-cta__sentence {
+    font-size: 1.1875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-button {
+    transition: none;
+  }
+}
