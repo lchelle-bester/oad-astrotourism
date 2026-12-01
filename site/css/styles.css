@@ -9322,12 +9322,11 @@ a.news-pager__link:focus-visible {
 }
 
 /* Why join: the paragraph and the big figure, then the reasons */
+/* No line above the figure on a phone (L'chelle, 1 Dec 2026); desktop keeps it */
 .cm-figure {
   display: flex;
   flex-direction: column;
   margin: 1.5rem 0 0;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--cm-line);
 }
 
 .cm-figure__value {
@@ -9403,10 +9402,10 @@ a.news-pager__link:focus-visible {
   margin-bottom: 0;
 }
 
+/* No lines in the steps (L'chelle, 1 Dec 2026) */
 .cm-steps {
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--cm-line);
   list-style: none;
 }
 
@@ -9415,7 +9414,6 @@ a.news-pager__link:focus-visible {
   grid-template-columns: 2.25rem minmax(0, 1fr);
   gap: 1rem;
   padding: 1rem 0;
-  border-bottom: 1px solid var(--cm-line);
 }
 
 .cm-step__num {
@@ -9665,6 +9663,7 @@ a.news-pager__link:focus-visible {
   .cm-figure {
     margin-top: 2.5rem;
     padding-top: 2rem;
+    border-top: 1px solid var(--cm-line);
   }
 
   .cm-figure__value {
