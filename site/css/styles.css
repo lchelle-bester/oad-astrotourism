@@ -1124,9 +1124,10 @@ h3 {
     top: calc(129 / 800 * 100%); /* 120 before 30 Oct 2026: moved down 9 so the smaller number stays level with its dot */
   }
 
-  /* Sits in the gap between two bends of the trail; must not touch the line */
+  /* Sits in the gap between two bends of the trail; must not touch the line. Moved far left with its dot on
+     2 Dec 2026 (L'chelle): the dot from x 430 to 150, the stat from 600 to 320, the trail reshaped to match */
   .case__stat:nth-child(2) {
-    left: calc(600 / 1440 * 100%);
+    left: calc(320 / 1440 * 100%);
     top: calc(369 / 800 * 100%);
     width: calc(420 * var(--px));
   }
