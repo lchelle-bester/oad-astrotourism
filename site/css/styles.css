@@ -6143,9 +6143,12 @@ a.news-pager__link:focus-visible {
 }
 
 /* The assumptions behind each stage: one fold-open panel for all the stages */
+/* Below 1024px the pathways are lines down the page and the last one already ends with a line, so the panel
+   starts right under it and has no line of its own on top: one divider there, not two (9 Dec 2026, L'chelle).
+   From 1024px the pathways are coloured blocks, and the panel has a line above and below (see the 64em rule). */
 .toc-assumptions {
-  margin-top: 2rem;
-  border-block: 1px solid var(--toc-line);
+  margin-top: 0;
+  border-bottom: 1px solid var(--toc-line);
 }
 
 .toc-assumptions__head {
@@ -6361,6 +6364,7 @@ a.news-pager__link:focus-visible {
 
   .toc-assumptions {
     margin-top: 2.25rem;
+    border-top: 1px solid var(--toc-line);
   }
 }
 
@@ -10202,6 +10206,19 @@ a.news-pager__link:focus-visible {
 
 .rs-step__toggle[aria-expanded="true"] .rs-step__dot {
   background: var(--rs-c);
+}
+
+/* the drop-down chevron on each step (made by main.js); it turns when the step is open */
+.rs-step__toggle .rs-chevron {
+  margin-left: auto;
+  margin-right: 0.25rem;
+  color: var(--rs-dim);
+}
+
+.rs-step__toggle[aria-expanded="true"] .rs-chevron {
+  margin-bottom: 0;
+  color: var(--white);
+  transform: rotate(225deg);
 }
 
 .rs-step__n {
