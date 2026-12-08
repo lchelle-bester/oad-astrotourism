@@ -30,6 +30,5 @@ module.exports = [
       {title: 'Global Survey Report', href: '/projects/survey-report/'},
     ],
   },
-  {title: 'Get Funding', href: '/funding/'},
   {title: 'News', href: '/news/'},
 ]

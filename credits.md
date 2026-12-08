@@ -48,6 +48,14 @@ How the EARLIER hero files (Oct 2026, replaced on 29 Nov 2026) were made from OA
 6. Gentle sharpening to restore the crispness lost in steps 3 and 5.
 7. Encoded as WebM (VP9) and MP4 (H.264) at 1920 and 1280 wide, with the silent sound track removed.
 
+## Map library and map tiles (Global Survey Report page, 2 Dec 2026)
+
+| What | Used for | Source | Licence |
+|---|---|---|---|
+| MapLibre GL JS 6.18.0 (`site/assets/vendor/maplibre-gl-6.18.0/`: `maplibre-gl.mjs`, `maplibre-gl-worker.mjs`, `maplibre-gl.css`, `LICENSE.txt`) | The zoomable map of the initiatives on the Global Survey Report page | https://github.com/maplibre/maplibre-gl-js, the npm package maplibre-gl@6.18.0 (released 11 Nov 2026), copied unchanged and served from this site | BSD 3-Clause; the licence text is kept beside the files |
+| Map tiles, style "dark" (recoloured in main.js) and fonts | The same map | OpenFreeMap (https://openfreemap.org), loaded by the visitor's browser from tiles.openfreemap.org only when the map is shown. No key, no registration, no cookies (their pages, read 2 Dec 2026) | Attribution required and shown on the map automatically by MapLibre: "OpenFreeMap © OpenMapTiles Data from OpenStreetMap" (OpenStreetMap data: ODbL; OpenMapTiles schema: BSD/CC-BY). OpenFreeMap's terms and privacy pages were not read |
+| Natural Earth populated places (ne_10m_populated_places_simple) and state and province label points (ne_10m_admin_1_label_points), and country label points (ne_50m_admin_0_countries) | Finding a map position for each listed initiative from its town (`studio/scripts/survey-places.mjs`, run by hand; downloaded once into `.cache/natural-earth/`, not in git) | Natural Earth, naturalearthdata.com, via https://github.com/nvkelso/natural-earth-vector | Public domain |
+
 ## Icons
 
 | Icon | Used for | Source | Licence |
