@@ -6,7 +6,7 @@ import {sitePages} from './sitePages.mjs'
 // "Practical guidelines"). There is only one, so it is a single document (L'chelle, 8 Dec 2026, chosen over a
 // separate "guide" document type). Fixed in the page, not here: the title "Astrotourism resources", the four
 // jump links, the section headings, the stage numbers ("Step 1 of 9"), and the words on the buttons that are
-// the same for everyone ("Download the guide", "Checklist (PDF)", "Guidelines (PDF)"). Colours belong to the
+// the same for everyone ("Download the guide", "Guidelines (PDF)"). Colours belong to the
 // positions (guides: yellow, terracotta, light sage; stages: yellow, sand, light sage), in the stylesheet.
 //
 // What the editor controls inside a step (fixed optional fields, L'chelle's lean, decision 3a): a lead, then any
@@ -332,7 +332,6 @@ export const resourcesPage = defineType({
       description: 'Under the heading "Start in nine steps". The page adds "Click a step to read it." (or "Tap") when the steps can be opened, so leave that out.',
       validation: required('the introduction'),
     }),
-    defineField({name: 'checklistUrl', title: 'Checklist (PDF) link', type: 'url', group: 'steps', validation: httpsUrl('the link')}),
     defineField({name: 'guidelinesUrl', title: 'Guidelines (PDF) link', type: 'url', group: 'steps', validation: httpsUrl('the link')}),
     defineField({
       name: 'stages',

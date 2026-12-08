@@ -335,7 +335,6 @@ const doc = {
   ]),
 
   stepsIntro: "In three stages, from finding what makes your place special to joining the community. Each step includes the advice from OAD's guidelines.",
-  checklistUrl: 'https://drive.google.com/file/d/10NjNNq9s8ogqCGdm44EKCV0xVQdfq9SN/view',
   guidelinesUrl: PDF,
   stages,
 

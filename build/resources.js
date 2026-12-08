@@ -3,8 +3,8 @@
 // community.js and course.js do for their pages. It replaces three pages of the signed-off plan.
 //
 // Fixed here, not in Sanity: the h1 "Astrotourism resources", the four jump links, the section headings, the stage
-// and step numbers, and the words that are the same for everyone ("Download the guide", "Also in", "Checklist
-// (PDF)", "Guidelines (PDF)", "Source:", "Keep exploring"). Colours belong to the positions (in the stylesheet).
+// and step numbers, and the words that are the same for everyone ("Download the guide", "Also in", "Guidelines
+// (PDF)", "Source:", "Keep exploring"). Colours belong to the positions (in the stylesheet).
 // The heading "Three lessons from four projects" is worked out from the data (how many lessons, how many different
 // projects), so it cannot say something the lessons do not. Every piece of text from Sanity goes through escapeHtml.
 //
@@ -19,7 +19,7 @@ const PHOTO = '{alt, credit, hotspot, crop, "url": asset->url, "assetId": asset-
 const QUERY =
   '*[_id == "resourcesPage"][0]{intro, guidesIntro, ' +
   'guides[]{audience, title, url, translations[]{label, lang, rtl, url}, "photo": photo' + PHOTO + '}, ' +
-  'stepsIntro, checklistUrl, guidelinesUrl, ' +
+  'stepsIntro, guidelinesUrl, ' +
   'stages[]{name, steps[]{title, label, lead, paragraph, lists[]{heading, items[]{text, url}}, terms{heading, items[]{term, meaning}}, columns[]{heading, items}, note{label, text}}}, ' +
   'lessonsIntro, lessons[]{title, oneLine, whatToDo, projects[]{name, figureValue, figureLabel, points}}, lessonsSourceText, lessonsSourceUrl, ' +
   'toolGroups[]{title, links[]{title, description, url}}, overviewText, overviewUrl, ' +
@@ -168,7 +168,6 @@ async function loadResources({sanityQuery, safeUrl, pageAddresses}) {
     guidesIntro: need(row.guidesIntro, 'the introduction of the guides'),
     guides,
     stepsIntro: need(row.stepsIntro, 'the introduction of the nine steps'),
-    checklistUrl: https(row.checklistUrl, 'the checklist link'),
     guidelinesUrl: https(row.guidelinesUrl, 'the guidelines link'),
     stages,
     lessonsIntro: need(row.lessonsIntro, 'the introduction of the lessons'),
@@ -337,14 +336,12 @@ function renderSteps(c, h) {
             <p class="rs-intro rs-intro--wide">${h.escapeHtml(c.stepsIntro)}<span class="rs-steps__hint" hidden data-click=" Click a step to read it." data-tap=" Tap a step to read it."></span></p>
           </div>
           <p class="rs-steps__pdfs rs-steps__pdfs--top">
-            <a class="rs-pill rs-pill--strong" href="${h.escapeHtml(c.checklistUrl)}">Checklist (PDF) ${ARROW_OUT}${OUTSIDE}</a>
             <a class="rs-pill rs-pill--strong" href="${h.escapeHtml(c.guidelinesUrl)}">Guidelines (PDF) ${ARROW_OUT}${OUTSIDE}</a>
           </p>
         </div>${renderRoute(c, h, steps)}
         <div class="rs-steps__list">${renderStageList(c, h)}
         </div>
         <p class="rs-steps__pdfs rs-steps__pdfs--bottom">
-          <a class="rs-textlink" href="${h.escapeHtml(c.checklistUrl)}">Download the checklist (PDF)${OUTSIDE}</a>
           <a class="rs-textlink" href="${h.escapeHtml(c.guidelinesUrl)}">Download the guidelines (PDF)${OUTSIDE}</a>
         </p>
       </div>
