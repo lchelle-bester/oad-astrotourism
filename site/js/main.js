@@ -1186,3 +1186,124 @@ if (surveyMap) {
     if (!surveyMap.contains(event.target)) mapTip.hidden = true
   })
 }
+
+// THE RESOURCES PAGE: THE NINE STEPS (Phase 14, 8 Dec 2026)
+// The steps are written twice in the HTML (build/resources.js): a route line with a panel (desktop) and a plain
+// list (phones). Without JavaScript only the list shows, with every step open. This shows one of the two for the
+// width (920px, 57.5em, like the other pages), makes the route line a tab list (one Tab stop, arrow keys, Home and
+// End, like the pillars) and the list an accordion that opens one step at a time. The selected step is remembered
+// when the window is resized across 920px.
+const resourcesSteps = document.querySelector('.rs-steps')
+if (resourcesSteps) {
+  const route = resourcesSteps.querySelector('.rs-route')
+  const list = resourcesSteps.querySelector('.rs-steps__list')
+  const tabs = [...resourcesSteps.querySelectorAll('.rs-tab')]
+  const panels = [...resourcesSteps.querySelectorAll('.rs-panel')]
+  const headings = [...resourcesSteps.querySelectorAll('.rs-step__heading')]
+  const isWide = window.matchMedia('(min-width: 57.5em)')
+  let current = 0
+
+  // The words that tell people the steps can be opened (without JavaScript they cannot, and the page leaves them out)
+  const hint = resourcesSteps.querySelector('.rs-steps__hint')
+  function setHint() {
+    if (!hint) return
+    hint.textContent = isWide.matches ? hint.dataset.click : hint.dataset.tap
+    hint.hidden = false
+  }
+
+  // THE ROUTE LINE (tabs)
+  function selectTab(index, focus) {
+    current = index
+    tabs.forEach((tab, i) => {
+      const selected = i === index
+      tab.setAttribute('aria-selected', String(selected))
+      tab.tabIndex = selected ? 0 : -1
+      panels[i].hidden = !selected
+    })
+    if (focus) tabs[index].focus()
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectTab(i, false))
+    tab.addEventListener('keydown', (event) => {
+      let next = null
+      if (event.key === 'ArrowRight') next = (i + 1) % tabs.length
+      else if (event.key === 'ArrowLeft') next = (i + tabs.length - 1) % tabs.length
+      else if (event.key === 'Home') next = 0
+      else if (event.key === 'End') next = tabs.length - 1
+      if (next === null) return
+      event.preventDefault()
+      selectTab(next, true)
+    })
+  })
+
+  // The arrows in a panel move to the next or previous step. The panel that was pressed is hidden by that, so
+  // focus goes to the same arrow in the new panel (or, at the end of the line, to the one arrow that is left).
+  resourcesSteps.querySelectorAll('button.rs-arrow-button').forEach((button) => {
+    button.addEventListener('click', () => {
+      const target = Number(button.dataset.step) - 1
+      const forward = button.classList.contains('rs-arrow-button--next')
+      selectTab(target, false)
+      const here = panels[target]
+      const same = here.querySelector(forward ? 'button.rs-arrow-button--next' : 'button.rs-arrow-button--back')
+      const other = here.querySelector('button.rs-arrow-button')
+      ;(same || other || tabs[target]).focus()
+    })
+  })
+
+  // THE LIST (accordion, one step open at a time). Each heading's contents move into a button.
+  const toggles = headings.map((heading, i) => {
+    const body = document.getElementById(heading.id.replace('-heading', '-body'))
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'rs-step__toggle'
+    button.setAttribute('aria-controls', body.id)
+    while (heading.firstChild) button.appendChild(heading.firstChild)
+    heading.appendChild(button)
+    button.addEventListener('click', () => openStep(button.getAttribute('aria-expanded') === 'true' ? -1 : i))
+    return {button, body}
+  })
+
+  function openStep(index) {
+    toggles.forEach((t, i) => {
+      const open = i === index
+      t.button.setAttribute('aria-expanded', String(open))
+      t.body.hidden = !open
+    })
+    if (index >= 0) current = index
+  }
+
+  // WHICH LAYOUT: the route line from 920px, the list below
+  function layout() {
+    route.hidden = !isWide.matches
+    list.hidden = isWide.matches
+    if (isWide.matches) selectTab(current, false)
+    else openStep(current)
+    setHint()
+  }
+
+  isWide.addEventListener('change', layout)
+  layout()
+}
+
+// THE HERO'S LARGE WORD (desktop, 9 Dec 2026)
+// On desktop the word is sized to fill the page from margin to margin (CSS: --word-size). The CSS knows how wide
+// "Astrotourism" is in Overpass; this measures the real word the Studio gives, so a different word still fills
+// the width. The numbers match the CSS (Overpass 600, letter spacing -0.045em), so for "Astrotourism" nothing moves.
+const heroWordBox = document.querySelector('.hero__word')
+if (heroWordBox && document.fonts) {
+  document.fonts.ready.then(() => {
+    const context = document.createElement('canvas').getContext('2d')
+    if (!('letterSpacing' in context)) return // an old browser: keep the CSS numbers
+    const style = getComputedStyle(heroWordBox)
+    context.font = style.fontWeight + ' 100px ' + style.fontFamily
+    context.letterSpacing = '-4.5px'
+    const measured = context.measureText(heroWordBox.textContent.trim())
+    const ink = (measured.actualBoundingBoxRight + measured.actualBoundingBoxLeft) / 100
+    const bearing = -measured.actualBoundingBoxLeft / 100
+    if (ink > 1 && Math.abs(ink - 5.4155) > 0.01) {
+      heroWordBox.closest('.hero__content').style.setProperty('--word-ink', ink.toFixed(4))
+      heroWordBox.closest('.hero__content').style.setProperty('--word-bearing', bearing.toFixed(4))
+    }
+  })
+}

@@ -703,7 +703,14 @@ h3 {
        screen pixels per picture pixel. Used to pin the word to the mountains.
        The hero is exactly 100svh tall, so svh stands in for its height. */
     --s: max(100cqw / 1920, 100svh / 1082);
-    --word-size: clamp(5.75rem, 14.4vw, 21.125rem); /* 4% smaller on 30 Oct 2026 (was clamp(6rem, 15vw, 22rem)) */
+    /* The word fills the page from margin to margin (9 Dec 2026, after the heading font changed to Overpass).
+       --word-ink is how wide the word's letters are in em, measured in the browser (Overpass 600, letter
+       spacing -0.045em: 5.4155em for "Astrotourism"), and --word-bearing is the gap between the box edge and
+       the first letter (0.03em). main.js measures the real word when it loads, so a different word
+       from the Studio still fills the width. cqw is the hero's own width, without the scrollbar. */
+    --word-ink: 5.4155;
+    --word-bearing: 0.03;
+    --word-size: max(5.75rem, (100cqw - 2 * var(--gutter)) / var(--word-ink));
     /* The word's baseline, from the bottom of the hero. The peaks under the word
        reach about 186 picture pixels at every screen shape (measured from the
        cut-out). The baseline is set so they always cover 17.6% of the capital
@@ -714,13 +721,15 @@ h3 {
   }
 
   /* The word's box is taller than its letters. Measured with the font:
-     the baseline sits 0.155em above the bottom of the box (line-height 1),
-     and capital letters are 0.70em tall. */
+     the baseline sits 0.25em above the bottom of the box (line-height 1; it was 0.155em
+     for Space Grotesk until 9 Dec 2026), and capital letters are 0.70em tall. The first
+     letter starts --word-bearing in from the left edge of the box, so the box is moved
+     left by that much and the letters start exactly on the page margin. */
   .hero__word {
     position: absolute;
     z-index: 1;
-    left: calc(var(--gutter) - 0.125rem);
-    bottom: calc(var(--baseline) - 0.155 * var(--word-size));
+    left: calc(var(--gutter) - var(--word-bearing) * var(--word-size));
+    bottom: calc(var(--baseline) - 0.25 * var(--word-size));
     font-size: var(--word-size);
   }
 
