@@ -9709,3 +9709,1321 @@ a.news-pager__link:focus-visible {
     transition: none;
   }
 }
+
+/* 26. THE RESOURCES PAGE (/resources/, Phase 14, 8 Dec 2026; mock-ups in docs/resources/).
+   Phone first; the desktop rules start at 920px (57.5em), like the other pages. A night page with a navy fade at
+   the top, then: free guides (photo panels), the nine steps (a route line on desktop, a vertical list on phones),
+   a terracotta band of three lessons, more tools (drop-downs), and a teal band.
+   Colours: white on night 17.3:1, yellow 10.7:1, sand 8.9:1, light sage #8da9a5 6.9:1 (outside the CI palette,
+   kept as a named token, L'chelle's default for decision 5), white on terracotta 4.8:1 (so all text there is
+   white, nothing at less than full white), white on teal 8.9:1, yellow on teal 5.5:1, sand on teal 4.6:1. */
+
+.rs {
+  --rs-side: max(var(--gutter), (100% - 1312px) / 2); /* the page margin, 64px at 1440 */
+  --rs-sage: #8da9a5;
+  --rs-line: rgb(255 255 255 / 0.14);
+  --rs-text: rgb(255 255 255 / 0.85);
+  --rs-dim: rgb(255 255 255 / 0.75);
+  /* A long unbroken word in any text wraps instead of widening the page */
+  overflow-wrap: anywhere;
+  background: var(--color-night);
+  color: var(--color-text);
+}
+
+.rs-wrap {
+  padding-inline: var(--rs-side);
+}
+
+.rs [id] {
+  scroll-margin-top: 1.5rem;
+}
+
+.rs-heading {
+  margin: 0;
+  font-size: 1.875rem;
+  line-height: 1.06;
+}
+
+.rs-intro {
+  margin: 0.625rem 0 0;
+  max-width: 35rem;
+  color: rgb(255 255 255 / 0.86);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.rs-intro--wide {
+  max-width: 51rem;
+}
+
+.rs-arrow {
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+.rs-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.5rem;
+  padding: 0 0.875rem;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 999px;
+  color: var(--white);
+  font-size: 0.875rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.rs-pill--strong {
+  border-color: rgb(255 255 255 / 0.6);
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.rs-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-night);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.rs-textlink {
+  color: var(--rs-dim);
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) {
+  .rs-pill:hover {
+    border-color: var(--white);
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  .rs-button:hover {
+    background: var(--white);
+  }
+
+  .rs-textlink:hover {
+    color: var(--white);
+  }
+}
+
+/* ---- THE HEAD: navy fading into the night, behind the header too ---- */
+.rs-head {
+  padding: 9.15rem 0 3rem;
+  background: linear-gradient(180deg, #1e3551 0%, #1e3551 45%, var(--color-night) 100%);
+}
+
+.rs-head__title {
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.rs-head__intro {
+  margin: 0.875rem 0 0;
+  max-width: 42.5rem;
+  color: rgb(255 255 255 / 0.9);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.rs-jump {
+  margin-top: 1.5rem;
+}
+
+.rs-jump ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---- FREE GUIDES ---- */
+.rs-section {
+  padding-top: 4rem;
+}
+
+.rs-guides {
+  padding-top: 1.5rem;
+}
+
+.rs-guides .rs-heading {
+  margin-top: 0;
+}
+
+/* On a phone the three panels are one row that scrolls inside itself (never the page) */
+.rs-guides__rail {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  padding-bottom: 0.25rem;
+}
+
+.rs-guides__list {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0 var(--rs-side);
+  list-style: none;
+}
+
+.rs-guide {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 0 0 84%;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 27.5rem;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--brand-navy);
+  scroll-snap-align: start;
+  scroll-margin-inline: var(--rs-side);
+}
+
+.rs-guide__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rs-guide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 28%, rgb(15 27 43 / 0.88) 60%, var(--color-night) 100%);
+}
+
+.rs-guide__text {
+  padding: 1.25rem;
+}
+
+.rs-guide__bar {
+  display: block;
+  width: 2.5rem;
+  height: 4px;
+  background: var(--brand-yellow);
+}
+
+.rs-guide--2 .rs-guide__bar {
+  background: var(--brand-terracotta);
+}
+
+.rs-guide--3 .rs-guide__bar {
+  background: var(--rs-sage);
+}
+
+.rs-guide__audience {
+  margin: 0.875rem 0 0;
+  font-size: 1.4375rem;
+  line-height: 1.15;
+}
+
+.rs-guide__title {
+  margin: 0.5rem 0 0;
+  color: rgb(255 255 255 / 0.9);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.rs-guide .rs-button {
+  margin-top: 1rem;
+}
+
+.rs-guide__also {
+  margin: 0.75rem 0 0;
+  color: var(--rs-dim);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.rs-guide__also a {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.rs-guides__hint {
+  margin: 0.75rem 0 0;
+  color: rgb(255 255 255 / 0.7);
+  font-size: 0.875rem;
+}
+
+/* ---- THE NINE STEPS ---- */
+.rs-steps {
+  --rs-c: var(--brand-yellow);
+  padding-top: 4rem;
+}
+
+.rs-steps__head {
+  display: block;
+}
+
+.rs-steps__pdfs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+}
+
+.rs-steps__pdfs--top {
+  display: none;
+}
+
+.rs-steps__pdfs--bottom {
+  margin-top: 1.5rem;
+}
+
+/* Colours belong to the position (the stage): yellow, sand, light sage */
+.rs-stage--yellow,
+.rs-tab--yellow,
+.rs-panel--yellow,
+.rs-route__stage--yellow {
+  --rs-c: var(--brand-yellow);
+}
+
+.rs-stage--sand,
+.rs-tab--sand,
+.rs-panel--sand,
+.rs-route__stage--sand {
+  --rs-c: var(--brand-sand);
+}
+
+.rs-stage--sage,
+.rs-tab--sage,
+.rs-panel--sage,
+.rs-route__stage--sage {
+  --rs-c: var(--rs-sage);
+}
+
+/* The route line is for wide screens (main.js shows it from 920px); it is hidden on phones and without JavaScript */
+.rs-route {
+  margin-top: 2.25rem;
+}
+
+/* The blocks inside a step: the same on both layouts */
+.rs-blocks {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.rs-block__heading {
+  margin: 0 0 0.5rem;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.rs-block__paragraph {
+  margin: 0;
+  color: var(--rs-text);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.rs-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rs-list li {
+  position: relative;
+  margin: 0 0 0.5rem;
+  padding-left: 1.125rem;
+  color: var(--rs-text);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.rs-list li:last-child {
+  margin-bottom: 0;
+}
+
+.rs-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--rs-c, var(--brand-yellow));
+}
+
+.rs-list li strong {
+  color: var(--white);
+}
+
+.rs-list a {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.rs-columns {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.rs-column .rs-list li {
+  font-size: 0.9375rem;
+}
+
+.rs-note {
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--rs-c, var(--brand-yellow));
+}
+
+.rs-note__label {
+  margin: 0;
+  color: var(--white);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.rs-note__text {
+  margin: 0.25rem 0 0;
+  color: rgb(255 255 255 / 0.8);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+/* The phone list: a vertical line per stage, one step open at a time (main.js). Without JavaScript every step is open. */
+.rs-steps__list {
+  margin-top: 1.75rem;
+}
+
+.rs-stages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rs-stage {
+  margin-top: 1.5rem;
+}
+
+.rs-stage:first-child {
+  margin-top: 0;
+}
+
+.rs-stage__name {
+  margin: 0;
+  color: var(--rs-c);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.rs-stage__steps {
+  position: relative;
+  margin: 0.5rem 0 0;
+  padding: 0 0 0 2.125rem;
+  list-style: none;
+}
+
+.rs-stage__steps::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  width: 4px;
+  background: var(--rs-c);
+  opacity: 0.5;
+}
+
+.rs-step {
+  position: relative;
+}
+
+.rs-step__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  margin: 0;
+  color: rgb(255 255 255 / 0.8);
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.rs-step__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rs-step__toggle[aria-expanded="true"] {
+  color: var(--white);
+}
+
+.rs-step__dot {
+  position: absolute;
+  top: 0.875rem;
+  left: -2.125rem;
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--rs-c);
+  border-radius: 50%;
+  background: var(--color-night);
+}
+
+.rs-step__toggle[aria-expanded="true"] .rs-step__dot {
+  background: var(--rs-c);
+}
+
+.rs-step__n {
+  flex: none;
+  min-width: 1ch;
+  color: var(--rs-c);
+  font-weight: 600;
+}
+
+.rs-step__body {
+  margin: 0.25rem 0 1.25rem;
+}
+
+.rs-step__lead {
+  margin: 0 0 1.25rem;
+  color: var(--white);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+/* ---- THREE LESSONS: a terracotta band. White on terracotta is 4.8:1, so every word here is full white ---- */
+.rs-lessons {
+  margin-top: 4rem;
+  padding: 2.5rem 0 2rem;
+  background: var(--brand-terracotta);
+  color: var(--white);
+}
+
+.rs-heading--lessons {
+  font-size: 1.75rem;
+}
+
+.rs-intro--lessons {
+  max-width: 40rem;
+  color: var(--white);
+}
+
+.rs-lessons__list {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border-top: 1px solid rgb(255 255 255 / 0.4);
+  list-style: none;
+}
+
+.rs-lesson {
+  border-bottom: 1px solid rgb(255 255 255 / 0.4);
+}
+
+.rs-lesson__summary,
+.rs-tools__summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.rs-lesson__summary::-webkit-details-marker,
+.rs-tools__summary::-webkit-details-marker {
+  display: none;
+}
+
+.rs-lesson__summary {
+  min-height: 4.5rem;
+}
+
+.rs-lesson__n {
+  flex: none;
+  width: 1.625rem;
+  font-family: var(--font-heading);
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.rs-lesson__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.rs-lesson__title {
+  font-family: var(--font-heading);
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.rs-lesson__from {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* The chevron on every drop-down: it turns when the drop-down is open */
+.rs-chevron {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin: 0 0.25rem 0.25rem auto;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease-out;
+}
+
+details[open] > summary > .rs-chevron {
+  margin-bottom: 0;
+  transform: rotate(225deg);
+}
+
+.rs-lesson__open {
+  padding: 0 0 1.5rem 2.5rem;
+}
+
+.rs-lesson__line {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.rs-lesson__todo {
+  margin: 0.75rem 0 0;
+  line-height: 1.6;
+}
+
+.rs-lesson__projects {
+  margin-top: 1.5rem;
+}
+
+.rs-lesson__project + .rs-lesson__project {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 0.35);
+}
+
+.rs-lesson__project-name {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.rs-lesson__figure {
+  margin: 0.5rem 0 0;
+}
+
+.rs-lesson__figure-value {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 2.125rem;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.rs-lesson__figure-label {
+  display: block;
+  margin-top: 0.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.rs-lesson__points {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rs-lesson__points li {
+  position: relative;
+  margin: 0 0 0.5rem;
+  padding-left: 1.125rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.rs-lesson__points li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.rs-lessons__source {
+  margin: 1rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.rs-lessons__source a {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---- MORE TOOLS ---- */
+.rs-tools {
+  padding-top: 4rem;
+}
+
+.rs-tools__list {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rs-line);
+  list-style: none;
+}
+
+.rs-tools__group {
+  border-bottom: 1px solid var(--rs-line);
+}
+
+.rs-tools__summary {
+  min-height: 3.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.rs-tools__links {
+  margin: 0;
+  padding: 0 0 0.75rem;
+  list-style: none;
+}
+
+.rs-tools__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 0;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.rs-tools__link-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.rs-tools__link-title {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.rs-tools__link-desc {
+  color: rgb(255 255 255 / 0.7);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.rs-tools__link .rs-arrow {
+  flex: none;
+  color: var(--rs-dim);
+}
+
+@media (hover: hover) {
+  .rs-tools__link:hover .rs-tools__link-title {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .rs-tools__link:hover .rs-arrow {
+    color: var(--white);
+  }
+}
+
+.rs-overview {
+  margin: 1.5rem 0 0;
+}
+
+/* ---- KEEP EXPLORING: the teal band. Light sage is only 3.5:1 on teal, so its small label is white ---- */
+.rs-explore {
+  margin-top: 4rem;
+  padding: 2.75rem 0 2.5rem;
+  background: var(--brand-teal);
+}
+
+.rs-heading--explore {
+  font-size: 1.75rem;
+}
+
+.rs-explore__list {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rs-card {
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+}
+
+.rs-card__link {
+  display: block;
+  padding: 1.125rem 0;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.rs-card__label {
+  display: block;
+  color: var(--brand-yellow);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.rs-card--sage .rs-card__label {
+  color: var(--white);
+}
+
+.rs-card--sand .rs-card__label {
+  color: var(--brand-sand);
+}
+
+.rs-card__title {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.rs-card__text {
+  display: block;
+  margin-top: 0.375rem;
+  color: rgb(255 255 255 / 0.85);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+@media (hover: hover) {
+  .rs-card__link:hover .rs-card__title {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* Keyboard focus on the dark bands: white, because yellow is too close to the terracotta */
+.rs-lessons :focus-visible {
+  outline-color: var(--white);
+}
+
+/* ---- DESKTOP, from 920px ---- */
+@media (min-width: 57.5em) {
+  .rs-head {
+    padding: 11.5rem 0 5.5rem;
+  }
+
+  .rs-head__title {
+    font-size: 4.5rem;
+  }
+
+  .rs-head__intro {
+    margin-top: 1.25rem;
+    font-size: 1.3125rem;
+  }
+
+  .rs-jump {
+    margin-top: 2rem;
+  }
+
+  .rs-pill {
+    padding: 0 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .rs-heading {
+    font-size: 2.75rem;
+  }
+
+  .rs-intro {
+    margin-top: 0.625rem;
+  }
+
+  .rs-section {
+    padding-top: 5.5rem;
+  }
+
+  .rs-guides {
+    padding-top: 2rem;
+  }
+
+  .rs-guides__rail {
+    margin-top: 2rem;
+    overflow: visible;
+    padding: 0 var(--rs-side);
+  }
+
+  .rs-guides__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 0;
+  }
+
+  .rs-guide {
+    flex: none;
+    min-height: 33.75rem;
+  }
+
+  .rs-guide__text {
+    padding: 1.75rem;
+  }
+
+  .rs-guide__audience {
+    font-size: 1.75rem;
+  }
+
+  .rs-guide__title {
+    font-size: 0.9375rem;
+  }
+
+  .rs-guides__hint {
+    display: none;
+  }
+
+  .rs-steps__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .rs-steps__pdfs--top {
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+
+  .rs-steps__pdfs--bottom {
+    display: none;
+  }
+
+  /* ---- the route line ---- */
+  .rs-route {
+    margin-top: 2.5rem;
+  }
+
+  .rs-route__stages {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .rs-route__stage {
+    margin: 0 0 0.5rem;
+    color: var(--rs-c);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .rs-route__tabs {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+  }
+
+  .rs-tab {
+    position: relative;
+    display: block;
+    padding: 0 0.375rem 0 0;
+    border: 0;
+    background: none;
+    color: var(--rs-dim);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  /* the line: each stop draws its own piece, in its stage colour, right through the circle to the next stop */
+  .rs-tab::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    right: 0;
+    left: 0;
+    height: 4px;
+    background: var(--rs-c);
+    opacity: 0.55;
+  }
+
+  .rs-tab__dot {
+    position: relative;
+    display: block;
+    width: 22px;
+    height: 22px;
+    border: 3px solid var(--rs-c);
+    border-radius: 50%;
+    background: var(--color-night);
+    transform-origin: left center;
+    transition: transform 0.2s ease-out, background-color 0.2s ease-out;
+  }
+
+  .rs-tab__n {
+    display: block;
+    margin-top: 0.875rem;
+    color: var(--rs-c);
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .rs-tab__label {
+    display: block;
+    margin-top: 0.125rem;
+    font-size: clamp(0.8125rem, 1.1vw, 0.9375rem);
+    line-height: 1.3;
+  }
+
+  .rs-tab[aria-selected="true"] .rs-tab__dot {
+    background: var(--rs-c);
+    transform: scale(1.3);
+  }
+
+  .rs-tab[aria-selected="true"] .rs-tab__label {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .rs-tab:focus-visible {
+    outline-offset: 6px;
+    border-radius: 4px;
+  }
+
+  .rs-panel {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+    margin-top: 2.25rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rs-line);
+  }
+
+  .rs-panel__num {
+    color: transparent;
+    font-family: var(--font-heading);
+    font-size: 8rem;
+    font-weight: 600;
+    line-height: 0.8;
+    -webkit-text-stroke: 2px var(--rs-c);
+  }
+
+  .rs-panel__kicker {
+    margin: 0;
+    color: var(--rs-c);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .rs-panel__title {
+    margin: 0.375rem 0 0;
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  .rs-panel__lead {
+    margin: 0.625rem 0 0;
+    max-width: 60rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  .rs-panel__cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .rs-panel__cols:has(.rs-note) {
+    grid-template-columns: minmax(0, 1fr) 16.25rem;
+  }
+
+  .rs-panel__cols .rs-note {
+    margin-top: 0;
+    align-self: start;
+  }
+
+  .rs-panel .rs-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .rs-panel .rs-column:first-child {
+    padding-right: 1.75rem;
+    border-right: 1px solid var(--rs-line);
+  }
+
+  .rs-panel .rs-column:last-child {
+    padding-left: 1.75rem;
+  }
+
+  .rs-panel__arrows {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-left: 1.5rem;
+  }
+
+  .rs-arrow-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 1.375rem;
+    line-height: 1;
+    transition: transform 0.2s ease-out, background-color 0.2s ease-out;
+  }
+
+  .rs-arrow-button--back {
+    border: 2px solid rgb(255 255 255 / 0.6);
+    background: none;
+    color: var(--white);
+  }
+
+  .rs-arrow-button--next {
+    border: 2px solid var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-night);
+  }
+
+  button.rs-arrow-button {
+    cursor: pointer;
+  }
+
+  /* On step 1 and step 9 the arrow that goes nowhere is only a faded picture, not a button */
+  .rs-arrow-button--off {
+    border-color: rgb(255 255 255 / 0.15);
+    background: rgb(255 255 255 / 0.08);
+    color: rgb(255 255 255 / 0.4);
+  }
+
+  /* ---- lessons ---- */
+  .rs-lessons {
+    margin-top: 5.5rem;
+    padding: 5.5rem 0 4.5rem;
+  }
+
+  .rs-heading--lessons {
+    font-size: 2.5rem;
+  }
+
+  .rs-intro--lessons {
+    max-width: 62.5rem;
+  }
+
+  .rs-lessons__list {
+    margin-top: 1.75rem;
+  }
+
+  .rs-lesson__summary {
+    min-height: 5.5rem;
+    gap: 1.25rem;
+  }
+
+  .rs-lesson__n {
+    width: 1.875rem;
+    font-size: 2.5rem;
+  }
+
+  .rs-lesson__title {
+    font-size: 1.625rem;
+  }
+
+  .rs-lesson__open {
+    display: grid;
+    grid-template-columns: 4fr 7fr;
+    gap: 3rem;
+    padding: 0 0 2.25rem 3.125rem; /* lines up with the lesson title: numeral 30px + gap 20px */
+  }
+
+  .rs-lesson__line {
+    font-size: 1.375rem;
+  }
+
+  .rs-lesson__todo {
+    margin-top: 0.75rem;
+  }
+
+  .rs-lesson__projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+    margin-top: 0;
+  }
+
+  .rs-lesson__project + .rs-lesson__project {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .rs-lesson__project-name {
+    font-size: 1.1875rem;
+  }
+
+  .rs-lesson__figure-value {
+    font-size: 2.75rem;
+  }
+
+  /* ---- tools ---- */
+  .rs-tools {
+    padding-top: 5.5rem;
+  }
+
+  .rs-overview {
+    margin-bottom: 6.5rem;
+  }
+
+  /* ---- keep exploring ---- */
+  .rs-explore {
+    margin-top: 0;
+    padding: 4.5rem 0;
+  }
+
+  .rs-heading--explore {
+    font-size: 2.5rem;
+  }
+
+  .rs-explore__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 3rem;
+    margin-top: 2.25rem;
+  }
+
+  .rs-card {
+    border-top: 0;
+  }
+
+  .rs-card__link {
+    padding: 0;
+  }
+
+  .rs-card__title {
+    font-size: 1.3125rem;
+  }
+
+  .rs-card__text {
+    font-size: 0.9375rem;
+  }
+}
+
+/* Hover extras only on devices that hover, and never with reduced motion */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .rs-guide {
+    transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+  }
+
+  .rs-guide:hover,
+  .rs-guide:focus-within {
+    transform: translateY(-0.5rem);
+    box-shadow: 0 20px 40px rgb(0 0 0 / 0.45);
+  }
+
+  .rs-arrow-button:is(button):hover {
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rs-tab__dot,
+  .rs-arrow-button,
+  .rs-chevron {
+    transition: none;
+  }
+}
+
+/* Forced colours (Windows high contrast): the circles, line and arrows use system colours */
+@media (forced-colors: active) {
+  .rs-tab__dot,
+  .rs-step__dot {
+    border-color: CanvasText;
+  }
+
+  .rs-tab[aria-selected="true"] .rs-tab__dot,
+  .rs-step__toggle[aria-expanded="true"] .rs-step__dot {
+    background: Highlight;
+  }
+
+  .rs-tab::before,
+  .rs-stage__steps::before {
+    background: CanvasText;
+    opacity: 1;
+  }
+
+  .rs-panel__num {
+    color: CanvasText;
+    -webkit-text-stroke: 0;
+  }
+
+  .rs-guide::before {
+    background: Canvas;
+    opacity: 0.8;
+  }
+}
