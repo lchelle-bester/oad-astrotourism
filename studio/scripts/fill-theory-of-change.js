@@ -1,3 +1,4 @@
+// OUT OF DATE (8 Dec 2026): the pathway "full wording" fields were removed from the Studio. Do not run this as it is.
 // One-off fill of the Theory of Change page (19 Nov 2026), so the editors start from the
 // wording in the mock-up instead of an empty form (design in docs/theory-of-change/).
 //

@@ -1,3 +1,4 @@
+// OUT OF DATE (8 Dec 2026): the pathway "full wording" fields were removed from the Studio. Do not run this as it is.
 // One-off fix, 19 Nov 2026: the first fill of the Theory of Change page used OAD's diagram wording for
 // the "full wording" of each pathway stage and for the "assumptions behind each stage". The mock-up
 // has its own, lightly reworded text for both (screenshots of the open rows and the open panel).

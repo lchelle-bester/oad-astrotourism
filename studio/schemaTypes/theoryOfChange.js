@@ -4,7 +4,7 @@ import {sdgs} from './sdgs.mjs'
 
 // The Theory of Change page (/projects/theory-of-change/), design in docs/theory-of-change/.
 // There is only one, so it is a single document. The five section headings, the column labels
-// (Activity, Output, Outcome) and the button words "Read in full", "Show" and "Download the
+// (Activity, Output, Outcome) and the button words "Show" and "Download the
 // diagram" are fixed in the page, not here.
 
 // A list of short items with a note under it ("Assumes: ...")
@@ -45,24 +45,17 @@ const stageAssumptions = (name, title) =>
     description: 'One sentence each. Shown in the "assumptions behind each stage" panel. Drag to reorder.',
   })
 
-// One stage of a pathway: a short wording for the row, and OAD's full wording for "Read in full"
+// One stage of a pathway: one short wording for the row
 const stage = (name, title, shortHint) => [
   defineField({
     name: `${name}Short`,
-    title: `${title}: short wording`,
+    title: title,
     type: 'string',
     description: shortHint,
     validation: (Rule) => [
       Rule.required().error('Add the short wording.'),
       Rule.max(90).warning('Shorter wording fits the row better.'),
     ],
-  }),
-  defineField({
-    name: `${name}Full`,
-    title: `${title}: full wording`,
-    type: 'text',
-    rows: 3,
-    description: 'OAD\'s full wording, shown when someone opens "Read in full". Leave empty if it is the same as the short one.',
   }),
 ]
 

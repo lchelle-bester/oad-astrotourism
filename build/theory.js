@@ -11,7 +11,7 @@ const THEORY_QUERY =
   '*[_id == "theoryOfChange"][0]{intro, problemFigure, problemText, sourceName, sourceUrl, sourceDate, ' +
   'peopleTotal, peopleHighlighted, peopleLineBefore, peopleLineBold, peopleLineAfter, ' +
   'audience{items, assumes}, stakeholders{items, assumes}, ' +
-  'pathways[]{name, activityShort, activityFull, outputShort, outputFull, outcomeShort, outcomeFull}, ' +
+  'pathways[]{name, activityShort, outputShort, outcomeShort}, ' +
   'activitiesAssumptions, outputsAssumptions, outcomesAssumptions, ' +
   'goals[]{sdg, target, main, text, indicatorCode, indicatorText}, impactText, impactButton{label, page, url}, ' +
   '"diagram": diagramFile.asset->{_id, url, originalFilename, extension, mimeType, size}}'
@@ -76,10 +76,7 @@ async function loadTheory({sanityQuery, safeUrl, root}) {
   theory.pathways = row.pathways.map((p, i) => {
     const pathway = {name: need(p.name, `the name of pathway ${i + 1}`)}
     for (const stage of ['activity', 'output', 'outcome']) {
-      pathway[stage] = {
-        short: need(p[`${stage}Short`], `the short ${stage} wording of "${pathway.name}"`),
-        full: clean(p[`${stage}Full`]),
-      }
+      pathway[stage] = need(p[`${stage}Short`], `the ${stage} wording of "${pathway.name}"`)
     }
     return pathway
   })
@@ -200,31 +197,17 @@ const STAGES = [
 
 function renderPathway(pathway, i, h) {
   const n = i + 1
-  // The full wordings are the part that opens. A stage with no full wording shows only its short one.
-  const fullIds = []
   const stages = STAGES.map((stage, s) => {
-    const {short, full} = pathway[stage.key]
-    let fullHtml = ''
-    if (full) {
-      const id = `toc-p${n}-${stage.key}-full`
-      fullIds.push(id)
-      fullHtml = `
-            <p class="toc-stage__full" id="${id}">${h.escapeHtml(full)}</p>`
-    }
     const arrow = s < STAGES.length - 1 ? '<span class="toc-pathway__arrow" aria-hidden="true">&rarr;</span>' : ''
     return `
           <div class="toc-stage toc-stage--${stage.key}">
             <p class="toc-stage__label">${stage.label}</p>
-            <p class="toc-stage__short">${h.escapeHtml(short)}</p>${fullHtml}
+            <p class="toc-stage__short">${h.escapeHtml(pathway[stage.key])}</p>
           </div>${arrow}`
   }).join('')
-  const toggle = fullIds.length
-    ? foldButton(h, {controls: fullIds.join(' '), label: 'Show less', context: pathway.name, openLabel: 'Show less', closedLabel: 'Read in full', className: 'toc-fold--row'})
-    : ''
   return `
         <li class="toc-pathway toc-pathway--${n}">
           <h3 class="toc-pathway__name"><span class="toc-pathway__num" aria-hidden="true">${n}</span><span class="toc-pathway__words">${h.escapeHtml(pathway.name)}</span></h3>${stages}
-          ${toggle}
         </li>`
 }
 
@@ -261,7 +244,7 @@ function renderPathways(theory, h) {
   return `
     <section class="toc-section toc-pathways" aria-labelledby="toc-pathways-title">
       <h2 class="toc-section__title" id="toc-pathways-title"><span class="toc-section__num" aria-hidden="true">3</span>How the change happens</h2>
-      <p class="toc-section__lead"><span class="toc-wide-only">Each coloured row is one pathway, read from left to right. Open a row for OAD's full wording.</span><span class="toc-narrow-only">Each coloured line is one pathway, read from top to bottom. Tap it for OAD's full wording.</span></p>
+      <p class="toc-section__lead"><span class="toc-wide-only">Each coloured row is one pathway, read from left to right.</span><span class="toc-narrow-only">Each coloured line is one pathway, read from top to bottom.</span></p>
       <div class="toc-pathways__heads" aria-hidden="true">${heads}</div>
       <ol class="toc-pathways__list" role="list">${theory.pathways.map((p, i) => renderPathway(p, i, h)).join('')}
       </ol>${renderAssumptions(theory, h)}

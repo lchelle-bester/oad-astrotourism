@@ -810,9 +810,8 @@ if (siteFooter) {
 }
 
 // THEORY OF CHANGE PAGE: THE FOLD-OPEN PARTS
-// Three kinds of button, all written hidden in the HTML (build/theory.js), with every part open,
+// Two kinds of button, all written hidden in the HTML (build/theory.js), with every part open,
 // so without JavaScript nothing is hidden and nothing is lost:
-//  - "Read in full" on each pathway row opens OAD's full wording under its three stages,
 //  - "Show" on the assumptions panel opens the assumptions behind each stage,
 //  - "Show" on the two lists in "Who it serves", on phones only (below 57.5em, the CSS width):
 //    side by side on a wider screen both lists are always open and the button stays hidden.
@@ -836,25 +835,10 @@ if (theoryPage) {
     button.addEventListener('click', () => setTheoryFold(button, button.getAttribute('aria-expanded') !== 'true'))
   })
 
-  // Rows and the assumptions panel start closed, at every width
-  theoryPage.querySelectorAll('.toc-fold--row, .toc-fold--assumptions').forEach((button) => {
+  // The assumptions panel starts closed, at every width
+  theoryPage.querySelectorAll('.toc-fold--assumptions').forEach((button) => {
     button.hidden = false
     setTheoryFold(button, false)
-  })
-
-  // A click or tap anywhere on a pathway row opens and closes it, not only on its button (28 Nov 2026,
-  // L'chelle). The button stays the control for the keyboard and screen readers, so this adds nothing
-  // new to Tab. Clicks on the button itself are left to the button (or it would toggle twice), and a click
-  // that ends a text selection is ignored, so the words can still be selected and copied.
-  theoryPage.querySelectorAll('.toc-pathway').forEach((row) => {
-    const button = row.querySelector('.toc-fold--row')
-    if (!button) return
-    row.classList.add('toc-pathway--clickable')
-    row.addEventListener('click', (event) => {
-      if (button.contains(event.target) || event.target.closest('a')) return
-      if (String(window.getSelection()).length) return
-      setTheoryFold(button, button.getAttribute('aria-expanded') !== 'true')
-    })
   })
 
   // The two lists start closed on a phone and open (with no button) on a wider screen
