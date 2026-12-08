@@ -13,6 +13,7 @@ const {loadImpact, renderImpactPage} = require('./impact')
 const {loadCourse, renderCoursePage} = require('./course')
 const {loadSurvey, renderSurveyPage} = require('./survey')
 const {loadCommunity, renderCommunityPage} = require('./community')
+const {loadResources, renderResourcesPage} = require('./resources')
 
 const ROOT = path.join(__dirname, '..')
 const SITE_DIR = path.join(ROOT, 'site')
@@ -243,6 +244,7 @@ const PROJECT_DIR = 'assets/images/projects'
 const IMPACT_DIR = 'assets/images/impact'
 const COURSE_DIR = 'assets/images/course'
 const COMMUNITY_DIR = 'assets/images/community'
+const RESOURCES_DIR = 'assets/images/resources'
 // One shape: wide (15 by 8). The square shape for the phone rows was dropped on
 // 30 Oct 2026, when the photos of posts 2 and 3 were taken off phones.
 // feature (16 by 9, was 16 by 10 until 6 Nov 2026) is the big photo of the newest post
@@ -675,7 +677,7 @@ async function main() {
 
   // The four pillars, in order round the circle (Sanity enforces exactly four)
   const pillarsSection = await sanityQuery(
-    '*[_id == "pillarsSection"][0]{eyebrow, heading, helper, helperPhone, pillars[]{name, description, links[]{label, page, url}, ' +
+    '*[_id == "pillarsSection"][0]{heading, helper, helperPhone, pillars[]{name, description, links[]{label, page, url}, ' +
       '"photo": photo{alt, credit, hotspot, crop, "url": asset->url, "assetId": asset->_id, ' +
       '"width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}}}',
   )
@@ -821,12 +823,24 @@ async function main() {
     communityImage = await fetchArticleImage(community.photo, {slug: 'community', title: 'Community page'}, communityFiles, {tag: 'hero', widths: [800, 1280, 1920, 2560], dir: COMMUNITY_DIR, native: true, quality: {webp: 78, jpg: 82}})
   }
 
+  // The Resources page (Phase 14): the three guide photos, cut 4 by 5 around the editor's hotspot (the panels are
+  // taller than wide). Left out, with a note, until the document is published.
+  const sitePagesModule = await import(pathToFileURL(path.join(ROOT, 'studio', 'schemaTypes', 'sitePages.mjs')).href)
+  const resources = await loadResources({sanityQuery, safeUrl, pageAddresses: sitePagesModule.sitePages.map((p) => p.value)})
+  const resourcesFiles = []
+  const resourcesImages = []
+  if (resources) {
+    for (const [i, guide] of resources.guides.entries()) {
+      resourcesImages.push(await fetchArticleImage(guide.photo, {slug: `resources-guide-${i + 1}`, title: `Resources page, guide ${i + 1}`}, resourcesFiles, {tag: 'guide', widths: [480, 800, 1100], ratio: 4 / 5, dir: RESOURCES_DIR, quality: {webp: 76, jpg: 80}}))
+    }
+  }
+
   const siteSettings = await fetchSiteSettings()
 
   const footer = renderFooter(siteSettings)
 
   // newsCurrent marks "News" in the header on the News section's pages
-  const data = {hero, caseSection, pillarsSection, impactSection, newsSection, siteSettings, footer, nav: {newsCurrent: '', projectsCurrent: '', directoryCurrent: '', theoryCurrent: '', impactCurrent: '', resourcesCurrent: '', courseCurrent: '', surveyCurrent: '', communityCurrent: ''}}
+  const data = {hero, caseSection, pillarsSection, impactSection, newsSection, siteSettings, footer, nav: {newsCurrent: '', projectsCurrent: '', directoryCurrent: '', theoryCurrent: '', impactCurrent: '', resourcesCurrent: '', resourcesPageCurrent: '', courseCurrent: '', surveyCurrent: '', communityCurrent: ''}}
 
   // Start from a clean dist/ and copy everything from site/ into it,
   // apart from the partials, which only exist to be inserted into pages.
@@ -870,6 +884,12 @@ async function main() {
   if (communityFiles.length) {
     fs.mkdirSync(path.join(DIST_DIR, COMMUNITY_DIR), {recursive: true})
     for (const file of communityFiles) fs.writeFileSync(path.join(DIST_DIR, COMMUNITY_DIR, file.name), file.data)
+  }
+
+  // The Resources page photos downloaded from Sanity
+  if (resourcesFiles.length) {
+    fs.mkdirSync(path.join(DIST_DIR, RESOURCES_DIR), {recursive: true})
+    for (const file of resourcesFiles) fs.writeFileSync(path.join(DIST_DIR, RESOURCES_DIR, file.name), file.data)
   }
 
   // The partner logos downloaded from Sanity
@@ -990,6 +1010,19 @@ async function main() {
     console.log(`Community page: written, ${community.reasons.length} reasons, ${community.upcoming.length} upcoming and ${community.past.length} past sessions, ${communityImage ? 'photo' : 'no photo'}`)
   } else {
     console.log('Community page: not published in Sanity yet, so the page is not written.')
+  }
+
+  // The Resources page (Phase 14)
+  if (resources) {
+    const {file, page} = renderResourcesPage(resources, {escapeHtml, siteUrl: SITE_URL}, {images: resourcesImages})
+    const resourcesTemplate = insertPartials(fs.readFileSync(path.join(SITE_DIR, 'templates', 'resources.html'), 'utf8'))
+    const target = path.join(DIST_DIR, file)
+    fs.mkdirSync(path.dirname(target), {recursive: true})
+    fs.writeFileSync(target, renderTemplate(resourcesTemplate, {...data, nav: {...data.nav, resourcesCurrent: ' aria-current="true"', resourcesPageCurrent: ' aria-current="page"'}, page}))
+    const stepCount = resources.stages.reduce((sum, st) => sum + st.steps.length, 0)
+    console.log(`Resources page: written, ${resources.guides.length} guides (${resourcesImages.filter(Boolean).length} with a photo), ${stepCount} steps, ${resources.lessons.length} lessons, ${resources.toolGroups.length} tool groups, ${resources.exploreCards.length} cards`)
+  } else {
+    console.log('Resources page: not published in Sanity yet, so the page is not written.')
   }
 
   // The Global Survey Report page (Phase 12): counted from the survey response documents. Left out, with a note,

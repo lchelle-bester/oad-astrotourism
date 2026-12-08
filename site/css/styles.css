@@ -1222,16 +1222,6 @@ h3 {
   background: var(--color-night);
 }
 
-.pillars__eyebrow {
-  margin: 0 0 1rem;
-  color: var(--color-accent-soft);
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
 .pillars__heading {
   margin: 0;
   font-size: 1.875rem;
@@ -1634,12 +1624,6 @@ h3 {
     padding-left: 52px;
   }
 
-  .pillars--ring .pillars__eyebrow {
-    margin-bottom: 0.5rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-  }
-
   .pillars--ring .pillars__helper {
     margin-top: 0.5rem;
   }
@@ -1752,11 +1736,6 @@ h3 {
        (which starts 36 before the text block), wrapping onto two lines on
        narrower screens. On most laptops it fits on one line. */
     max-width: calc((100% - var(--pair)) / 2 + 640 * var(--s) + 114 * var(--px) - var(--gutter) - 1.5rem);
-  }
-
-  .pillars--ring .pillars__eyebrow {
-    margin-bottom: calc(16 * var(--s));
-    font-size: max(0.75rem, 14 * var(--s));
   }
 
   .pillars--ring .pillars__heading {

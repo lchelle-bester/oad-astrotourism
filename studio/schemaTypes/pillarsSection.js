@@ -12,13 +12,6 @@ export const pillarsSection = defineType({
   type: 'document',
   fields: [
     defineField({
-      name: 'eyebrow',
-      title: 'Eyebrow',
-      type: 'string',
-      description: 'The small line above the heading, for example "Four pillars".',
-      validation: (Rule) => Rule.required().error('Add the eyebrow.'),
-    }),
-    defineField({
       name: 'heading',
       title: 'Heading',
       type: 'string',
