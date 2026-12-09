@@ -10287,12 +10287,6 @@ a.survey-init__name {
   text-underline-offset: 0.2em;
 }
 
-.rs-guides__hint {
-  margin: 0.75rem 0 0;
-  color: rgb(255 255 255 / 0.7);
-  font-size: 0.875rem;
-}
-
 /* ---- THE NINE STEPS ---- */
 .rs-steps {
   --rs-c: var(--brand-yellow);
@@ -10969,10 +10963,6 @@ details[open] > summary > .rs-chevron {
 
   .rs-guide__title {
     font-size: 0.9375rem;
-  }
-
-  .rs-guides__hint {
-    display: none;
   }
 
   .rs-steps__head {

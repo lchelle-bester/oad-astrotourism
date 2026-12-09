@@ -232,7 +232,6 @@ function renderGuides(c, h, images) {
         <ul class="rs-guides__list" role="list" aria-label="The three guides">${panels}
         </ul>
       </div>
-      <div class="rs-wrap"><p class="rs-guides__hint">Three guides. Swipe to see them all &rarr;</p></div>
     </section>`
 }
 
