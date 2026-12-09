@@ -423,10 +423,9 @@ function renderPlaces(s, h) {
       </section>`
 }
 
-// The panel beside the map on a wide screen (main.js shows it and fills it from the list above). Its heading is
+// The panel (main.js shows it and fills it from the list above; beside the map from 1100px, under it below). Its heading is
 // for screen readers; the country's name under it is the visible title.
 function renderPanel(s, h) {
-  const total = s.listed.length
   return `
         <div class="survey-panel" hidden>
           <h2 class="visually-hidden">Initiatives by country</h2>
@@ -440,7 +439,6 @@ function renderPanel(s, h) {
           </div>
           <p class="survey-panel__count"></p>
           <div class="survey-panel__body"></div>
-          <p class="survey-panel__hint">${total ? `${total} ${plural(total, "initiative")} ${total === 1 ? "is" : "are"} listed by name; ` : ""}the dots on the map count all ${s.n} answers.</p>
           <p class="visually-hidden" role="status" id="survey-panel-status"></p>
         </div>`
 }

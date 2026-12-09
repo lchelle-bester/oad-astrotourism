@@ -9324,15 +9324,6 @@ a.survey-init__name {
   font-size: 1rem;
 }
 
-.survey-panel__hint {
-  margin: 1.25rem 0 0;
-  padding-top: 1rem;
-  border-top: 1px solid var(--survey-line);
-  color: var(--survey-dim);
-  font-size: 0.9375rem;
-  line-height: 1.5;
-}
-
 /* ---- the dots when they can be chosen (main.js adds .survey-map__frame--live from 920px) ---- */
 .survey-map__frame--live .survey-map__dot {
   cursor: pointer;
