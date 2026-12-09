@@ -21,6 +21,8 @@ const positionsFile = require('./map-positions.json')
 
 const PAGE_FILE = 'projects/survey-report/index.html'
 const PAGE_PATH = '/projects/survey-report/'
+// The country the map opens on (L'chelle, 9 Dec 2026: South Africa). If it has no dot (no answers), the country with the most answers is used.
+const START_COUNTRY = 'ZA'
 
 const PAGE_QUERY =
   '*[_id == "surveyReportPage"][0]{intro, statusLine, surveyUrl, buttonLabel, responsesNote, groupingNote, offersNote, ' +
@@ -427,7 +429,7 @@ function renderPlaces(s, h) {
 // for screen readers; the country's name under it is the visible title.
 function renderPanel(s, h) {
   return `
-        <div class="survey-panel" hidden>
+        <div class="survey-panel" data-start="${START_COUNTRY}" hidden>
           <h2 class="visually-hidden">Initiatives by country</h2>
           <label class="survey-panel__pick"><span class="survey-panel__pick-label">Choose a country</span><select class="survey-panel__select"></select></label>
           <div class="survey-panel__head">

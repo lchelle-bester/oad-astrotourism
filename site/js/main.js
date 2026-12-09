@@ -1324,7 +1324,7 @@ if (heroWordBox && document.fonts) {
 // pixels wide; and a country picker (the phone's own list) chooses any country by name. The dots are a radio
 // group, like the Impact map: one Tab stop, the arrow keys move west to east and back, Home and End jump to the
 // ends; the panel's arrows do the same and keep the focus on the pressed arrow. A hidden status line says the
-// country. The country with the most answers is chosen when the page opens.
+// country. The country in data-start (South Africa) is chosen when the page opens.
 const surveyExplore = document.querySelector('.survey-explore')
 if (surveyExplore) {
   const frame = surveyExplore.querySelector('.survey-map__frame')
@@ -1340,7 +1340,9 @@ if (surveyExplore) {
   const TAP_REACH = 28
 
   if (dots.length && places) {
-    let chosen = dots.reduce((best, dot, k) => (parseFloat(dot.style.getPropertyValue('--d')) > parseFloat(dots[best].style.getPropertyValue('--d')) ? k : best), 0)
+    // The map opens on the country in data-start (South Africa); if that has no dot, on the country with the most answers
+    const startDot = dots.findIndex((dot) => dot.dataset.country === panel.dataset.start)
+    let chosen = startDot >= 0 ? startDot : dots.reduce((best, dot, k) => (parseFloat(dot.style.getPropertyValue('--d')) > parseFloat(dots[best].style.getPropertyValue('--d')) ? k : best), 0)
 
     function show(index, {announce = true, focusDot = false, focusArrow = null, reveal = false} = {}) {
       chosen = index
