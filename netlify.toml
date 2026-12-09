@@ -7,3 +7,99 @@
 # Pinned so Netlify builds with the same Node major version as my own machine.
 [build.environment]
   NODE_VERSION = "24"
+
+# CACHING (9 Dec 2026). Without these lines a returning visitor's browser asks the server about every file again.
+# HTML, CSS and JavaScript keep Netlify's default (the browser checks, and gets a tiny "not changed" answer if so):
+# their file names do not change when they are edited, so a long cache would show old pages.
+#
+# 1. Photos made at build time carry a hash of their content in the file name (news, pillars, projects, impact,
+#    course, community, resources, partners): a changed photo has a new name, so they can be kept for a year.
+#    (The 15 YouTube stills in the news folder have no hash; a video's still practically never changes.)
+[[headers]]
+  for = "/assets/images/news/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/images/pillars/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/images/projects/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/images/impact/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/images/course/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/images/community/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/images/resources/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/images/partners/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/downloads/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# 2. Fonts: file names are specific to the font and weight (a new font gets new file names).
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# 3. Files that keep the same name when they are replaced (the hero video, poster and cut-out, the logos, the
+#    design drawings, the map, the goal icons; listed folder by folder so that no path matches two rules): kept for a day, and for a month after that the browser shows its
+#    copy at once and checks for a new one in the background, so a replaced file shows on the next visit but one.
+[[headers]]
+  for = "/assets/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=2592000"
+
+[[headers]]
+  for = "/assets/images/case/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=2592000"
+
+[[headers]]
+  for = "/assets/images/proof/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=2592000"
+
+[[headers]]
+  for = "/assets/images/sdg/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=2592000"
+
+[[headers]]
+  for = "/assets/images/map/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=2592000"
+
+[[headers]]
+  for = "/assets/images/logos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=2592000"
+
+[[headers]]
+  for = "/assets/images/favicon/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=2592000"

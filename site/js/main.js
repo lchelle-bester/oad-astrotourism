@@ -97,19 +97,30 @@ if (header && nav && menuButton && main) {
 // HERO VIDEO
 // The video has no autoplay attribute and preload="none", so it downloads nothing
 // until this code starts it. It only plays when the visitor has not asked their
-// device to reduce motion and the current layout shows the video. Otherwise the
-// poster image underneath stays visible.
+// device to reduce motion, the current layout shows the video, and the visitor is not
+// saving data (9 Dec 2026, low-data check): the video is about 1.2 MB on a phone, more
+// than the rest of the home page together, so it is not started when the browser says
+// "data saver" is on or the connection is as slow as 2G. Otherwise the poster image
+// underneath stays visible. (Only some browsers tell pages this; the others get the video.)
 // No pause button, by decision (see decisions log): this fails WCAG 2.2.2.
 
 const heroVideo = document.querySelector('.hero__video')
 
 if (heroVideo) {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const reduceData = window.matchMedia('(prefers-reduced-data: reduce)')
+  const connection = navigator.connection
+
+  function savingData() {
+    if (reduceData.matches) return true
+    if (!connection) return false
+    return Boolean(connection.saveData) || connection.effectiveType === 'slow-2g' || connection.effectiveType === '2g'
+  }
 
   function updateHeroVideo() {
     const shown = getComputedStyle(heroVideo).display !== 'none'
 
-    if (shown && !reduceMotion.matches) {
+    if (shown && !reduceMotion.matches && !savingData()) {
       // play() can be refused, for example in a phone's low power mode.
       // Then the poster simply stays.
       heroVideo.play().catch(() => {})
@@ -119,6 +130,8 @@ if (heroVideo) {
   }
 
   reduceMotion.addEventListener('change', updateHeroVideo)
+  reduceData.addEventListener('change', updateHeroVideo)
+  if (connection && connection.addEventListener) connection.addEventListener('change', updateHeroVideo)
   window.addEventListener('resize', updateHeroVideo) // the layout decides whether the video is shown
   updateHeroVideo()
 }
