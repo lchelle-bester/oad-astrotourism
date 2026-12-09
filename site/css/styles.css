@@ -3287,6 +3287,23 @@ h3 {
   margin-top: 3rem;
 }
 
+/* The newest post is also the first card of the list. The featured block shows it from 640px; below that, where
+   the grid is one column, the block is hidden and this card shows instead, so a phone gets the same plain list
+   as the older pages (L'chelle, 9 Dec 2026). */
+.news-page__item--latest {
+  display: none;
+}
+
+@media not all and (min-width: 40em) {
+  .news-feature {
+    display: none;
+  }
+
+  .news-page__item--latest {
+    display: list-item;
+  }
+}
+
 .news-page__empty {
   margin: 0;
   color: rgb(255 255 255 / 0.85);

@@ -97,7 +97,9 @@ function renderFeature(post, h) {
     shape: 'feature',
     className: 'news-feature__photo',
     sizes: '(min-width: 57.5em) 55vw, 100vw',
-    lazy: false,
+    // Lazy since 9 Dec 2026: on a phone this block is hidden (the newest post is shown as a plain card instead),
+    // and a lazy picture inside a hidden block is never downloaded. Where it shows it is in view, so it still loads at once.
+    lazy: true,
   })
   return `
       <article class="news-feature">${photo}
@@ -178,7 +180,9 @@ function renderNewsListPages(posts, h) {
     pages.forEach((pagePosts, i) => {
       const number = i + 1
       const featured = number === 1 && pagePosts.length ? pagePosts[0] : null
-      const cardPosts = featured ? pagePosts.slice(1) : pagePosts
+      // On page 1 the newest post is ALSO the first card of the list: it is hidden from 640px (the featured block
+      // shows) and shown below it, where the grid is one column and the page looks like the older pages (L'chelle, 9 Dec 2026)
+      const cardPosts = pagePosts
       const url = listUrl(list.key, number)
       const name = list.key === 'all' ? 'News' : `${list.label} | News`
       result.push({
@@ -190,7 +194,7 @@ function renderNewsListPages(posts, h) {
           filter: renderFilter(list.key, h),
           featured: featured ? renderFeature(featured, h) : '',
           cards: cardPosts.length
-            ? `<ul class="news-page__list">${h.renderNewsCards(cardPosts, {itemClass: 'news-page__item', lead: false, level: 2})}
+            ? `<ul class="news-page__list">${h.renderNewsCards(cardPosts, {itemClass: 'news-page__item', lead: false, level: 2}).replace('class="news-page__item"', featured ? 'class="news-page__item news-page__item--latest"' : 'class="news-page__item"')}
       </ul>`
             : '',
           empty: list.posts.length ? '' : renderEmpty(list.key, h),
