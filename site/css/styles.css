@@ -837,15 +837,21 @@ h3 {
     right: 0;
     top: calc(538 * var(--u));   /* ends at y 650, the bottom of the video, in full night (9 Dec 2026) */
     z-index: 1;
-    height: calc(112 * var(--u));
-    background: linear-gradient(to bottom,
-      rgb(15 27 43 / 0) 0%,
-      rgb(15 27 43 / 0.05) 12%,
-      rgb(15 27 43 / 0.18) 30%,
-      rgb(15 27 43 / 0.42) 50%,
-      rgb(15 27 43 / 0.72) 70%,
-      rgb(15 27 43 / 0.92) 88%,
-      var(--color-night) 100%);
+    /* 1px longer than the fade, with a solid night strip over the last 8px (7px of video and 1px below): on
+       screens where the video's bottom edge falls between two device pixels, the last rows of picture showed
+       as a faint lighter line (found 9 Dec 2026 at 412px wide, 2.625x, and 375px, 2x). The strip and the fade
+       overlap by 4px so no hairline gap can open between them. */
+    height: calc(112 * var(--u) + 1px);
+    background:
+      linear-gradient(var(--color-night), var(--color-night)) 0 100% / 100% 8px no-repeat,
+      linear-gradient(to bottom,
+        rgb(15 27 43 / 0) 0%,
+        rgb(15 27 43 / 0.05) 12%,
+        rgb(15 27 43 / 0.18) 30%,
+        rgb(15 27 43 / 0.42) 50%,
+        rgb(15 27 43 / 0.72) 70%,
+        rgb(15 27 43 / 0.92) 88%,
+        var(--color-night) 100%) 0 0 / 100% calc(112 * var(--u) - 6px) no-repeat;
     pointer-events: none;
   }
 
