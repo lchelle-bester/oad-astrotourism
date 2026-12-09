@@ -7936,17 +7936,32 @@ a.news-pager__link:focus-visible {
   text-transform: uppercase;
 }
 
+/* On a phone the four parts are one row of cards that scrolls sideways inside itself, like the guides on the
+   Guides and toolkit page (L'chelle, 9 Dec 2026): each card snaps into place and the next one peeks in at the
+   edge; the row runs to the screen edges and never widens the page. Cards are as tall as the tallest. */
 .course-parts {
-  display: grid;
+  display: flex;
   gap: 0.75rem;
-  margin-top: 1.5rem;
+  margin: 1.5rem calc(-1 * var(--course-side)) 0;
+  padding: 0 var(--course-side) 0.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--course-side);
+  scrollbar-width: thin;
 }
 
-/* On a phone each part is a soft card */
+.course-parts:focus-visible {
+  outline-offset: -3px;
+}
+
+/* A soft card */
 .course-part {
+  flex: 0 0 min(84%, 21rem);
   padding: 1.25rem 1.125rem 0.25rem;
   border-radius: 0.75rem;
   background: rgb(255 255 255 / 0.06);
+  scroll-snap-align: start;
+  scroll-snap-stop: always; /* a fast flick moves one card, never skips one */
 }
 
 .course-part__label {
@@ -8207,15 +8222,21 @@ a.news-pager__link:focus-visible {
     font-size: 0.8125rem;
   }
 
+  /* From 920px the parts are a grid again: the swipe row and its hint are for phones and tablets */
   .course-parts {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 2.5rem;
     row-gap: 3rem;
-    margin-top: 2.5rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
   }
 
   /* On desktop the parts are plain columns, not cards, and say only "Part 1" */
   .course-part {
+    flex: none;
     padding: 0;
     border-radius: 0;
     background: none;
