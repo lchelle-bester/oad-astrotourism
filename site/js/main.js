@@ -1425,3 +1425,25 @@ if (surveyExplore) {
     }))
   }
 }
+
+// THE ONLINE COURSE PAGE: THE FOUR PARTS (9 Dec 2026)
+// Below 920px (57.5em) the four parts are a row that scrolls sideways (CSS). A scrolling area needs a way in for
+// the keyboard, so then it becomes one Tab stop with a name (arrow keys scroll it); from 920px it is a plain grid
+// and none of this is set.
+const courseParts = document.querySelector('.course-parts')
+if (courseParts) {
+  const narrow = window.matchMedia('not all and (min-width: 57.5em)')
+  function setCourseParts() {
+    if (narrow.matches) {
+      courseParts.tabIndex = 0
+      courseParts.setAttribute('role', 'region')
+      courseParts.setAttribute('aria-label', 'The four parts of the course, scroll sideways')
+    } else {
+      courseParts.removeAttribute('tabindex')
+      courseParts.removeAttribute('role')
+      courseParts.removeAttribute('aria-label')
+    }
+  }
+  narrow.addEventListener('change', setCourseParts)
+  setCourseParts()
+}
