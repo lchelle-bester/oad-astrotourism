@@ -9462,6 +9462,60 @@ a.survey-init__name {
   }
 }
 
+/* 24c. THE SURVEY MAP: THE DOTS APPEAR (9 Dec 2026). The map (the land) is always there. When it scrolls into view
+   (main.js adds .is-drawn) each dot pops in, 0.6s, at its own moment: its delay is --r (0 to 1, a fixed scatter written
+   by build/survey.js, so the order looks random, like stars coming out) times 1.4s. Hidden beforehand ONLY where
+   scripts are on and motion is allowed; if the script never runs, the dots appear by themselves after 5 seconds
+   (.js-map is added by the script and switches that off). */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .survey-map:not(.is-drawn) .survey-map__dot {
+    opacity: 0;
+    scale: 0.3;
+  }
+
+  .survey-map:not(.is-drawn):not(.js-map) .survey-map__dot {
+    animation: survey-map-fallback 0.01s 5s forwards;
+  }
+
+  .survey-map.is-drawn .survey-map__dot {
+    animation: survey-dot-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+    animation-delay: calc(var(--r, 0) * 1.4s);
+  }
+}
+
+@keyframes survey-dot-in {
+  from { opacity: 0; scale: 0.3; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes survey-map-fallback {
+  to { opacity: 1; scale: 1; }
+}
+
+/* PHOTOS FADE IN AS THEY LOAD (9 Dec 2026, main.js): a photo still loading when the script runs is hidden until it
+   arrives, then fades in over half a second. */
+img.is-fading {
+  opacity: 0 !important;
+}
+
+img.is-fading-in {
+  animation: img-fade-in 0.5s ease-out;
+}
+
+@keyframes img-fade-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img.is-fading {
+    opacity: 1 !important;
+  }
+
+  img.is-fading-in {
+    animation: none;
+  }
+}
+
 /* 25. THE COMMUNITY PAGE (/resources/community/, Phase 13, 1 Dec 2026; mock-ups in docs/community/).
    Phone first; the desktop rules start at 920px (57.5em), like the other pages. Five bands: the top (night, with
    the photo), Why join (night), Live sessions (navy), Community sessions (night) and the last band (teal).

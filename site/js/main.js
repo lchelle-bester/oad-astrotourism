@@ -1460,3 +1460,43 @@ if (courseParts) {
   narrow.addEventListener('change', setCourseParts)
   setCourseParts()
 }
+
+// PHOTOS FADE IN AS THEY LOAD (9 Dec 2026)
+// A photo that is still on its way when this runs is hidden and fades in when it arrives, instead of popping in
+// (smoother on a slow connection too). Photos that are already there are never touched, so nothing flickers; the
+// hero pictures are left out; nothing happens with reduced motion or without JavaScript, so no photo can stay hidden
+// because of this. A photo that fails to load is simply shown (its alt text).
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('main img').forEach((img) => {
+    if (img.closest('.hero') || (img.complete && img.naturalWidth > 0)) return
+    img.classList.add('is-fading')
+    img.addEventListener('load', () => {
+      img.classList.remove('is-fading')
+      img.classList.add('is-fading-in')
+      img.addEventListener('animationend', () => img.classList.remove('is-fading-in'), {once: true})
+    }, {once: true})
+    img.addEventListener('error', () => img.classList.remove('is-fading'), {once: true})
+  })
+}
+
+// THE GLOBAL SURVEY REPORT MAP: THE DOTS APPEAR (9 Dec 2026)
+// The map itself is always there; when it scrolls into view the dots pop in one by one, in a scattered order like
+// stars coming out (CSS does the animation, each dot has its own moment in --r). Once only. The CSS hides the dots
+// before this runs only when scripts are on and motion is allowed (@media scripting: enabled), and shows them by
+// themselves after 5 seconds if this never runs, so they can never stay hidden. With reduced motion nothing is
+// hidden or moved.
+const surveyDrawMap = document.querySelector('.survey-map')
+if (surveyDrawMap) {
+  surveyDrawMap.classList.add('js-map')
+  const canDraw = window.matchMedia('(scripting: enabled) and (prefers-reduced-motion: no-preference)').matches
+  if (!canDraw || !('IntersectionObserver' in window)) {
+    surveyDrawMap.classList.add('is-drawn')
+  } else {
+    const drawWatcher = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return
+      surveyDrawMap.classList.add('is-drawn')
+      drawWatcher.disconnect()
+    }, {threshold: 0.35})
+    drawWatcher.observe(surveyDrawMap)
+  }
+}

@@ -24,6 +24,15 @@ const PAGE_PATH = '/projects/survey-report/'
 // The country the map opens on (L'chelle, 9 Dec 2026: South Africa). If it has no dot (no answers), the country with the most answers is used.
 const START_COUNTRY = 'ZA'
 
+// Each dot appears at its own moment when the map is drawn (0 to 1, times the length of the show, see CSS 24c): a
+// fixed scatter worked out from the country code, so the order looks random, like stars coming out, but is the same
+// at every build (no build-to-build changes in the HTML).
+function scatter(code) {
+  let h = 2166136261
+  for (const ch of code) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)
+  return (((h >>> 0) % 1000) / 1000).toFixed(3)
+}
+
 const PAGE_QUERY =
   '*[_id == "surveyReportPage"][0]{intro, statusLine, surveyUrl, buttonLabel, responsesNote, groupingNote, offersNote, ' +
   'sustainabilityIntro, sustainabilityNote, partnersText, ctaHeading, ctaText}'
@@ -319,7 +328,7 @@ function renderHero(s, page, h) {
       // The words shown on hover (main.js), the same as the panel and the list: for example "India: 12 answers · 9 listed"
       const listedHere = s.listed.filter((x) => x.country === c.code).length
       const label = `${c.name}: ${answers(c.count)}${listedHere ? ` · ${listedHere} listed` : ''}`
-      return [`<span class="survey-map__dot" data-s="${swatch}" data-country="${c.code}" style="left: ${at.x}%; top: ${y.toFixed(2)}%; --d: ${d}" data-label="${h.escapeHtml(label)}"></span>`]
+      return [`<span class="survey-map__dot" data-s="${swatch}" data-country="${c.code}" style="left: ${at.x}%; top: ${y.toFixed(2)}%; --d: ${d}; --r: ${scatter(c.code)}" data-label="${h.escapeHtml(label)}"></span>`]
     })
     .join('\n          ')
 
