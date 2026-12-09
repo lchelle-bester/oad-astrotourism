@@ -1199,6 +1199,23 @@ if (surveyMap) {
   })
 }
 
+// THE RESOURCES PAGE: THE LESSONS (9 Dec 2026)
+// Each lesson is a <details>. A click or tap anywhere in its open area closes it, not only on the title row.
+// Links are left alone, and so is a click that ends a text selection, so the words can still be copied.
+// The title row (summary) is already a button of its own, so it is not touched. Keyboard use is unchanged.
+document.querySelectorAll('.rs-lesson__open').forEach((open) => {
+  open.addEventListener('click', (event) => {
+    if (event.target.closest('a')) return
+    const selection = window.getSelection()
+    if (selection && !selection.isCollapsed) return
+    const details = open.closest('details')
+    if (!details) return
+    details.open = false
+    const summary = details.querySelector('summary')
+    if (summary) summary.focus({ preventScroll: true })
+  })
+})
+
 // THE RESOURCES PAGE: THE NINE STEPS (Phase 14, 8 Dec 2026)
 // The steps are written twice in the HTML (build/resources.js): a route line with a panel (desktop) and a plain
 // list (phones). Without JavaScript only the list shows, with every step open. This shows one of the two for the

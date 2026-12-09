@@ -10726,6 +10726,7 @@ details[open] > summary > .rs-chevron {
 }
 
 .rs-lesson__open {
+  cursor: pointer; /* a click anywhere in the open area closes the lesson (main.js) */
   padding: 0 0 1.5rem 2.5rem;
 }
 
