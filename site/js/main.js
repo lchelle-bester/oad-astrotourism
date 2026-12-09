@@ -114,7 +114,9 @@ if (heroVideo) {
   function savingData() {
     if (reduceData.matches) return true
     if (!connection) return false
-    return Boolean(connection.saveData) || connection.effectiveType === 'slow-2g' || connection.effectiveType === '2g'
+    // Only the visitor's own Data Saver choice counts. The connection label (effectiveType) was dropped on
+    // 9 Dec 2026: Chrome reports real 3G, and DevTools' Slow 3G, as "2g" or "slow-2g", so 3G users lost the video.
+    return Boolean(connection.saveData)
   }
 
   function updateHeroVideo() {
