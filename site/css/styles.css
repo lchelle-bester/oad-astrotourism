@@ -1561,14 +1561,29 @@ h3 {
   border-top: 1px solid rgb(255 255 255 / 0.15);
 }
 
+/* Arrows only, no words (L'chelle, 9 Dec 2026): each button's name for screen readers is set by main.js
+   ("Previous pillar: Community"). A 44px tap area, with the arrow at the edge it points to. */
 .pillars__step {
-  padding: 0.5rem 0;
+  display: flex;
+  align-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
   border: 0;
   background: none;
   color: rgb(255 255 255 / 0.78);
   font: inherit;
-  font-size: 1rem;
+  font-size: 1.5rem;
+  line-height: 1;
   cursor: pointer;
+}
+
+.pillars__step[data-step="-1"] {
+  justify-content: flex-start;
+}
+
+.pillars__step[data-step="1"] {
+  justify-content: flex-end;
 }
 
 .pillars__step[data-step="1"] {
