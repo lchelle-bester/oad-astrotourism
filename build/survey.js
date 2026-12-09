@@ -36,10 +36,12 @@ function scatter(code) {
 const PAGE_QUERY =
   '*[_id == "surveyReportPage"][0]{intro, statusLine, surveyUrl, buttonLabel, responsesNote, groupingNote, offersNote, ' +
   'sustainabilityIntro, sustainabilityNote, partnersText, ctaHeading, ctaText}'
-const RESPONSES_QUERY = '*[_type == "surveyResponse"]{_id, country, type, offers, sustainability}'
-// The initiatives listed by name (9 Dec 2026): OAD's public list, edited in the Studio. Not the survey responses,
-// which stay anonymous; these are only shown under their country's dot and in the list by country.
-const LISTED_QUERY = '*[_type == "listedInitiative"]{_id, name, country, place, website, offers} | order(name asc)'
+// One kind of entry (L'chelle, 9 Dec 2026): an initiative can have survey answers (counted in the charts), a tick "Show
+// on the map" with a name, place and website (shown by name under its country), or both. The charts count only entries
+// that have a type of initiative; the map lists the ticked ones.
+const RESPONSES_QUERY = '*[_type == "surveyResponse" && defined(type)]{_id, country, type, offers, sustainability}'
+// (the old separate "listedInitiative" documents are also read until the merge script has been run and they are gone)
+const LISTED_QUERY = '*[(_type == "surveyResponse" && listed == true) || _type == "listedInitiative"]{_id, name, country, place, website, offers} | order(name asc)'
 
 const clean = (value) => String(value ?? '').replace(/\s+/g, ' ').trim()
 const paragraphs = (value) => String(value ?? '').split(/\n\s*\n/).map(clean).filter(Boolean)
@@ -229,8 +231,8 @@ async function loadSurvey({sanityQuery, safeUrl, root}) {
   const countryCodes = new Set(countries.map((c) => c.code))
   const listed = listedRows.map((x) => {
     const where = `listed initiative "${clean(x.name) || x._id}"`
-    if (!clean(x.name)) fail(`${where} has no name. Open it in the Studio ("Listed initiatives") and add one.`)
-    if (!countryCodes.has(x.country)) fail(`${where} has no valid country. Open it in the Studio and choose one.`)
+    if (!clean(x.name)) fail(`${where} has no name. Open it in the Studio (Global Survey Report, Shown on the map) and add one, or untick "Show on the map".`)
+    if (!countryCodes.has(x.country)) fail(`${where} has no valid country (a region such as Latin America cannot be shown on the map). Open it in the Studio and choose a country.`)
     let website = null
     if (clean(x.website)) {
       website = safeUrl(x.website, ['https:', 'http:'])

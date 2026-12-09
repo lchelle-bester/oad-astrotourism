@@ -111,20 +111,23 @@ export default defineConfig({
                       .title('Page wording')
                       .id('surveyReportPage')
                       .child(S.document().schemaType('surveyReportPage').documentId('surveyReportPage')),
+                    // One list for everything (L'chelle, 9 Dec 2026): each entry is an initiative that can have survey answers
+                    // (counted in the charts), a tick "Show on the map" with a name and website, or both
                     S.listItem()
-                      .title('Survey responses')
+                      .title('Initiatives (all)')
                       .id('surveyResponses')
                       .child(
                         S.documentTypeList('surveyResponse')
-                          .title('Survey responses')
-                          .defaultOrdering([{field: 'country', direction: 'asc'}]),
+                          .title('Initiatives (all)')
+                          .defaultOrdering([{field: 'country', direction: 'asc'}, {field: 'name', direction: 'asc'}]),
                       ),
                     S.listItem()
-                      .title('Listed initiatives')
-                      .id('listedInitiatives')
+                      .title('Shown on the map')
+                      .id('listedOnTheMap')
                       .child(
-                        S.documentTypeList('listedInitiative')
-                          .title('Listed initiatives')
+                        S.documentList()
+                          .title('Shown on the map')
+                          .filter('_type == "surveyResponse" && listed == true')
                           .defaultOrdering([{field: 'country', direction: 'asc'}, {field: 'name', direction: 'asc'}]),
                       ),
                   ]),
