@@ -4,7 +4,7 @@ import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes'
 
 // Content types that only ever have one document
-const singletonTypes = new Set(['hero', 'caseSection', 'pillarsSection', 'impactSection', 'impactPage', 'onlineCoursePage', 'surveyReportPage', 'communityPage', 'siteSettings', 'theoryOfChange'])
+const singletonTypes = new Set(['hero', 'caseSection', 'pillarsSection', 'impactSection', 'impactPage', 'onlineCoursePage', 'surveyReportPage', 'communityPage', 'resourcesPage', 'siteSettings', 'theoryOfChange'])
 // The only actions an editor gets on those documents (no delete, no duplicate)
 const singletonActions = new Set(['publish', 'discardChanges', 'restore'])
 
@@ -65,6 +65,10 @@ export default defineConfig({
                       .id('theoryOfChange')
                       .child(S.document().schemaType('theoryOfChange').documentId('theoryOfChange')),
                     S.listItem()
+                      .title('Resources page')
+                      .id('resourcesPage')
+                      .child(S.document().schemaType('resourcesPage').documentId('resourcesPage')),
+                    S.listItem()
                       .title('Online course page')
                       .id('onlineCoursePage')
                       .child(S.document().schemaType('onlineCoursePage').documentId('onlineCoursePage')),
@@ -72,10 +76,6 @@ export default defineConfig({
                       .title('Community page')
                       .id('communityPage')
                       .child(S.document().schemaType('communityPage').documentId('communityPage')),
-                    S.listItem()
-                      .title('Global Survey Report page')
-                      .id('surveyReportPage')
-                      .child(S.document().schemaType('surveyReportPage').documentId('surveyReportPage')),
                   ]),
               ),
             S.divider(),
@@ -97,14 +97,37 @@ export default defineConfig({
                     {field: '_createdAt', direction: 'desc'},
                   ]),
               ),
-            // Every validated survey response (anonymous: country and answers only), A to Z by country
+            // Everything for the Global Survey Report page in one folder (L'chelle, 9 Dec 2026: not two separate
+            // entries): the page's wording, the survey responses (anonymous: country and answers only, A to Z by
+            // country) and the initiatives listed by name (public: no contact details, by country then name)
             S.listItem()
-              .title('Survey responses')
-              .id('surveyResponses')
+              .title('Global Survey Report')
+              .id('globalSurveyReport')
               .child(
-                S.documentTypeList('surveyResponse')
-                  .title('Survey responses')
-                  .defaultOrdering([{field: 'country', direction: 'asc'}]),
+                S.list()
+                  .title('Global Survey Report')
+                  .items([
+                    S.listItem()
+                      .title('Page wording')
+                      .id('surveyReportPage')
+                      .child(S.document().schemaType('surveyReportPage').documentId('surveyReportPage')),
+                    S.listItem()
+                      .title('Survey responses')
+                      .id('surveyResponses')
+                      .child(
+                        S.documentTypeList('surveyResponse')
+                          .title('Survey responses')
+                          .defaultOrdering([{field: 'country', direction: 'asc'}]),
+                      ),
+                    S.listItem()
+                      .title('Listed initiatives')
+                      .id('listedInitiatives')
+                      .child(
+                        S.documentTypeList('listedInitiative')
+                          .title('Listed initiatives')
+                          .defaultOrdering([{field: 'country', direction: 'asc'}, {field: 'name', direction: 'asc'}]),
+                      ),
+                  ]),
               ),
             // Every project in the directory, newest year first, then A to Z
             S.listItem()

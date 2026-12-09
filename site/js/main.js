@@ -1150,9 +1150,7 @@ document.querySelectorAll('.survey-donut').forEach((ring) => {
 
 // THE GLOBAL SURVEY REPORT PAGE: the label on the map
 // Pointing at a dot shows the country and the number of initiatives (from data-label) just above it
-// (L'chelle, 29 Nov 2026). A tap does the same on a touch screen, and a tap anywhere else hides it. The
-// country list below the map has the same facts for keyboards and screen readers, so the label is
-// hidden from them.
+// (L'chelle, 29 Nov 2026). It is hidden from screen readers: the dots' own names and the panel say the same.
 
 const surveyMap = document.querySelector('.survey-map__frame')
 if (surveyMap) {
@@ -1177,9 +1175,10 @@ if (surveyMap) {
   surveyMap.addEventListener('pointerout', (event) => {
     if (event.target.closest('.survey-map__dot') && event.pointerType === 'mouse') mapTip.hidden = true
   })
+  // The label on a click is for a mouse only: on a touch screen the tap chooses the country and the panel shows it
   surveyMap.addEventListener('click', (event) => {
     const dot = event.target.closest('.survey-map__dot')
-    if (dot) showMapTip(dot)
+    if (dot && event.pointerType === 'mouse') showMapTip(dot)
     else mapTip.hidden = true
   })
   document.addEventListener('click', (event) => {
@@ -1191,8 +1190,8 @@ if (surveyMap) {
 // The steps are written twice in the HTML (build/resources.js): a route line with a panel (desktop) and a plain
 // list (phones). Without JavaScript only the list shows, with every step open. This shows one of the two for the
 // width (920px, 57.5em, like the other pages), makes the route line a tab list (one Tab stop, arrow keys, Home and
-// End, like the pillars) and the list an accordion that opens one step at a time. The selected step is remembered
-// when the window is resized across 920px.
+// End, like the pillars) and the list a drop-down for each step: all closed when the page loads, one open at a
+// time. A step opened in the list stays the selected one on the route line if the window is widened past 920px.
 const resourcesSteps = document.querySelector('.rs-steps')
 if (resourcesSteps) {
   const route = resourcesSteps.querySelector('.rs-route')
@@ -1201,7 +1200,8 @@ if (resourcesSteps) {
   const panels = [...resourcesSteps.querySelectorAll('.rs-panel')]
   const headings = [...resourcesSteps.querySelectorAll('.rs-step__heading')]
   const isWide = window.matchMedia('(min-width: 57.5em)')
-  let current = 0
+  let current = 0 // the selected step on the route line (desktop), step 1 when the page loads
+  let opened = -1 // the open step in the phone list: none when the page loads (9 Dec 2026, L'chelle)
 
   // The words that tell people the steps can be opened (without JavaScript they cannot, and the page leaves them out)
   const hint = resourcesSteps.querySelector('.rs-steps__hint')
@@ -1259,6 +1259,11 @@ if (resourcesSteps) {
     button.className = 'rs-step__toggle'
     button.setAttribute('aria-controls', body.id)
     while (heading.firstChild) button.appendChild(heading.firstChild)
+    // the chevron that makes each step look like a drop-down; it turns when the step is open
+    const chevron = document.createElement('span')
+    chevron.className = 'rs-chevron'
+    chevron.setAttribute('aria-hidden', 'true')
+    button.appendChild(chevron)
     heading.appendChild(button)
     button.addEventListener('click', () => openStep(button.getAttribute('aria-expanded') === 'true' ? -1 : i))
     return {button, body}
@@ -1270,15 +1275,17 @@ if (resourcesSteps) {
       t.button.setAttribute('aria-expanded', String(open))
       t.body.hidden = !open
     })
-    if (index >= 0) current = index
+    opened = index
   }
 
   // WHICH LAYOUT: the route line from 920px, the list below
   function layout() {
     route.hidden = !isWide.matches
     list.hidden = isWide.matches
-    if (isWide.matches) selectTab(current, false)
-    else openStep(current)
+    // A step opened in the list is the one shown on the route line, and the other way round is not carried over:
+    // the list always starts closed
+    if (isWide.matches) selectTab(opened >= 0 ? opened : current, false)
+    else openStep(opened)
     setHint()
   }
 
@@ -1306,4 +1313,113 @@ if (heroWordBox && document.fonts) {
       heroWordBox.closest('.hero__content').style.setProperty('--word-bearing', bearing.toFixed(4))
     }
   })
+}
+
+// THE GLOBAL SURVEY REPORT PAGE: THE INITIATIVES BY COUNTRY (9 Dec 2026)
+// The HTML has one list (continents, then each country as a drop-down with its initiatives), which everyone gets
+// without JavaScript. With JavaScript, at every width, this hides the list, makes the dots on the map choosable
+// and shows the chosen country in the panel (beside the map from 1100px, under it below that), copied from the
+// list, so the words exist once. Phones (L'chelle, 9 Dec 2026, after the list-first version did not work for her):
+// a tap anywhere on the map chooses the nearest dot, even a near miss, because the dots there are only a few
+// pixels wide; and a country picker (the phone's own list) chooses any country by name. The dots are a radio
+// group, like the Impact map: one Tab stop, the arrow keys move west to east and back, Home and End jump to the
+// ends; the panel's arrows do the same and keep the focus on the pressed arrow. A hidden status line says the
+// country. The country with the most answers is chosen when the page opens.
+const surveyExplore = document.querySelector('.survey-explore')
+if (surveyExplore) {
+  const frame = surveyExplore.querySelector('.survey-map__frame')
+  const panel = surveyExplore.querySelector('.survey-panel')
+  const places = document.querySelector('.survey-places')
+  const select = panel.querySelector('.survey-panel__select')
+  const status = document.getElementById('survey-panel-status')
+  const dots = [...frame.querySelectorAll('.survey-map__dot')].sort((a, b) => parseFloat(a.style.left) - parseFloat(b.style.left))
+  const placeOf = (dot) => places && places.querySelector(`.survey-place[data-country="${dot.dataset.country}"]`)
+  const nameOf = (dot) => (placeOf(dot) ? placeOf(dot).querySelector('.survey-place__name').textContent : dot.dataset.country)
+  const countOf = (dot) => (placeOf(dot) ? placeOf(dot).querySelector('.survey-place__count').textContent : '')
+  // a tap counts for the nearest dot if it is within this distance of the dot's edge (CSS px)
+  const TAP_REACH = 28
+
+  if (dots.length && places) {
+    let chosen = dots.reduce((best, dot, k) => (parseFloat(dot.style.getPropertyValue('--d')) > parseFloat(dots[best].style.getPropertyValue('--d')) ? k : best), 0)
+
+    function show(index, {announce = true, focusDot = false, focusArrow = null, reveal = false} = {}) {
+      chosen = index
+      dots.forEach((dot, k) => {
+        dot.setAttribute('aria-checked', String(k === index))
+        dot.tabIndex = k === index ? 0 : -1
+      })
+      const place = placeOf(dots[index])
+      panel.querySelector('.survey-panel__title').textContent = nameOf(dots[index])
+      panel.querySelector('.survey-panel__count').textContent = countOf(dots[index])
+      if (place) {
+        const body = place.querySelector('.survey-place__body').cloneNode(true)
+        panel.querySelector('.survey-panel__body').replaceChildren(...body.childNodes)
+      }
+      select.value = String(index)
+      if (focusDot) dots[index].focus()
+      if (focusArrow) panel.querySelector(`.survey-panel__arrow[data-step="${focusArrow}"]`).focus()
+      if (announce && status) status.textContent = `${nameOf(dots[index])}, ${countOf(dots[index])}`
+      // After a tap on a phone, bring the panel's title into view if it is below the screen
+      if (reveal) {
+        const head = panel.querySelector('.survey-panel__head').getBoundingClientRect()
+        if (head.top > window.innerHeight - 80) {
+          const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          panel.scrollIntoView({block: 'start', behavior: smooth ? 'smooth' : 'auto'})
+        }
+      }
+    }
+
+    // The picker: every country with a dot, A to Z
+    dots
+      .map((dot, k) => ({k, name: nameOf(dot)}))
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .forEach(({k, name}) => select.add(new Option(`${name} (${countOf(dots[k])})`, String(k))))
+    select.addEventListener('change', () => show(Number(select.value)))
+
+    // Turn the map into the chooser and swap the list for the panel
+    places.hidden = true
+    panel.hidden = false
+    frame.classList.add('survey-map__frame--live')
+    frame.setAttribute('role', 'radiogroup')
+    frame.setAttribute('aria-label', 'Countries that answered: choose one to see its initiatives')
+    dots.forEach((dot) => {
+      dot.setAttribute('role', 'radio')
+      dot.setAttribute('aria-label', `${nameOf(dot)}, ${countOf(dot)}`)
+    })
+    show(chosen, {announce: false})
+
+    // A click or tap anywhere on the map chooses, among the dots within reach of it, the one whose middle is
+    // closest. Not simply the dot on top: a small dot drawn over a big one (Uruguay over Argentina) would
+    // otherwise win when the big one's middle is tapped.
+    frame.addEventListener('click', (event) => {
+      // a click with no position (from a script or an assistive tool) chooses the dot it was sent to
+      const direct = dots.indexOf(event.target.closest('.survey-map__dot'))
+      if (event.detail === 0 && direct >= 0) {
+        show(direct)
+        return
+      }
+      let k = -1
+      let closest = Infinity
+      dots.forEach((dot, i) => {
+        const r = dot.getBoundingClientRect()
+        const toMiddle = Math.hypot(event.clientX - (r.left + r.width / 2), event.clientY - (r.top + r.height / 2))
+        if (toMiddle - r.width / 2 > TAP_REACH) return
+        if (toMiddle < closest) { closest = toMiddle; k = i }
+      })
+      if (k >= 0) show(k, {reveal: true})
+    })
+    frame.addEventListener('keydown', (event) => {
+      const k = dots.indexOf(event.target.closest('.survey-map__dot'))
+      if (k < 0) return
+      const last = dots.length - 1
+      const target = {ArrowRight: k === last ? 0 : k + 1, ArrowDown: k === last ? 0 : k + 1, ArrowLeft: k === 0 ? last : k - 1, ArrowUp: k === 0 ? last : k - 1, Home: 0, End: last}[event.key]
+      if (target === undefined) return
+      event.preventDefault()
+      show(target, {focusDot: true})
+    })
+    panel.querySelectorAll('.survey-panel__arrow').forEach((button) => button.addEventListener('click', () => {
+      const step = Number(button.dataset.step)
+      show((chosen + step + dots.length) % dots.length, {focusArrow: String(step)})
+    }))
+  }
 }

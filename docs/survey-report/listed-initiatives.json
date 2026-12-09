@@ -1,0 +1,836 @@
+{
+  "source": "https://astrotourism.astro4dev.org/astrotourism-initiatives/ and the 53 pages it links to",
+  "read": "2026-12-09",
+  "note": "Public information only (name, place, website, what they offer). No emails, phone numbers or descriptions were copied. Organisation pages on Facebook or Instagram are fine as a website; a person's own social media account is never used (L'chelle, 9 Dec 2026). Review the flags before importing.",
+  "initiatives": [
+    {
+      "key": "init-01",
+      "name": "Sky hunting",
+      "country": "BD",
+      "place": null,
+      "website": null,
+      "offers": [
+        "stargazing-tours",
+        "astronomy-talks",
+        "camping-glamping",
+        "festivals-events",
+        "celestial-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/sky-hunting/",
+      "flags": [
+        "Not linked: the only link on OAD's page is a person's own Instagram account (asik_islam114), and personal social media is never shown (L'chelle, 9 Dec 2026). Add the initiative's own website or organisation page in the Studio if it has one."
+      ]
+    },
+    {
+      "key": "init-02",
+      "name": "Bangalore Astronomy Club",
+      "country": "IN",
+      "place": "Bangalore",
+      "website": "https://bangaloreastronomyclub.com/",
+      "offers": [
+        "stargazing-tours",
+        "camping-glamping",
+        "festivals-events",
+        "celestial-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/bangalore-astronomy-club-2/",
+      "flags": [
+        "OAD's list says \"India, Bangalore\" but its own page says \"Kashmir, India\"; the list's place is used."
+      ]
+    },
+    {
+      "key": "init-03",
+      "name": "Orbiting Minds",
+      "country": "IN",
+      "place": "Chennai",
+      "website": null,
+      "offers": [
+        "festivals-events",
+        "celestial-events",
+        "astronomy-talks"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/orbiting-minds/",
+      "flags": [
+        "Not linked yet: the only link on OAD's page is the Instagram account \"helioscaptures\", which may be a person's own account or a brand. Personal social media is never shown (L'chelle, 9 Dec 2026), so check which it is; if it is the initiative's or a brand's page, add it in the Studio."
+      ]
+    },
+    {
+      "key": "init-04",
+      "name": "Star vision Mobile planetarium & Astrotourism",
+      "country": "IN",
+      "place": "Hosur",
+      "website": null,
+      "offers": [],
+      "sourceUrl": "https://astrotourism.astro4dev.org/geoastro-oman-ras-al-jinz-turtle-reserve-stargazing-activity/",
+      "flags": [
+        "OAD's list links this name to the page of \"GeoAstro Oman Ras Al Jinz Turtle Reserve Stargazing Activity\", so its details are not known: no website, no features. Ask Joy for its own page or website.",
+        "OAD's list says \"India, Hosur\" but its own page says \"Ras Al Jinz, Oman\"; the list's place is used."
+      ]
+    },
+    {
+      "key": "init-05",
+      "name": "Astro-tourism in Spiti Valley",
+      "country": "IN",
+      "place": "Kaza, Himachal Pradesh",
+      "website": null,
+      "offers": [
+        "camping-glamping"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/astro-tourism-in-spiti-valley/",
+      "flags": []
+    },
+    {
+      "key": "init-06",
+      "name": "Heavens Over Himalayas",
+      "country": "IN",
+      "place": "Kashmir",
+      "website": null,
+      "offers": [
+        "stargazing-tours",
+        "camping-glamping",
+        "festivals-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/heavens-over-himalayas/",
+      "flags": []
+    },
+    {
+      "key": "init-07",
+      "name": "Astrocamp by Arc Educators",
+      "country": "IN",
+      "place": "Ladakh, Himachal, Rajasthan, Maharashtra, and Gujarat",
+      "website": "https://www.arceducators.in/",
+      "offers": [
+        "stargazing-tours",
+        "astronomy-talks",
+        "camping-glamping",
+        "festivals-events",
+        "celestial-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/astrocamp-by-arc-educators/",
+      "flags": []
+    },
+    {
+      "key": "init-08",
+      "name": "Travelling Telescope",
+      "country": "IN",
+      "place": "Ladakh",
+      "website": "https://www.instagram.com/travellingtelescope/",
+      "offers": [
+        "stargazing-tours",
+        "astronomy-talks",
+        "camping-glamping",
+        "festivals-events",
+        "celestial-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/travelling-telescope/",
+      "flags": []
+    },
+    {
+      "key": "init-09",
+      "name": "Sky For All",
+      "country": "IN",
+      "place": "Mumbai",
+      "website": "https://www.theskyexplorers.com/",
+      "offers": [
+        "stargazing-tours",
+        "camping-glamping",
+        "festivals-events",
+        "celestial-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/sky-for-all/",
+      "flags": []
+    },
+    {
+      "key": "init-10",
+      "name": "HIAL Observatory",
+      "country": "IN",
+      "place": "Phyang, Leh, Ladakh",
+      "website": null,
+      "offers": [
+        "stargazing-tours",
+        "astronomy-talks",
+        "festivals-events",
+        "celestial-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/hial-observatory/",
+      "flags": [
+        "OAD's page gives the same website as Sky For All (theskyexplorers.com), which looks like a copy slip: left out; check."
+      ]
+    },
+    {
+      "key": "init-11",
+      "name": "Celiztial",
+      "country": "ID",
+      "place": "Bali",
+      "website": "http://instagram.com/celiztial.astro",
+      "offers": [
+        "stargazing-tours",
+        "astronomy-talks",
+        "festivals-events",
+        "celestial-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/celiztial/",
+      "flags": []
+    },
+    {
+      "key": "init-12",
+      "name": "Development of Astrotourism in Sabu Island",
+      "country": "ID",
+      "place": "Sabu Island",
+      "website": null,
+      "offers": [
+        "stargazing-tours",
+        "camping-glamping"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/development-of-astrotourism-in-sabu-island/",
+      "flags": []
+    },
+    {
+      "key": "init-13",
+      "name": "Starry Trails",
+      "country": "IR",
+      "place": "Busherhr",
+      "website": null,
+      "offers": [
+        "stargazing-tours",
+        "camping-glamping",
+        "festivals-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/starry-trails/",
+      "flags": []
+    },
+    {
+      "key": "init-14",
+      "name": "Desert Belt of Iran",
+      "country": "IR",
+      "place": null,
+      "website": null,
+      "offers": [
+        "stargazing-tours",
+        "camping-glamping",
+        "festivals-events",
+        "celestial-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/desert-belt-of-iran/",
+      "flags": [
+        "Not linked: the only link on OAD's page is a person's own Instagram account (mohammadsalehtimar), and personal social media is never shown (L'chelle, 9 Dec 2026). Add the initiative's own website or organisation page in the Studio if it has one."
+      ]
+    },
+    {
+      "key": "init-15",
+      "name": "Awareness of the role of astronomical tourism in development and economy",
+      "country": "IQ",
+      "place": null,
+      "website": null,
+      "offers": [],
+      "sourceUrl": "https://astrotourism.astro4dev.org/astrotourism-initiatives/",
+      "flags": [
+        "No page on OAD's site: name and place only."
+      ]
+    },
+    {
+      "key": "init-16",
+      "name": "Astrotourism",
+      "country": "IQ",
+      "place": null,
+      "website": null,
+      "offers": [],
+      "sourceUrl": "https://astrotourism.astro4dev.org/astrotourism-initiatives/",
+      "flags": [
+        "No page on OAD's site: name and place only."
+      ]
+    },
+    {
+      "key": "init-17",
+      "name": "Protecting the Night, Revealing the Universe",
+      "country": "IQ",
+      "place": null,
+      "website": null,
+      "offers": [],
+      "sourceUrl": "https://astrotourism.astro4dev.org/astrotourism-initiatives/",
+      "flags": [
+        "No page on OAD's site: name and place only."
+      ]
+    },
+    {
+      "key": "init-18",
+      "name": "Astronomy Paradigm Shift",
+      "country": "IL",
+      "place": null,
+      "website": null,
+      "offers": [],
+      "sourceUrl": "https://astrotourism.astro4dev.org/astrotourism-initiatives/",
+      "flags": [
+        "No page on OAD's site: name and place only."
+      ]
+    },
+    {
+      "key": "init-19",
+      "name": "Space Cat Astrotourism",
+      "country": "MV",
+      "place": null,
+      "website": "http://www.spacecat-astrotourism.com/",
+      "offers": [
+        "stargazing-tours",
+        "astronomy-talks",
+        "celestial-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/space-cat-astrotourism/",
+      "flags": []
+    },
+    {
+      "key": "init-20",
+      "name": "Astrotourism in Peninsula Malaysia",
+      "country": "MY",
+      "place": "Peninsula",
+      "website": "https://www.facebook.com/SahabatLangitUtara/",
+      "offers": [
+        "stargazing-tours",
+        "astronomy-talks",
+        "camping-glamping",
+        "festivals-events",
+        "celestial-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/astrotourism-in-peninsula-malaysia/",
+      "flags": []
+    },
+    {
+      "key": "init-21",
+      "name": "Astro tourism in Nepal",
+      "country": "NP",
+      "place": null,
+      "website": null,
+      "offers": [
+        "stargazing-tours",
+        "celestial-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/astro-tourism-in-nepal/",
+      "flags": []
+    },
+    {
+      "key": "init-22",
+      "name": "GeoAstro Oman Ras Al Jinz Turtle Reserve Stargazing Activity",
+      "country": "OM",
+      "place": "Ras Al Jinz",
+      "website": "https://geoastro-oman.com/",
+      "offers": [
+        "stargazing-tours",
+        "astronomy-talks"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/geoastro-oman-ras-al-jinz-turtle-reserve-stargazing-activity/",
+      "flags": []
+    },
+    {
+      "key": "init-23",
+      "name": "Astronomical Love by AstroTourism Philippines",
+      "country": "PH",
+      "place": "Batangas",
+      "website": "https://www.facebook.com/astrotourismphilippines",
+      "offers": [
+        "stargazing-tours",
+        "astronomy-talks",
+        "camping-glamping",
+        "festivals-events",
+        "celestial-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/astronomical-love-by-astrotourism-philippines/",
+      "flags": []
+    },
+    {
+      "key": "init-24",
+      "name": "The Cosmo Lounge",
+      "country": "PH",
+      "place": "Lanas Beach Strip",
+      "website": "http://www.thecosmolounge.com/",
+      "offers": [
+        "stargazing-tours",
+        "astronomy-talks",
+        "festivals-events",
+        "celestial-events",
+        "camping-glamping"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/the-cosmo-lounge/",
+      "flags": []
+    },
+    {
+      "key": "init-25",
+      "name": "Astronomy for Every-Juan",
+      "country": "PH",
+      "place": null,
+      "website": null,
+      "offers": [
+        "camping-glamping"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/astronomy-for-every-juan/",
+      "flags": []
+    },
+    {
+      "key": "init-26",
+      "name": "Visit a Planetarium",
+      "country": "RO",
+      "place": "Baia Mare",
+      "website": null,
+      "offers": [
+        "astronomy-talks"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/visit-a-planetarium/",
+      "flags": []
+    },
+    {
+      "key": "init-27",
+      "name": "Nostos Space",
+      "country": "GR",
+      "place": null,
+      "website": "https://www.nostosspace.com/",
+      "offers": [
+        "stargazing-tours"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/nostos-space-2/",
+      "flags": []
+    },
+    {
+      "key": "init-28",
+      "name": "Hótel Rangá Observatory",
+      "country": "IS",
+      "place": null,
+      "website": "https://hotelranga.is/hotelrangaobservatory/",
+      "offers": [
+        "stargazing-tours",
+        "astronomy-talks",
+        "camping-glamping",
+        "celestial-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/hotel-ranga-observatory/",
+      "flags": []
+    },
+    {
+      "key": "init-29",
+      "name": "Stargazing",
+      "country": "GR",
+      "place": "Kos",
+      "website": null,
+      "offers": [
+        "stargazing-tours"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/stargazing/",
+      "flags": [
+        "Not linked: the only link on OAD's page is a person's own Instagram account (mixalre), and personal social media is never shown (L'chelle, 9 Dec 2026). Add the initiative's own website or organisation page in the Studio if it has one."
+      ]
+    },
+    {
+      "key": "init-30",
+      "name": "Vidojevica Dark Sky Park",
+      "country": "RS",
+      "place": "Mountain Vidojevica",
+      "website": null,
+      "offers": [
+        "stargazing-tours",
+        "astronomy-talks",
+        "camping-glamping"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/vidojevica-dark-sky-park/",
+      "flags": []
+    },
+    {
+      "key": "init-31",
+      "name": "Night Sky Tourist",
+      "country": "US",
+      "place": "Fountain Hills, Arizona",
+      "website": "http://nightskytourist.com/",
+      "offers": [
+        "stargazing-tours",
+        "astronomy-talks",
+        "celestial-events",
+        "festivals-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/night-sky-tourist/",
+      "flags": []
+    },
+    {
+      "key": "init-32",
+      "name": "Zenderfull",
+      "country": "CA",
+      "place": "Montréal and Mégantic, Québec",
+      "website": "https://www.zenderfull.com/",
+      "offers": [
+        "stargazing-tours",
+        "celestial-events",
+        "astronomy-talks"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/zenderfull/",
+      "flags": []
+    },
+    {
+      "key": "init-33",
+      "name": "Mountains of Stars",
+      "country": "US",
+      "place": "New Hampshire",
+      "website": "https://www.mountainsofstars.org/",
+      "offers": [
+        "astronomy-talks",
+        "festivals-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/mountains-of-stars/",
+      "flags": []
+    },
+    {
+      "key": "init-34",
+      "name": "Lunas de Jaguar",
+      "country": "MX",
+      "place": "San Sebastián del Oeste, Jalisco",
+      "website": "https://www.tribuastronomica.com/",
+      "offers": [
+        "stargazing-tours",
+        "celestial-events",
+        "camping-glamping"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/lunas-de-jaguar/",
+      "flags": []
+    },
+    {
+      "key": "init-35",
+      "name": "Star-Fields. Tequila.",
+      "country": "MX",
+      "place": "Tequila, Jalisco",
+      "website": "https://www.tribuastronomica.com/",
+      "offers": [
+        "stargazing-tours",
+        "astronomy-talks",
+        "celestial-events",
+        "festivals-events",
+        "camping-glamping"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/star-fields-tequila/",
+      "flags": []
+    },
+    {
+      "key": "init-36",
+      "name": "Twin Mountain Campground",
+      "country": "US",
+      "place": "Twin Mt., NH",
+      "website": "https://www.twinmountaincampground.com/",
+      "offers": [
+        "stargazing-tours",
+        "celestial-events",
+        "camping-glamping"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/twin-mountain-campground/",
+      "flags": []
+    },
+    {
+      "key": "init-37",
+      "name": "Instituto Latinoamericano de Astroturismo",
+      "country": "AR",
+      "place": "Buenos Aires",
+      "website": "http://www.astroturismo.com.ar/",
+      "offers": [],
+      "sourceUrl": "https://astrotourism.astro4dev.org/instituto-latinoamericano-de-astroturismo/",
+      "flags": []
+    },
+    {
+      "key": "init-38",
+      "name": "Constelación Mendoza",
+      "country": "AR",
+      "place": "Mendoza",
+      "website": "https://izi.travel/en/browse/1a1a619f-1d4b-4234-929a-3077397f1bd5/en",
+      "offers": [
+        "stargazing-tours"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/constelacion-mendoza/",
+      "flags": []
+    },
+    {
+      "key": "init-39",
+      "name": "Pierre Auger Observatory Experience",
+      "country": "AR",
+      "place": "Malargüe, Mendoza",
+      "website": null,
+      "offers": [],
+      "sourceUrl": "https://astrotourism.astro4dev.org/astrotourism-initiatives/",
+      "flags": [
+        "No page on OAD's site: name and place only."
+      ]
+    },
+    {
+      "key": "init-40",
+      "name": "Astroturismo Salta",
+      "country": "AR",
+      "place": "Salta province",
+      "website": null,
+      "offers": [],
+      "sourceUrl": "https://astrotourism.astro4dev.org/astrotourism-initiatives/",
+      "flags": [
+        "No page on OAD's site: name and place only."
+      ]
+    },
+    {
+      "key": "init-41",
+      "name": "Cielo Guaraní",
+      "country": "AR",
+      "place": "Salto Encantado",
+      "website": null,
+      "offers": [],
+      "sourceUrl": "https://astrotourism.astro4dev.org/astrotourism-initiatives/",
+      "flags": [
+        "No page on OAD's site: name and place only."
+      ]
+    },
+    {
+      "key": "init-42",
+      "name": "Coe Ecoturismo",
+      "country": "BR",
+      "place": "Chapada dos Veadeiros",
+      "website": null,
+      "offers": [
+        "stargazing-tours",
+        "astronomy-talks"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/coe-ecoturismo/",
+      "flags": [
+        "Not linked: the only link on OAD's page is a person's own Instagram account (jesscarioca), and personal social media is never shown (L'chelle, 9 Dec 2026). Add the initiative's own website or organisation page in the Studio if it has one."
+      ]
+    },
+    {
+      "key": "init-43",
+      "name": "Pedra do Sol Archaeological Park - Seichu Observatory",
+      "country": "BR",
+      "place": "Serra do Cipó, Minas Gerais",
+      "website": "https://www.instagram.com/observatorioseichu/",
+      "offers": [
+        "festivals-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/pedra-do-sol-archaeological-park-seichu-observatory/",
+      "flags": []
+    },
+    {
+      "key": "init-44",
+      "name": "Observatorio Chakana",
+      "country": "CL",
+      "place": "Pisco Elqui",
+      "website": "https://observatoriochakana.cl/",
+      "offers": [
+        "stargazing-tours"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/observatorio-chakana/",
+      "flags": []
+    },
+    {
+      "key": "init-45",
+      "name": "Astroturismo Cruz del Sur",
+      "country": "CL",
+      "place": "Santiago de Chile",
+      "website": null,
+      "offers": [
+        "stargazing-tours"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/astroturismo-cruz-del-sur/",
+      "flags": []
+    },
+    {
+      "key": "init-46",
+      "name": "A small corner of the stars",
+      "country": "CO",
+      "place": "Tatacoa",
+      "website": "https://www.instagram.com/cornertat/",
+      "offers": [
+        "festivals-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/a-small-corner-of-the-stars/",
+      "flags": []
+    },
+    {
+      "key": "init-47",
+      "name": "Skies and Ecosystems of Nicaragua",
+      "country": "NI",
+      "place": null,
+      "website": "https://cadejosni.org/",
+      "offers": [
+        "stargazing-tours",
+        "camping-glamping",
+        "astronomy-talks"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/skies-and-ecosystems-of-nicaragua/",
+      "flags": []
+    },
+    {
+      "key": "init-48",
+      "name": "Planetarium Cusco",
+      "country": "PE",
+      "place": null,
+      "website": "https://planetariumcusco.com/",
+      "offers": [
+        "festivals-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/planetarium-cusco/",
+      "flags": []
+    },
+    {
+      "key": "init-49",
+      "name": "Kusichaska",
+      "country": "PE",
+      "place": "Marangani, Cusco",
+      "website": null,
+      "offers": [],
+      "sourceUrl": "https://astrotourism.astro4dev.org/astrotourism-initiatives/",
+      "flags": [
+        "No page on OAD's site: name and place only."
+      ]
+    },
+    {
+      "key": "init-50",
+      "name": "PAYE CIENCIA TECNOLOGIA EDUCACION E INNOVACION",
+      "country": "BO",
+      "place": "Sipe Sipe",
+      "website": null,
+      "offers": [
+        "stargazing-tours"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/paye-ciencia-tecnologia-educacion-e-innovacion/",
+      "flags": []
+    },
+    {
+      "key": "init-51",
+      "name": "Ecoturismo Laguna Garzón",
+      "country": "UY",
+      "place": "Laguna Garzón",
+      "website": "http://www.lagunagarzon.uy/",
+      "offers": [
+        "stargazing-tours",
+        "festivals-events",
+        "celestial-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/ecoturismo-laguna-garzon/",
+      "flags": []
+    },
+    {
+      "key": "init-52",
+      "name": "Apiederuta",
+      "country": "VE",
+      "place": null,
+      "website": "https://www.instagram.com/apiederuta/",
+      "offers": [
+        "stargazing-tours",
+        "camping-glamping",
+        "astronomy-talks",
+        "celestial-events",
+        "festivals-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/apiederuta/",
+      "flags": []
+    },
+    {
+      "key": "init-53",
+      "name": "Astronomy for tourism and development",
+      "country": "SD",
+      "place": "Blue Nile State",
+      "website": null,
+      "offers": [
+        "stargazing-tours",
+        "camping-glamping"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/astronomy-for-tourism-and-development/",
+      "flags": [
+        "OAD's page links to a Facebook share link (https://www.facebook.com/share/1BFim1RvUF/), not a page: left out; check what it should be."
+      ]
+    },
+    {
+      "key": "init-54",
+      "name": "Carnarvon Astro Guides",
+      "country": "ZA",
+      "place": "Carnarvon, Northern Cape",
+      "website": "https://www.facebook.com/people/Carnarvon-Astro-Guides/100093615113070/",
+      "offers": [
+        "stargazing-tours"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/carnarvon-astro-guides/",
+      "flags": []
+    },
+    {
+      "key": "init-55",
+      "name": "Egyptian Night Sky Follower",
+      "country": "EG",
+      "place": null,
+      "website": "https://www.facebook.com/NSWatcher/",
+      "offers": [
+        "stargazing-tours",
+        "astronomy-talks"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/egyptian-night-sky-follower/",
+      "flags": []
+    },
+    {
+      "key": "init-56",
+      "name": "Plan.ET (Nature meets Culture)",
+      "country": "ET",
+      "place": null,
+      "website": null,
+      "offers": [
+        "stargazing-tours",
+        "camping-glamping"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/plan-et-nature-meets-culture/",
+      "flags": []
+    },
+    {
+      "key": "init-57",
+      "name": "Dark Sky",
+      "country": "ET",
+      "place": "Sidama",
+      "website": null,
+      "offers": [
+        "stargazing-tours"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/dark-sky/",
+      "flags": []
+    },
+    {
+      "key": "init-58",
+      "name": "Space Hub Kano",
+      "country": "NG",
+      "place": "Kano",
+      "website": "https://desertsky.space/",
+      "offers": [
+        "stargazing-tours",
+        "camping-glamping"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/space-hub-kano/",
+      "flags": []
+    },
+    {
+      "key": "init-59",
+      "name": "Stellar Explorations",
+      "country": "ZA",
+      "place": "Kimberley, Northern Cape",
+      "website": null,
+      "offers": [
+        "stargazing-tours"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/stellar-explorations/",
+      "flags": []
+    },
+    {
+      "key": "init-60",
+      "name": "STPP Astrotourism Development Workshops",
+      "country": "ZA",
+      "place": null,
+      "website": "https://www.facebook.com/SustainableTourismPP/",
+      "offers": [
+        "stargazing-tours"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/stpp-astrotourism-development-workshops/",
+      "flags": []
+    },
+    {
+      "key": "init-61",
+      "name": "Ubabalo Lodge",
+      "country": "ZA",
+      "place": "Waterberg, Limpopo",
+      "website": "http://www.ubabalolodge.co.za/",
+      "offers": [
+        "festivals-events"
+      ],
+      "sourceUrl": "https://astrotourism.astro4dev.org/ubabalo-lodge/",
+      "flags": []
+    }
+  ]
+}

@@ -7,10 +7,12 @@ import {impactPage} from './impactPage'
 import {onlineCoursePage} from './onlineCoursePage'
 import {surveyReportPage} from './surveyReportPage'
 import {communityPage} from './communityPage'
+import {resourcesPage} from './resourcesPage'
 import {surveyResponse} from './surveyResponse'
+import {listedInitiative} from './listedInitiative'
 import {post} from './post'
 import {project} from './project'
 import {siteSettings} from './siteSettings'
 import {theoryOfChange} from './theoryOfChange'
 
-export const schemaTypes = [hero, caseSection, pillarsSection, impactFigure, impactResult, impactStat, impactSection, impactPage, onlineCoursePage, surveyReportPage, communityPage, surveyResponse, post, project, siteSettings, theoryOfChange]
+export const schemaTypes = [hero, caseSection, pillarsSection, impactFigure, impactResult, impactStat, impactSection, impactPage, onlineCoursePage, surveyReportPage, communityPage, resourcesPage, surveyResponse, listedInitiative, post, project, siteSettings, theoryOfChange]

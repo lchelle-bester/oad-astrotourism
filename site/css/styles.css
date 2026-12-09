@@ -8581,17 +8581,6 @@ a.news-pager__link:focus-visible {
   border-top: 0;
 }
 
-/* Spacing tidied (28 Nov 2026, L'chelle: the lines between sections felt awkward). The list of countries
-   is the last thing in its section, so the section ends right under it and the next section's line is the
-   line under the fold: one line, not two lines with a gap between them. */
-.survey-section:has(> .survey-fold--wide) {
-  padding-bottom: 0;
-}
-
-.survey-fold--wide {
-  border-bottom: 0;
-}
-
 .survey-heading {
   margin: 0 0 1rem;
   font-size: 1.875rem;
@@ -8833,54 +8822,6 @@ a.news-pager__link:focus-visible {
   margin-bottom: 0;
 }
 
-/* Grouped by continent (L'chelle, 28 Nov 2026): each continent is a block that never splits across two
-   columns; the columns fill top to bottom, then left to right */
-.survey-countries {
-  margin: 0;
-  padding: 0 0 1.5rem;
-  list-style: none;
-}
-
-.survey-countries__group {
-  break-inside: avoid;
-  padding-top: 0.5rem;
-  padding-bottom: 0.25rem;
-}
-
-/* One line, under each continent's heading, and none between the countries (L'chelle, 29 Nov 2026) */
-.survey-countries__continent {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 0.375rem;
-  padding-bottom: 0.375rem;
-  border-bottom: 1px solid var(--survey-line);
-  font-size: 1rem;
-  line-height: 1.3;
-}
-
-.survey-countries__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.survey-countries__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.625rem;
-  padding: 0.1875rem 0;
-  font-size: 1rem;
-  line-height: 1.3;
-}
-
-.survey-countries__count {
-  font-family: var(--font-heading);
-  font-size: 1rem;
-  font-weight: 600;
-}
-
 /* Who they work with: only words, no chart */
 .survey-section--plain {
   align-items: start;
@@ -8910,13 +8851,6 @@ a.news-pager__link:focus-visible {
   max-width: 40rem;
   font-size: 1.125rem;
   line-height: 1.5;
-}
-
-@media (min-width: 30em) {
-  .survey-countries {
-    columns: 2;
-    column-gap: 2rem;
-  }
 }
 
 /* Desktop: from 920px */
@@ -8957,8 +8891,9 @@ a.news-pager__link:focus-visible {
     white-space: nowrap;
   }
 
-  .survey-map,
-  .survey-keys {
+  .survey-explore,
+  .survey-keys,
+  .survey-places {
     grid-column: 1 / -1;
   }
 
@@ -9029,15 +8964,6 @@ a.news-pager__link:focus-visible {
 
   .survey-donut__big {
     font-size: 2.75rem;
-  }
-
-  .survey-fold--wide {
-    grid-column: 1 / -1;
-  }
-
-  .survey-countries {
-    columns: 4;
-    column-gap: 2.5rem;
   }
 
   .survey-bar {
@@ -9116,6 +9042,387 @@ a.news-pager__link:focus-visible {
   }
 }
 
+
+/* 24b. THE INITIATIVES BY COUNTRY (9 Dec 2026; Ram asked to click the dots for details). One list in the HTML
+   (build/survey.js): continents, then each country as a drop-down with its answers and the initiatives listed by
+   name. Phones use the list (L'chelle: list first on phones, the dots are only a few pixels wide there); so does
+   anyone without JavaScript. From 920px main.js hides the list, makes the dots choosable and shows the chosen
+   country in the panel beside the map (below it from 920 to 1099px). Large, plain type for reading on a phone.
+   Colours on night: white 17.3:1, white at 84% 12.6:1, white at 72% 9.3:1, sand 8.9:1. */
+
+.survey-places {
+  margin-top: 2.5rem;
+}
+
+.survey-places__heading {
+  margin: 0;
+  font-size: 1.625rem;
+  line-height: 1.15;
+}
+
+.survey-places__intro {
+  margin: 0.625rem 0 0;
+  max-width: 40rem;
+  color: var(--survey-text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.survey-places__groups {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.survey-places__group + .survey-places__group {
+  margin-top: 1.75rem;
+}
+
+.survey-places__continent {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  color: var(--survey-text);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.survey-places__list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--survey-line);
+  list-style: none;
+}
+
+.survey-place {
+  border-bottom: 1px solid var(--survey-line);
+}
+
+/* A country's row: the name on the first line, the counts under it, the chevron on the right. At least 56px tall. */
+.survey-place__summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name chevron" "count chevron";
+  align-items: center;
+  column-gap: 1rem;
+  min-height: 3.5rem;
+  padding: 0.625rem 0;
+  list-style: none;
+}
+
+details > .survey-place__summary {
+  cursor: pointer;
+}
+
+.survey-place__summary::-webkit-details-marker {
+  display: none;
+}
+
+.survey-place__name {
+  grid-area: name;
+  font-family: var(--font-heading);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.survey-place__count {
+  grid-area: count;
+  margin-top: 0.125rem;
+  color: var(--survey-dim);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+/* A country with nobody listed by name has nothing to open: quieter, no chevron */
+.survey-place--plain .survey-place__name {
+  color: var(--survey-text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 400;
+}
+
+.survey-place__chevron {
+  grid-area: chevron;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin: 0 0.375rem 0.25rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease-out;
+}
+
+.survey-place__fold[open] .survey-place__chevron {
+  margin-bottom: 0;
+  transform: rotate(225deg);
+}
+
+.survey-place__body {
+  padding: 0 0 1rem;
+}
+
+.survey-place__none,
+.survey-panel__none {
+  margin: 0;
+  color: var(--survey-text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* The initiatives: name (a link to their own site where there is one), then the place, then what they offer */
+.survey-inits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.survey-init {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1875rem;
+  padding: 0.75rem 0 0.75rem 1rem;
+  border-left: 2px solid var(--survey-line);
+}
+
+.survey-init + .survey-init {
+  margin-top: 0.25rem;
+}
+
+.survey-init__name {
+  color: var(--white);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+a.survey-init__name {
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.4);
+  text-underline-offset: 0.2em;
+}
+
+.survey-init__arrow {
+  margin-left: 0.25rem;
+  color: var(--color-accent-soft);
+  font-size: 0.9em;
+}
+
+@media (hover: hover) {
+  a.survey-init__name:hover {
+    color: var(--color-accent);
+    text-decoration-color: currentColor;
+  }
+}
+
+.survey-init__place {
+  color: var(--survey-text);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.survey-init__offers {
+  color: var(--survey-dim);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+/* ---- the panel (with JavaScript, every width): beside the map from 1100px, under it below that.
+   On phones (L'chelle, 9 Dec 2026, after the list-first version) a tap on the map chooses the nearest dot and
+   the country picker chooses any country by name; the list above is then hidden. ---- */
+.survey-panel {
+  margin-top: 1.25rem;
+  padding: 1.25rem 1rem;
+  border: 1px solid var(--survey-line);
+  border-radius: 0.25rem;
+  background: rgb(255 255 255 / 0.03);
+}
+
+/* The country picker: the phone's own list. 17px text so a phone does not zoom in when it is tapped; dark so
+   the list it opens is dark too. Hidden from 1100px, where the panel is beside the map (desktop as approved). */
+.survey-panel__pick {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0 0 1.25rem;
+}
+
+.survey-panel__pick-label {
+  color: var(--survey-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.survey-panel__select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 2.75rem 0.5rem 1rem;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: 0.25rem;
+  background: var(--color-night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M2 5l5 5 5-5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") right 1rem center / 0.875rem no-repeat;
+  color: var(--white);
+  color-scheme: dark;
+  font: inherit;
+  font-size: 1.0625rem;
+  appearance: none;
+  cursor: pointer;
+}
+
+.survey-panel__select:hover {
+  border-color: var(--white);
+}
+
+.survey-panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.survey-panel__title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+.survey-panel__arrows {
+  display: flex;
+  flex: none;
+  gap: 0.5rem;
+}
+
+.survey-panel__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 2px solid rgb(255 255 255 / 0.6);
+  border-radius: 50%;
+  background: none;
+  color: var(--white);
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .survey-panel__arrow:hover {
+    border-color: var(--white);
+    background: rgb(255 255 255 / 0.1);
+  }
+}
+
+.survey-panel__count {
+  margin: 0.375rem 0 1rem;
+  color: var(--survey-dim);
+  font-size: 1rem;
+}
+
+.survey-panel__hint {
+  margin: 1.25rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--survey-line);
+  color: var(--survey-dim);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* ---- the dots when they can be chosen (main.js adds .survey-map__frame--live from 920px) ---- */
+.survey-map__frame--live .survey-map__dot {
+  cursor: pointer;
+}
+
+.survey-map__frame--live .survey-map__dot[aria-checked="true"] {
+  z-index: 2;
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
+}
+
+.survey-map__frame--live .survey-map__dot:focus-visible {
+  z-index: 2;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* In the panel the entries are a little more compact than in the phone list */
+.survey-panel .survey-init {
+  padding-block: 0.5rem;
+}
+
+.survey-panel .survey-init__name {
+  font-size: 1.0625rem;
+}
+
+.survey-panel .survey-init__place {
+  font-size: 0.9375rem;
+}
+
+.survey-panel .survey-init__offers {
+  font-size: 0.875rem;
+}
+
+/* From 920 to 1099px the panel is under the map, as wide as the page: the entries in two columns */
+@media (min-width: 57.5em) and (max-width: 68.6875em) {
+  .survey-panel .survey-inits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 2rem;
+  }
+
+  .survey-panel .survey-init + .survey-init {
+    margin-top: 0;
+  }
+}
+
+/* From 1100px the panel sits beside the map; the map takes the rest of the row and stays in view while a long
+   list in the panel is read (sticky: no ancestor of the map may have overflow hidden) */
+@media (min-width: 68.75em) {
+  .survey-explore:has(> .survey-panel:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    align-items: start;
+    gap: 2.5rem;
+    margin-top: 3rem;
+  }
+
+  .survey-explore:has(> .survey-panel:not([hidden])) .survey-map {
+    position: sticky;
+    top: 1.5rem;
+    max-width: none;
+    margin: 0;
+  }
+
+  .survey-explore .survey-panel {
+    margin-top: 0;
+    padding: 1.5rem;
+  }
+
+  .survey-panel__pick {
+    display: none;
+  }
+
+  .survey-panel__title {
+    font-size: 1.75rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .survey-map__frame--live .survey-map__dot[aria-checked="true"] {
+    outline-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .survey-place__chevron {
+    transition: none;
+  }
+}
 
 /* 25. THE COMMUNITY PAGE (/resources/community/, Phase 13, 1 Dec 2026; mock-ups in docs/community/).
    Phone first; the desktop rules start at 920px (57.5em), like the other pages. Five bands: the top (night, with

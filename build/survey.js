@@ -26,6 +26,9 @@ const PAGE_QUERY =
   '*[_id == "surveyReportPage"][0]{intro, statusLine, surveyUrl, buttonLabel, responsesNote, groupingNote, offersNote, ' +
   'sustainabilityIntro, sustainabilityNote, partnersText, ctaHeading, ctaText}'
 const RESPONSES_QUERY = '*[_type == "surveyResponse"]{_id, country, type, offers, sustainability}'
+// The initiatives listed by name (9 Dec 2026): OAD's public list, edited in the Studio. Not the survey responses,
+// which stay anonymous; these are only shown under their country's dot and in the list by country.
+const LISTED_QUERY = '*[_type == "listedInitiative"]{_id, name, country, place, website, offers} | order(name asc)'
 
 const clean = (value) => String(value ?? '').replace(/\s+/g, ' ').trim()
 const paragraphs = (value) => String(value ?? '').split(/\n\s*\n/).map(clean).filter(Boolean)
@@ -209,7 +212,36 @@ async function loadSurvey({sanityQuery, safeUrl, root}) {
     responses.push({country: r.country, type: r.type, offers, sustainability})
   }
   if (!responses.length) return {page, stats: null}
-  return {page, stats: compute(responses, {...options, countries})}
+
+  // The listed initiatives: a bad entry stops the build with a clear message, like the responses
+  const listedRows = (await sanityQuery(LISTED_QUERY)) || []
+  const countryCodes = new Set(countries.map((c) => c.code))
+  const listed = listedRows.map((x) => {
+    const where = `listed initiative "${clean(x.name) || x._id}"`
+    if (!clean(x.name)) fail(`${where} has no name. Open it in the Studio ("Listed initiatives") and add one.`)
+    if (!countryCodes.has(x.country)) fail(`${where} has no valid country. Open it in the Studio and choose one.`)
+    let website = null
+    if (clean(x.website)) {
+      website = safeUrl(x.website, ['https:', 'http:'])
+      if (!website) fail(`${where} has a website that is not a web address starting with https://.`)
+    }
+    const offers = (Array.isArray(x.offers) ? x.offers : []).filter((v) => knownOffer.has(v))
+    return {name: clean(x.name), country: x.country, place: clean(x.place), website, offers}
+  })
+  const stats = compute(responses, {...options, countries})
+  stats.listed = listed
+  stats.offerShort = Object.fromEntries(options.initiativeOffers.map((o) => [o.value, o.short]))
+  // A country with listed initiatives but no answers still shows in the list (with no dot)
+  for (const code of new Set(listed.map((x) => x.country))) {
+    if (stats.byCountry.some((c) => c.code === code)) continue
+    const continent = options.continentOf(code)
+    if (!stats.continents.some((k) => k.value === continent)) {
+      console.warn(`WARNING, Global Survey Report page: listed initiatives in ${code} are not shown: the country has no continent among the six.`)
+      continue
+    }
+    stats.byCountry.push({code, name: countries.find((c) => c.code === code).name, count: 0, continent, isRegion: false})
+  }
+  return {page, stats}
 }
 
 // ---- Drawing -----------------------------------------------------------------------------------------
@@ -265,7 +297,7 @@ function renderHero(s, page, h) {
   // count (diameter with its square root), 14px for one answer up to 62px for the most, at the full desktop size.
   const max = Math.max(...s.byCountry.map((c) => c.count))
   const dots = [...s.byCountry]
-    .filter((c) => !c.isRegion)
+    .filter((c) => !c.isRegion && c.count > 0)
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
     .flatMap((c) => {
       const at = positionsFile.positions[c.code]
@@ -282,9 +314,10 @@ function renderHero(s, page, h) {
       // 7px plus a part that grows with the square root of the count: with 14 answers the biggest dot is 53px, one
       // answer is 19px (all dots about 15% smaller on 29 Nov 2026, L'chelle; one answer was 27px, then 22px)
       const d = Math.round(7 + 46 * Math.sqrt(c.count / max))
-      // The words shown on hover (main.js), for example "India: 14 initiatives"
-      const label = `${c.name}: ${c.count} ${plural(c.count, 'initiative')}`
-      return [`<span class="survey-map__dot" data-s="${swatch}" style="left: ${at.x}%; top: ${y.toFixed(2)}%; --d: ${d}" data-label="${h.escapeHtml(label)}"></span>`]
+      // The words shown on hover (main.js), the same as the panel and the list: for example "India: 12 answers · 9 listed"
+      const listedHere = s.listed.filter((x) => x.country === c.code).length
+      const label = `${c.name}: ${answers(c.count)}${listedHere ? ` · ${listedHere} listed` : ''}`
+      return [`<span class="survey-map__dot" data-s="${swatch}" data-country="${c.code}" style="left: ${at.x}%; top: ${y.toFixed(2)}%; --d: ${d}" data-label="${h.escapeHtml(label)}"></span>`]
     })
     .join('\n          ')
 
@@ -301,6 +334,7 @@ function renderHero(s, page, h) {
         ${stat(s.countryCount, plural(s.countryCount, 'country', 'countries'))}
         ${stat(activeContinents.length, plural(activeContinents.length, 'continent'))}
       </ul>
+      <div class="survey-explore">
       <figure class="survey-map" style="--aspect: ${MAP_ASPECT.toFixed(4)}">
         <div class="survey-map__frame" role="img" aria-label="A world map with a dot in each country that answered. The dot is bigger where more initiatives answered, and coloured by continent. The countries and their numbers are listed below.">
           <div class="survey-map__land" aria-hidden="true"></div>
@@ -308,10 +342,11 @@ function renderHero(s, page, h) {
           <p class="survey-map__tip" aria-hidden="true" hidden></p>
         </div>
         <figcaption class="visually-hidden">Where the answers came from</figcaption>
-      </figure>
+      </figure>${renderPanel(s, h)}
+      </div>
       <ul class="survey-keys" role="list" aria-label="Map colours">
         ${legend}
-      </ul>
+      </ul>${renderPlaces(s, h)}
     </header>
     <div class="survey-band">
       <div class="survey-band__inner">
@@ -321,29 +356,100 @@ function renderHero(s, page, h) {
     </div>`
 }
 
+// ---- The initiatives by country (9 Dec 2026, Ram: "can we click on the dots to see more details?") ----------------
+// One list, written in the HTML: continents, then each country as a drop-down with its answers and the initiatives
+// listed by name there. It is what everyone gets without JavaScript. With JavaScript, at every width, main.js hides
+// it and shows the chosen country in the panel (beside the map from 1100px, under it below), filled from this same
+// list, so the words exist only once. On phones a tap on the map picks the nearest dot and the panel has a country
+// picker (L'chelle, 9 Dec 2026, after a list-first version did not work for her on a phone).
+
+const answers = (n) => `${n} ${plural(n, 'answer')}`
+
+function initiativeItem(x, s, h) {
+  const offers = x.offers.map((v) => s.offerShort[v]).filter(Boolean)
+  const name = x.website
+    ? `<a class="survey-init__name" href="${h.escapeHtml(x.website)}">${h.escapeHtml(x.name)}<span class="survey-init__arrow" aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens another site)</span></a>`
+    : `<span class="survey-init__name">${h.escapeHtml(x.name)}</span>`
+  return `
+                  <li class="survey-init">${name}${x.place ? `<span class="survey-init__place">${h.escapeHtml(x.place)}</span>` : ''}${offers.length ? `<span class="survey-init__offers">${h.escapeHtml(cap(offers.join(' · ')))}</span>` : ''}</li>`
+}
+
+function renderPlaces(s, h) {
+  const total = s.listed.length
+  const groups = s.continents
+    .filter((k) => s.byCountry.some((c) => c.continent === k.value))
+    .map((k) => {
+      const rows = s.byCountry
+        .filter((c) => c.continent === k.value)
+        .map((c) => {
+          const here = s.listed.filter((x) => x.country === c.code)
+          const count = `${c.count ? answers(c.count) : 'No answers yet'}${here.length ? ` · ${here.length} listed` : ''}`
+          const body = here.length
+            ? `<ul class="survey-inits" role="list">${here.map((x) => initiativeItem(x, s, h)).join('')}
+                </ul>`
+            : `<p class="survey-place__none">No initiative from ${h.escapeHtml(c.name)} is listed by name.</p>`
+          // A country with listed initiatives opens; one without is a plain row (nothing to open), but keeps its
+          // words for the panel on a wide screen
+          return here.length
+            ? `
+            <li class="survey-place" data-country="${c.code}">
+              <details class="survey-place__fold">
+                <summary class="survey-place__summary"><span class="survey-place__name">${h.escapeHtml(c.name)}</span><span class="survey-place__count">${count}</span><span class="survey-place__chevron" aria-hidden="true"></span></summary>
+                <div class="survey-place__body">${body}
+                </div>
+              </details>
+            </li>`
+            : `
+            <li class="survey-place survey-place--plain" data-country="${c.code}">
+              <div class="survey-place__summary"><span class="survey-place__name">${h.escapeHtml(c.name)}</span><span class="survey-place__count">${count}</span></div>
+              <div class="survey-place__body" hidden>${body}</div>
+            </li>`
+        })
+        .join('')
+      return `
+        <li class="survey-places__group">
+          <h3 class="survey-places__continent"><span class="survey-swatch survey-swatch--dot" data-s="${k.swatch}" aria-hidden="true"></span>${h.escapeHtml(k.title)}</h3>
+          <ul class="survey-places__list" role="list">${rows}
+          </ul>
+        </li>`
+    })
+    .join('')
+  return `
+      <section class="survey-places" aria-labelledby="survey-places-heading">
+        <h2 class="survey-places__heading" id="survey-places-heading">Initiatives by country</h2>
+        <p class="survey-places__intro">${total ? `${total} ${plural(total, 'initiative')} ${total === 1 ? 'is' : 'are'} listed by name. ` : ''}The dots on the map count all ${s.n} answers.<span class="survey-places__hint" hidden> Open a country to see its initiatives.</span></p>
+        <ul class="survey-places__groups" role="list">${groups}
+        </ul>
+      </section>`
+}
+
+// The panel beside the map on a wide screen (main.js shows it and fills it from the list above). Its heading is
+// for screen readers; the country's name under it is the visible title.
+function renderPanel(s, h) {
+  const total = s.listed.length
+  return `
+        <div class="survey-panel" hidden>
+          <h2 class="visually-hidden">Initiatives by country</h2>
+          <label class="survey-panel__pick"><span class="survey-panel__pick-label">Choose a country</span><select class="survey-panel__select"></select></label>
+          <div class="survey-panel__head">
+            <h3 class="survey-panel__title"></h3>
+            <div class="survey-panel__arrows">
+              <button type="button" class="survey-panel__arrow" data-step="-1" aria-label="Previous country"><span aria-hidden="true">&larr;</span></button>
+              <button type="button" class="survey-panel__arrow" data-step="1" aria-label="Next country"><span aria-hidden="true">&rarr;</span></button>
+            </div>
+          </div>
+          <p class="survey-panel__count"></p>
+          <div class="survey-panel__body"></div>
+          <p class="survey-panel__hint">${total ? `${total} ${plural(total, "initiative")} ${total === 1 ? "is" : "are"} listed by name; ` : ""}the dots on the map count all ${s.n} answers.</p>
+          <p class="visually-hidden" role="status" id="survey-panel-status"></p>
+        </div>`
+}
+
 function renderButton(page, h) {
   return `<a class="survey-button" href="${h.escapeHtml(page.surveyUrl)}">${h.escapeHtml(page.buttonLabel)}<span class="survey-button__arrow" aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens another site)</span></a>`
 }
 
 function renderResponses(s, page, h) {
-  // Grouped by continent (L'chelle, 28 Nov 2026), in the same order as the list beside the ring (most answers
-  // first); inside a continent, most answers first, then A to Z
-  const groups = s.continents
-    .filter((k) => k.count > 0)
-    .map((k) => {
-      const rows = s.byCountry
-        .filter((c) => c.continent === k.value)
-        .map((c) => `
-              <li class="survey-countries__row"><span class="survey-countries__name">${h.escapeHtml(c.name)}</span><span class="survey-countries__count">${c.count}<span class="visually-hidden"> ${plural(c.count, 'answer')}</span></span></li>`)
-        .join('')
-      return `
-          <li class="survey-countries__group">
-            <h3 class="survey-countries__continent"><span class="survey-swatch survey-swatch--dot" data-s="${k.swatch}" aria-hidden="true"></span>${h.escapeHtml(k.title)}</h3>
-            <ul class="survey-countries__list" role="list">${rows}
-            </ul>
-          </li>`
-    })
-    .join('')
   return `
     <section class="survey-section" aria-labelledby="survey-responses-heading">
       <div class="survey-section__text">
@@ -355,11 +461,6 @@ function renderResponses(s, page, h) {
         ${donut(s.continents, {big: String(s.n), small: plural(s.n, 'answer')}, h, 'answers')}
         ${legendList(s.continents, 'answers', h)}
       </div>
-      <details class="survey-fold survey-fold--wide">
-        <summary class="survey-fold__summary"><span class="survey-fold__title">See list of countries</span><span class="survey-fold__chevron" aria-hidden="true"></span></summary>
-        <ul class="survey-countries" role="list">${groups}
-        </ul>
-      </details>
     </section>`
 }
 
