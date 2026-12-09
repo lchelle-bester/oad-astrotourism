@@ -1668,8 +1668,11 @@ h3 {
     font-size: max(0.6875rem, 4.2cqw); /* 12.6px when the ring box is 300px, never below 11px */
   }
 
+  /* The words in the middle of the ring a bit bigger on phones (L'chelle, 9 Dec 2026): 5.1cqw is 15.3px when the ring
+     box is 300px (it was 4.06cqw, 12.2px), in a box 34% wide (was 30%) so "ecosystem" still fits on its line */
   .pillars__centre {
-    width: 30%;
+    width: 34%;
+    font-size: 5.1cqw;
   }
 
   /* Kept compact so the ring and the card sit close together */
