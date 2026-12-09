@@ -10,7 +10,7 @@ module.exports = [
   {
     title: 'Resources',
     pages: [
-      {title: 'All resources', href: '/resources/'},
+      {title: 'Guides and toolkit', href: '/resources/'},
       {title: 'Online course', href: '/resources/online-course/'},
       {title: 'Community', href: '/resources/community/'},
     ],

@@ -3,9 +3,7 @@
 // the main nav in site/partials/header.html; keep the two in step when pages change.
 export const sitePages = [
   {title: 'Home', value: '/'},
-  {title: 'Resources: Which resource is right for you', value: '/resources/which-resource/'},
-  {title: 'Resources: The three resources', value: '/resources/the-three-resources/'},
-  {title: 'Resources: Practical guidelines', value: '/resources/guidelines/'},
+  {title: 'Resources: Guides and toolkit', value: '/resources/'},
   {title: 'Resources: Online course', value: '/resources/online-course/'},
   {title: 'Resources: Community', value: '/resources/community/'},
   {title: 'Projects and impact: Impact', value: '/projects/impact/'},
