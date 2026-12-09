@@ -4,25 +4,19 @@
 // site/partials/header.html (and studio/schemaTypes/sitePages.js); most of these
 // pages do not exist yet and show the 404 page until they are built.
 //
-// A section with a "pages" list opens a list of pages. "href" is the section's
-// own address: its name is a link to it on desktop, and on phones the list
-// starts with an overview link to it. These two overview addresses are
-// provisional, the sitemap has no landing page for them yet.
+// A section with a "pages" list is a heading, not a link (L'chelle, 9 Dec 2026): its name opens the list on
+// phones and goes nowhere on desktop. Only a section with no "pages" (News) is itself a link.
 module.exports = [
   {
     title: 'Resources',
-    href: '/resources/',
-    overview: 'Resources overview',
     pages: [
-      {title: 'Practical guidelines', href: '/resources/guidelines/'},
+      {title: 'All resources', href: '/resources/'},
       {title: 'Online course', href: '/resources/online-course/'},
       {title: 'Community', href: '/resources/community/'},
     ],
   },
   {
     title: 'Projects and impact',
-    href: '/projects/',
-    overview: 'Projects and impact overview',
     pages: [
       {title: 'Impact', href: '/projects/impact/'},
       {title: 'Project directory', href: '/projects/directory/'},

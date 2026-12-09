@@ -610,8 +610,8 @@ function renderFooter(settings) {
   }
 
   // The site's sections. Every list is written visible: without JavaScript nothing
-  // is hidden. Sections with pages have both a link (desktop) and a button (phones,
-  // set up by main.js); CSS shows one of them.
+  // is hidden. A section with pages is a heading, never a link (L'chelle, 9 Dec 2026): plain words on
+  // desktop and a button that opens the list on phones (set up by main.js); CSS shows one of them.
   const groups = NAVIGATION.map((section, i) => {
     const id = `footer-group-${i}`
     if (!section.pages) {
@@ -621,11 +621,11 @@ function renderFooter(settings) {
     }
     return `          <div class="footer-group">
             <h2 class="footer-group__title">
-              <a class="footer-group__link" href="${e(section.href)}">${e(section.title)}</a>
+              <span class="footer-group__link">${e(section.title)}</span>
               <button class="footer-group__toggle" type="button" aria-expanded="true" aria-controls="${id}">${e(section.title)}<span class="footer-group__sign" aria-hidden="true"></span></button>
             </h2>
             <ul class="footer-group__list" id="${id}">
-              <li class="footer-group__overview"><a href="${e(section.href)}">${e(section.overview)}</a></li>${section.pages
+${section.pages
                 .map((page) => `
               <li><a href="${e(page.href)}">${e(page.title)}</a></li>`)
                 .join('')}

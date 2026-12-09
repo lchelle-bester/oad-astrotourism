@@ -2834,22 +2834,13 @@ h3 {
   content: "\2212"; /* the minus sign */
 }
 
-.footer-group__overview {
-  display: none;
-}
-
-/* With JavaScript on a phone: the button replaces the link, and the list starts
-   with an overview link to the section's own page */
+/* With JavaScript on a phone: the button replaces the plain heading */
 .site-footer--folding .footer-group__toggle {
   display: flex;
 }
 
 .site-footer--folding .footer-group__title:has(.footer-group__toggle) .footer-group__link {
   display: none;
-}
-
-.site-footer--folding .footer-group__overview {
-  display: list-item;
 }
 
 .footer-group__list {
@@ -2862,16 +2853,6 @@ h3 {
 }
 
 .footer-group__list li + li {
-  margin-top: 0.75rem;
-}
-
-/* The overview link is hidden unless the section is folding, and a hidden item
-   must not push the first page down */
-.footer-group__list .footer-group__overview + li {
-  margin-top: 0;
-}
-
-.site-footer--folding .footer-group__list .footer-group__overview + li {
   margin-top: 0.75rem;
 }
 
@@ -2996,7 +2977,6 @@ h3 {
   }
 
   .site-footer .footer-group__toggle,
-  .site-footer .footer-group__overview,
   .footer-group__arrow {
     display: none;
   }
@@ -3012,10 +2992,6 @@ h3 {
 
   .footer-group__list li + li {
     margin-top: 0.6875rem;
-  }
-
-  .footer-group__list .footer-group__overview + li {
-    margin-top: 0;
   }
 
   .footer-group__list[hidden] {
