@@ -1665,7 +1665,7 @@ h3 {
   }
 
   .pillars--ring .pillar-card__photo {
-    height: 72px; /* 96 before 30 Oct 2026 */
+    height: 96px; /* 72 from 30 Oct to 9 Dec 2026 (so the section fits a 390 x 844 screen), 96 again now: still fits it */
   }
 
   .pillars--ring .pillar-card__body {
