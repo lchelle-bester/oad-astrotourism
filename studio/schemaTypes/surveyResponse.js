@@ -5,11 +5,9 @@ import {initiativeTypes, initiativeOffers, sustainabilityAnswers, regions, conti
 // One initiative on the Global Survey Report page (Phase 12, 27 Nov 2026; combined with the listed initiatives on
 // 9 Dec 2026, L'chelle: "one entry that I can tick if it should be listed on the map").
 //
-// An entry can be: (1) survey answers only (the original anonymous response: counted in the charts, never named),
-// (2) survey answers AND ticked "Show on the map" (counted in the charts, and shown by name with its website when its
-// country is chosen on the map), or (3) ticked "Show on the map" with no survey answers (an initiative OAD lists
-// publicly that is not among the survey answers: shown on the map, not counted in the charts). The charts count only
-// entries that have a type of initiative.
+// Every entry has survey answers (counted in the charts). An entry can also be ticked "Show on the map": it is then shown
+// by name, with its website, when its country is chosen on the map. An initiative with no survey response is not kept
+// (L'chelle, 9 Dec 2026: "remove the ones that have no survey response").
 //
 // THIS IS A PUBLIC DATASET (anyone can read it): a name, place and website are only ever stored when the entry is
 // ticked "Show on the map" (the Studio refuses them otherwise); never an email address, a phone number, a person's
@@ -33,7 +31,7 @@ export const surveyResponse = defineType({
   type: 'document',
   fieldsets: [
     {name: 'map', title: 'On the map', options: {collapsible: true, collapsed: false}},
-    {name: 'answers', title: 'Survey answers (these are counted in the charts)', options: {collapsible: true, collapsed: false}},
+    {name: 'answers', title: 'Survey answers (counted in the charts)', options: {collapsible: true, collapsed: false}},
   ],
   fields: [
     defineField({
@@ -102,9 +100,9 @@ export const surveyResponse = defineType({
       type: 'string',
       fieldset: 'answers',
       description:
-        'The group the initiative chose for itself (the form asks "What category does your project best fit into?"). "Something else" is the form\'s "None of the above". Leave the survey answers empty for an initiative that is only listed on the map: it is then not counted in the charts.',
+        'The group the initiative chose for itself (the form asks "What category does your project best fit into?"). "Something else" is the form\'s "None of the above".',
       options: {list: initiativeTypes.map(({value, title}) => ({title, value})), layout: 'radio'},
-      validation: (Rule) => Rule.custom((value, context) => (!value && !context.document?.listed ? 'Choose the type, or tick "Show on the map" for an entry with no survey answers.' : true)),
+      validation: (Rule) => Rule.required().error('Choose the type.'),
     }),
     defineField({
       name: 'offers',
@@ -121,9 +119,9 @@ export const surveyResponse = defineType({
       title: 'Can it pay its own way?',
       type: 'string',
       fieldset: 'answers',
-      description: 'Is the initiative financially self-sustaining? Choose "Did not say" if the question was left empty. Not needed if there is no type of initiative above.',
+      description: 'Is the initiative financially self-sustaining? Choose "Did not say" if the question was left empty.',
       options: {list: sustainabilityAnswers.map(({value, title}) => ({title, value})), layout: 'radio'},
-      validation: (Rule) => Rule.custom((value, context) => (context.document?.type && !value ? 'Choose an answer.' : true)),
+      validation: (Rule) => Rule.required().error('Choose an answer.'),
     }),
     defineField({
       name: 'importKey',

@@ -67,23 +67,21 @@ for (const e of extras) {
   }
   ops.push({op: 'tick', responseId: e.responseId, importKey: e.importKey, from: 'new (permission yes, not on OAD public list)', name: fix.name ?? e.name, place: 'place' in fix ? fix.place : e.place, website: 'website' in fix ? fix.website || '' : e.website || '', sourceUrl: '', country: fix.country ?? e.country, changeCountry: Boolean(fix.country && fix.country !== e.country)})
 }
-// 3. a listed initiative with no survey response at all becomes an entry of its own, with no survey answers
-for (const l of listed) {
-  if (tickedResponse.has(l._id)) continue
-  ops.push({op: 'createListedOnly', newId: 'surveyResponse-' + l._id.replace('listedInitiative-', 'listed-'), importKey: 'listed:' + l._id.replace('listedInitiative-', ''), name: l.name, place: l.place || '', website: l.website || '', sourceUrl: l.sourceUrl || '', country: l.country})
-}
+// 3. a listed initiative with no survey response at all is DROPPED (L'chelle, 9 Dec 2026: "remove the ones that have no
+//    survey response"): every entry on the map has survey answers
+const dropped = listed.filter((l) => !tickedResponse.has(l._id))
 // 4. the old listed documents go once their content is in the new entries
 // stray punctuation in a name taken from OAD's list (its own page is called "Star-Fields Tequila")
 const NAME_FIX = {'Star-Fields. Tequila.': 'Star-Fields Tequila'}
 for (const o of ops) if (NAME_FIX[o.name]) o.name = NAME_FIX[o.name]
 const deletes = listed.map((l) => l._id)
-const ticks = ops.filter((o) => o.op === 'tick'), only = ops.filter((o) => o.op === 'createListedOnly')
+const ticks = ops.filter((o) => o.op === 'tick')
 const dup = ticks.map((t) => t.responseId).filter((x, i, a) => a.indexOf(x) !== i)
 if (dup.length) throw new Error('A response would be ticked twice: ' + dup.join(', '))
 fs.writeFileSync(`${dir}/merge-plan.json`, JSON.stringify({made: '2026-12-09', note: 'Plan for merging listed initiatives into survey responses. NOT for git. Read before running merge-listed-into-responses.js.', ops, deleteListed: deletes}, null, 2) + '\n')
-console.log(`listed initiatives now: ${listed.length}; entries ticked "Show on the map": ${ticks.length + only.length} (${ticks.filter((t) => t.from.startsWith('listed')).length} from the OAD list matched to a response, ${ticks.filter((t) => t.from.startsWith('new')).length} new, ${only.length} on the list with no survey response)`)
+console.log(`listed initiatives now: ${listed.length}; entries ticked "Show on the map": ${ticks.length} (${ticks.filter((t) => t.from.startsWith('listed')).length} from the OAD list matched to a response, ${ticks.filter((t) => t.from.startsWith('new')).length} new); dropped for having no survey response: ${dropped.length}`)
 console.log(`old listed documents to delete: ${deletes.length}`)
 for (const n of notes) console.log('NOTE', n)
-for (const o of only) console.log('LISTED-ONLY', o.name, `(${o.country})`)
+for (const l of dropped) console.log('DROPPED (no survey response)', l.name, `(${l.country})`)
 for (const t of ticks.filter((x) => x.from.includes('by hand'))) console.log('HAND-MATCHED', t.name, `(${t.country})`, t.website ? '| website ' + t.website : '| no website')
 console.log('NEW, with a changed country:', ticks.filter((t) => t.changeCountry).map((t) => `${t.name} -> ${t.country}`).join('; ') || 'none')
