@@ -349,6 +349,11 @@ h3 {
     position: relative;   /* the dropdown is placed against this */
   }
 
+  /* The Home link is for the phone menu only: here the logo and name are the link home */
+  .site-nav__item--home {
+    display: none;
+  }
+
   /* Dropdown panel under its button. White on this navy is 17.3:1. */
   .site-nav__dropdown {
     position: absolute;

@@ -840,7 +840,7 @@ async function main() {
   const footer = renderFooter(siteSettings)
 
   // newsCurrent marks "News" in the header on the News section's pages
-  const data = {hero, caseSection, pillarsSection, impactSection, newsSection, siteSettings, footer, nav: {newsCurrent: '', projectsCurrent: '', directoryCurrent: '', theoryCurrent: '', impactCurrent: '', resourcesCurrent: '', resourcesPageCurrent: '', courseCurrent: '', surveyCurrent: '', communityCurrent: ''}}
+  const data = {hero, caseSection, pillarsSection, impactSection, newsSection, siteSettings, footer, nav: {homeCurrent: '', newsCurrent: '', projectsCurrent: '', directoryCurrent: '', theoryCurrent: '', impactCurrent: '', resourcesCurrent: '', resourcesPageCurrent: '', courseCurrent: '', surveyCurrent: '', communityCurrent: ''}}
 
   // Start from a clean dist/ and copy everything from site/ into it,
   // apart from the partials, which only exist to be inserted into pages.
@@ -904,7 +904,8 @@ async function main() {
   for (const name of pages) {
     const page = path.join(DIST_DIR, name)
     const html = insertPartials(fs.readFileSync(page, 'utf8'))
-    fs.writeFileSync(page, renderTemplate(html, data))
+    // the homepage marks "Home" in the phone menu as the current page
+    fs.writeFileSync(page, renderTemplate(html, name === 'index.html' ? {...data, nav: {...data.nav, homeCurrent: ' aria-current="page"'}} : data))
   }
 
   // The News section's list pages: one template, filled in once per page
