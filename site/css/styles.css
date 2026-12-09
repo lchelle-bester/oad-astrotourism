@@ -8519,12 +8519,13 @@ a.news-pager__link:focus-visible {
   .survey-map__dot { --k: 0.62; }
 }
 
+/* Desktop dots a little smaller (L'chelle, 9 Dec 2026): 0.7 and 0.85 of the old sizes (were 0.8 and 1); phones unchanged */
 @container (min-width: 700px) {
-  .survey-map__dot { --k: 0.8; }
+  .survey-map__dot { --k: 0.7; }
 }
 
 @container (min-width: 880px) {
-  .survey-map__dot { --k: 1; }
+  .survey-map__dot { --k: 0.85; }
 }
 
 .survey-keys {
