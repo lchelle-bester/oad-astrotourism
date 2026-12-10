@@ -3588,6 +3588,43 @@ a.news-pager__link:focus-visible {
   font-size: 0.75rem;
 }
 
+/* Card photos on the News page (10 Dec 2026, L'chelle): a soft drop shadow and a thin frame so
+   the photos do not look flat on the navy. The frame is a 1px spread shadow, not a border, so
+   the photo does not change size. Scoped to .news-page: the homepage cards are untouched, and
+   so is the featured post (.news-feature__photo), which is a separate component. */
+.news-page .news-card__photo img {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 14px 28px rgb(0 0 0 / 0.5);
+  transition: box-shadow 0.3s ease-out;
+}
+
+/* The text block under the photo has a solid navy background (made for the homepage, where the
+   star trails show in the gaps). Here it started exactly at the photo's bottom edge and painted
+   over the bottom of the frame and most of the shadow. The News page is the same navy and has no
+   trails, so the block is see-through here (10 Dec 2026). */
+.news-page .news-card__text {
+  background: transparent;
+}
+
+/* Keyboard focus: :has() asks "does this card contain a title link that has keyboard focus?".
+   The title link is the only link in the card, stretched over it, so this is the way to style
+   the photo (a different element) when the link is focused. */
+.news-page .news-card:has(.news-card__title a:focus-visible) .news-card__photo img {
+  box-shadow: 0 0 0 1px var(--color-accent), 0 18px 34px rgb(0 0 0 / 0.55);
+}
+
+/* Hover only on devices that hover, so a tap on a phone does not leave the frame on */
+@media (hover: hover) {
+  .news-page .news-card:hover .news-card__photo img {
+    box-shadow: 0 0 0 1px var(--color-accent), 0 18px 34px rgb(0 0 0 / 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news-page .news-card__photo img {
+    transition: none;
+  }
+}
+
 /* Desktop (from 920px): more room between the category and date line and the
    card title, 20px (was 14px), the same as the gap between the photo and that
    line. Phones keep the tighter gap. */
