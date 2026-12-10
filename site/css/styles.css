@@ -438,6 +438,19 @@ h3 {
     line-height: 1.4;
   }
 
+  /* Every page: the word beside the logo is not shown on phones (10 Dec 2026). It is hidden the visually-hidden way, not display none, so screen readers
+     still hear "Astrotourism" as the name of the link home. */
+  .site-home__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   /* 44 x 44 so it is easy to tap. The bars are 22px wide, so the button sits
      11px further right than the gutter to line the bars up with the text edge.
      It stays fixed in this spot while the page scrolls (decided 30 Oct 2026),
