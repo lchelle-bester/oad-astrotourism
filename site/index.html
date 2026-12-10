@@ -18,13 +18,20 @@
            shown until the video plays, and instead of it for people who have asked their
            device to reduce motion. The video only loads when main.js starts it. -->
       <div class="hero__media">
-        <img class="hero__poster" src="/assets/video/hero-poster.jpg" alt="" width="1920" height="1082">
+        <img class="hero__poster" src="/assets/video/hero-poster.jpg"
+             srcset="/assets/video/hero-poster.jpg 1920w, /assets/video/hero-poster-3840.jpg 3840w" sizes="100vw"
+             alt="" width="1920" height="1082">
+        <!-- The browser plays the first source whose media query matches and whose format it
+             can play, so the order matters: phones, then screens up to 64em wide (1920 wide
+             file), then big or sharp screens (more than 64em wide with at least 1.5 device
+             pixels per CSS pixel, or very wide) get the 4K file; ordinary desktop screens get
+             the 1920 file. WebM first in each group, MP4 for browsers that cannot play VP9. -->
         <video class="hero__video" muted loop playsinline preload="none" aria-hidden="true">
           <source src="/assets/video/hero-phone.webm" type="video/webm" media="(max-width: 28em)">
           <source src="/assets/video/hero-phone.mp4" type="video/mp4" media="(max-width: 28em)">
-          <source src="/assets/video/hero-1280.webm" type="video/webm" media="(max-width: 64em)">
+          <source src="/assets/video/hero-2160.webm" type="video/webm" media="(min-width: 64.01em) and (min-resolution: 1.5dppx), (min-width: 150em)">
           <source src="/assets/video/hero-1920.webm" type="video/webm">
-          <source src="/assets/video/hero-1280.mp4" type="video/mp4" media="(max-width: 64em)">
+          <source src="/assets/video/hero-2160.mp4" type="video/mp4" media="(min-width: 64.01em) and (min-resolution: 1.5dppx), (min-width: 150em)">
           <source src="/assets/video/hero-1920.mp4" type="video/mp4">
         </video>
       </div>
@@ -33,7 +40,7 @@
            peaks cut into it. Desktop layout only: the empty fallback image means phones
            never download it. -->
       <picture class="hero__cutout">
-        <source media="(min-width: 45em) and (min-height: 32em)" srcset="/assets/video/hero-cutout.webp" type="image/webp">
+        <source media="(min-width: 45em) and (min-height: 32em)" srcset="/assets/video/hero-cutout.webp 1920w, /assets/video/hero-cutout-3840.webp 3840w" sizes="100vw" type="image/webp">
         <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1920" height="1082">
       </picture>
 
