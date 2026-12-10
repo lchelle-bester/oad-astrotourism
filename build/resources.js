@@ -368,7 +368,7 @@ function renderLessons(c, h) {
         .join('')
       return `
         <li class="rs-lesson">
-          <details class="rs-lesson__details">
+          <details class="rs-lesson__details" name="rs-lessons" data-accordion="rs-lessons">
             <summary class="rs-lesson__summary"><span class="rs-lesson__n" aria-hidden="true">${i + 1}</span><span class="rs-lesson__heading"><span class="rs-lesson__title">${h.escapeHtml(l.title)}</span><span class="rs-lesson__from">From ${h.escapeHtml(from)}</span></span><span class="rs-chevron" aria-hidden="true"></span></summary>
             <div class="rs-lesson__open">
               <div class="rs-lesson__what">
@@ -401,7 +401,7 @@ function renderTools(c, h) {
     .map(
       (g) => `
           <li class="rs-tools__group">
-            <details class="rs-tools__details">
+            <details class="rs-tools__details" name="rs-tools" data-accordion="rs-tools">
               <summary class="rs-tools__summary"><span class="rs-tools__name">${h.escapeHtml(g.title)}</span><span class="rs-chevron" aria-hidden="true"></span></summary>
               <ul class="rs-tools__links" role="list">${g.links
                 .map(

@@ -406,7 +406,7 @@ function renderPlaces(s, h) {
           return here.length
             ? `
             <li class="survey-place" data-country="${c.code}">
-              <details class="survey-place__fold">
+              <details class="survey-place__fold" name="survey-places" data-accordion="survey-places">
                 <summary class="survey-place__summary"><span class="survey-place__name">${h.escapeHtml(c.name)}</span><span class="survey-place__count">${count}</span><span class="survey-place__chevron" aria-hidden="true"></span></summary>
                 <div class="survey-place__body">${body}
                 </div>

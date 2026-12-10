@@ -7,8 +7,8 @@
 // studio/scripts/fill-online-course-page.js).
 //
 // Fixed here, not in Sanity: the h1 "Astrotourism online course" (no breadcrumb: removed 25 Nov 2026,
-// L'chelle), the three section headings ("What you will learn", "Course outline", "How it works"), the numbers (outcomes 01.., modules
-// 01.. across all the parts, "Part 1 of 4", steps 1 to 4), the line "Ten modules, four parts" (worked out
+// L'chelle), the three section headings ("What you will learn", "Course outline", "How it works"), the numbers (outcomes 1.., modules
+// 1.. across all the parts, no leading zeros since 10 Dec 2026, "Part 1 of 4", steps 1 to 4), the line "Ten modules, four parts" (worked out
 // from the parts) and the words on the preview video card. Every piece of text from Sanity goes through
 // escapeHtml. The preview video is optional: with no YouTube link the block is left out.
 
@@ -33,7 +33,6 @@ const clean = (value) => String(value ?? '').replace(/\s+/g, ' ').trim()
 const TRIANGLE = '<svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'
 const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']
 const word = (n) => NUMBER_WORDS[n] || String(n)
-const two = (n) => String(n).padStart(2, '0')
 
 // Reads the page and checks it. Returns null if it has not been published (the page is then left
 // out and the build says so). Stops the build with a clear message if it is published but cannot
@@ -165,7 +164,7 @@ function renderOutline(course, h) {
           number += 1
           const topics = m.topics.length ? `\n              <ul class="course-topics" role="list">${m.topics.map((t) => `<li>${h.escapeHtml(t)}</li>`).join('')}</ul>` : ''
           return `
-            <li class="course-module"><span class="course-module__num" aria-hidden="true">${two(number)}</span>
+            <li class="course-module"><span class="course-module__num" aria-hidden="true">${number}</span>
               <div class="course-module__body"><h4 class="course-module__title">${h.escapeHtml(m.title)}</h4>${topics}
               </div>
             </li>`

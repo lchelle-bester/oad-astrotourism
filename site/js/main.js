@@ -809,15 +809,19 @@ if (siteFooter) {
     document.getElementById(toggle.getAttribute('aria-controls')).hidden = !open
   }
 
-  // Runs once at start and again whenever the window crosses 64em. More than one
-  // section can be open at once; all start closed on a phone.
+  // Runs once at start and again whenever the window crosses 64em. All start closed on a
+  // phone, and opening one closes the others (10 Dec 2026, L'chelle: one open at a time).
   function layoutFooter() {
     siteFooter.classList.toggle('site-footer--folding', footerIsPhone.matches)
     footerToggles.forEach((toggle) => setFooterGroup(toggle, !footerIsPhone.matches))
   }
 
   footerToggles.forEach((toggle) => {
-    toggle.addEventListener('click', () => setFooterGroup(toggle, toggle.getAttribute('aria-expanded') !== 'true'))
+    toggle.addEventListener('click', () => {
+      const opening = toggle.getAttribute('aria-expanded') !== 'true'
+      if (opening) footerToggles.forEach((other) => { if (other !== toggle) setFooterGroup(other, false) })
+      setFooterGroup(toggle, opening)
+    })
   })
 
   footerIsPhone.addEventListener('change', layoutFooter)
@@ -846,8 +850,16 @@ if (theoryPage) {
     })
   }
 
+  // Opening one of the two lists in "Who it serves" (phones) closes the other (10 Dec 2026, L'chelle).
+  // The assumptions panel is a section of its own, so it never closes them.
   theoryPage.querySelectorAll('.toc-fold').forEach((button) => {
-    button.addEventListener('click', () => setTheoryFold(button, button.getAttribute('aria-expanded') !== 'true'))
+    button.addEventListener('click', () => {
+      const opening = button.getAttribute('aria-expanded') !== 'true'
+      if (opening && button.classList.contains('toc-fold--group')) {
+        theoryPage.querySelectorAll('.toc-fold--group').forEach((other) => { if (other !== button) setTheoryFold(other, false) })
+      }
+      setTheoryFold(button, opening)
+    })
   })
 
   // The assumptions panel starts closed, at every width
@@ -1200,6 +1212,19 @@ if (surveyMap) {
     if (!surveyMap.contains(event.target)) mapTip.hidden = true
   })
 }
+
+// DROP-DOWNS OF THE SAME KIND: ONE OPEN AT A TIME (10 Dec 2026, L'chelle)
+// Every <details> that belongs to a group has the same data-accordion value (and the same name, which
+// makes modern browsers do this by themselves, even without JavaScript). This does it for browsers that
+// ignore name: when one opens, the others of its group close.
+document.querySelectorAll('details[data-accordion]').forEach((details) => {
+  details.addEventListener('toggle', () => {
+    if (!details.open) return
+    document.querySelectorAll('details[data-accordion="' + details.dataset.accordion + '"]').forEach((other) => {
+      if (other !== details) other.open = false
+    })
+  })
+})
 
 // THE RESOURCES PAGE: THE LESSONS (9 Dec 2026)
 // Each lesson is a <details>. A click or tap anywhere in its open area closes it, not only on the title row.

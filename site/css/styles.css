@@ -717,11 +717,13 @@ h3 {
     --word-bearing: 0.03;
     --word-size: max(5.75rem, (100cqw - 2 * var(--gutter)) / var(--word-ink));
     /* The word's baseline, from the bottom of the hero. The peaks under the word
-       reach about 186 picture pixels at every screen shape (measured from the
-       cut-out). The baseline is set so they always cover 17.6% of the capital
+       reach about 202 picture pixels at every screen shape (measured from the
+       cut-out: the average of the tall peaks; it was 186 for the first mountains,
+       and the new mountain drawing of 10 Dec 2026 is 9% taller, so 186 x 1.09).
+       The baseline is set so they always cover about 17.6% of the capital
        letters' height, as in the approved 1440 x 900 design (0.176 x 0.7 = 0.123).
        On tall screens the picture is big and the word small, so the word moves up. */
-    --baseline: calc(186 * var(--s) - 0.123 * var(--word-size));
+    --baseline: calc(202 * var(--s) - 0.123 * var(--word-size));
     --foot: clamp(1.5rem, 4svh, 2.5rem); /* gap under the tagline and subheading */
   }
 
@@ -869,15 +871,17 @@ h3 {
     position: absolute;
     left: var(--gutter);
     right: var(--gutter);
-    top: calc(528 * var(--u) - 0.7 * var(--word-size) - 20 * var(--u));
+    top: calc(517 * var(--u) - 0.7 * var(--word-size) - 20 * var(--u));
     transform: translateY(-100%);
     margin: 0;
     font-size: 0.75rem;
     line-height: 1.6;
   }
 
-  /* Baseline on the highest peak (y 528 on the mock-up). The box top is
-     0.845em above the baseline (1 - 0.155, from the font measurement). */
+  /* Baseline on the highest peak (y 517 on the mock-up; it was 528 until the new
+     mountain drawing of 10 Dec 2026, whose highest peak is 18 picture pixels taller:
+     0.6 x 18 = 11). The box top is 0.845em above the baseline (1 - 0.155, from the
+     font measurement). */
   /* Centred across the screen (30 Oct 2026): since the word was made 4% smaller
      it no longer fills the line, so it sits in the middle instead of at the left */
   .hero__word {
@@ -885,7 +889,7 @@ h3 {
     left: 0;
     right: 0;
     text-align: center;
-    top: calc(528 * var(--u) - 0.845 * var(--word-size));
+    top: calc(517 * var(--u) - 0.845 * var(--word-size));
     font-size: var(--word-size);
     letter-spacing: -0.05em;
   }
@@ -3573,6 +3577,15 @@ a.news-pager__link:focus-visible {
 
 .news-page .news-feature__text .news-card__meta {
   font-size: 0.75rem;
+}
+
+/* Desktop (from 920px): more room between the category and date line and the
+   card title, 20px (was 14px), the same as the gap between the photo and that
+   line. Phones keep the tighter gap. */
+@media (min-width: 57.5em) {
+  .news-page .news-card__title {
+    margin-top: 1.25rem;
+  }
 }
 
 
@@ -7837,7 +7850,7 @@ a.news-pager__link:focus-visible {
 }
 
 .course-outcome::before {
-  content: counter(outcome, decimal-leading-zero);
+  content: counter(outcome); /* 1, 2, 3, not 01, 02, 03 (10 Dec 2026, L'chelle) */
   position: absolute;
   top: 0.9375rem;
   left: 0;
