@@ -623,7 +623,10 @@ function renderFooter(settings) {
     const id = `footer-group-${i}`
     if (!section.pages) {
       return `          <div class="footer-group footer-group--link">
-            <h2 class="footer-group__title"><a class="footer-group__link" href="${e(section.href)}">${e(section.title)}<span class="footer-group__arrow" aria-hidden="true">&rarr;</span></a></h2>
+            <h2 class="footer-group__title"><a class="footer-group__link" href="${e(section.href)}">${e(section.title)}<span class="footer-group__arrow" aria-hidden="true">&rarr;</span></a></h2>${section.subpages ? `
+            <ul class="footer-group__list footer-group__subpages">${section.subpages.map((page) => `
+              <li><a href="${e(page.href)}">${e(page.title)}</a></li>`).join('')}
+            </ul>` : ''}
           </div>`
     }
     return `          <div class="footer-group">

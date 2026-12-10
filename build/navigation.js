@@ -24,5 +24,15 @@ module.exports = [
       {title: 'Global Survey Report', href: '/projects/survey-report/'},
     ],
   },
-  {title: 'News', href: '/news/'},
+  {
+    title: 'News',
+    href: '/news/',
+    // Shown under News in the footer on desktop only (10 Dec 2026, L'chelle). Each opens the News page with
+    // that category filter on: the category codes are the Studio's (news, events, oad-projects).
+    subpages: [
+      {title: 'OAD projects news', href: '/news/category/oad-projects/'},
+      {title: 'Events news', href: '/news/category/events/'},
+      {title: 'Updates', href: '/news/category/news/'},
+    ],
+  },
 ]

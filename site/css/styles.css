@@ -2889,6 +2889,11 @@ h3 {
   margin-top: 0.75rem;
 }
 
+/* The category links under News: desktop only (10 Dec 2026, L'chelle) */
+.footer-group__subpages {
+  display: none;
+}
+
 /* The link home: 36px under the last line on phones */
 .footer-home {
   margin: 1.5rem 0 0;
@@ -3028,6 +3033,10 @@ h3 {
   }
 
   .footer-group__list[hidden] {
+    display: block;
+  }
+
+  .footer-group__subpages {
     display: block;
   }
 
