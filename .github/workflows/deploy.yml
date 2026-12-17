@@ -22,11 +22,6 @@ jobs:
       - name: Build the site
         run: node build/build.js
 
-      - name: Make a tiny test file
-        run: |
-          mkdir tiny-test
-          echo "upload test" > tiny-test/hello.txt
-
       - name: Upload to IntelliHost
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -34,6 +29,6 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
-          local-dir: ./tiny-test/
+          local-dir: ./dist/
           server-dir: ./test/
           dry-run: false
