@@ -19,11 +19,25 @@ jobs:
         with:
           node-version: 24
 
+      # The news and project photos are downloaded from Sanity at build time, which takes about 20 minutes
+      # from nothing. This keeps the downloaded photos between runs (build.js deletes the ones it no longer
+      # needs), so a normal run only fetches photos that are new or changed. The key is new every run so the
+      # saved copy is always refreshed; restore-keys picks the latest one.
+      - name: Keep the photos from the last build
+        uses: actions/cache@1bd1e32a3bdc45362d1e726936510720a7c30a57 # v4.2.0
+        with:
+          path: .cache/news-photos
+          key: news-photos-${{ github.run_id }}
+          restore-keys: news-photos-
+
       - name: Build the site
         run: node build/build.js
+        env:
+          # The address the site is live at: used for canonical links, share pictures and the sitemap
+          SITE_URL: https://astrotourism.astro4dev.org
 
       - name: Upload to IntelliHost
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5 (pinned to the exact commit, it is given the FTP password)
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}

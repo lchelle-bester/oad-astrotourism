@@ -5,7 +5,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const crypto = require('node:crypto')
 const {pathToFileURL} = require('node:url')
-const {renderNewsListPages} = require('./news-pages')
+const {renderNewsListPages, postsNeedingFeaturePhoto} = require('./news-pages')
 const {renderArticle, picture} = require('./news-article')
 const {loadProjects, renderDirectoryPage, renderProjectPage, renderSearchIndex} = require('./projects')
 const {loadTheory, renderTheoryPage} = require('./theory')
@@ -304,13 +304,14 @@ function pruneCache() {
 // Downloads one post's photo in every shape, width and format. Widths bigger
 // than the kept part of the photo are skipped (never blown up), but the
 // smallest is always made. Returns the files to write and the srcset lists.
-async function fetchNewsPhoto(post) {
+async function fetchNewsPhoto(post, {withFeature = true} = {}) {
   const photo = post.photo
   if (!photo?.url) throw new Error(`News post "${post.title}" has no photo. Add one in the Studio.`)
   const id = photo.assetId.split('-')[1].slice(0, 10)
   const files = []
   const shapes = {}
   for (const [shape, {ratio, widths}] of Object.entries(NEWS_SHAPES)) {
+    if (shape === 'feature' && !withFeature) continue
     const rect = cropForShape(photo, ratio)
     const usable = widths.filter((w, i) => i === 0 || w <= rect.w)
     shapes[shape] = {webp: [], jpg: [], width: usable.at(-1), height: Math.round(usable.at(-1) / ratio)}
@@ -451,11 +452,42 @@ async function fetchArticleImages(post, files, dir = NEWS_DIR) {
   return images
 }
 
-// The address the site is at, for the canonical link and the address of the share picture
-// on article pages (they must be full addresses). For now this is the Netlify preview
-// (decided 6 Nov 2026). When the site is approved and OAD says where it will officially
-// live, change this one line (or set SITE_URL in Netlify).
-const SITE_URL = process.env.SITE_URL || 'https://astrotourism.netlify.app'
+// The address the site is at, for the canonical links, the share pictures, the sitemap and robots.txt
+// (they must be full addresses, no slash at the end). The site goes live on IntelliHost at
+// https://astrotourism.astro4dev.org (changed 17 Dec 2026, it was the Netlify demo address); the GitHub
+// workflow sets SITE_URL too. Set SITE_URL to build for another address, for example a test copy.
+const SITE_URL = (process.env.SITE_URL || 'https://astrotourism.astro4dev.org').replace(/\/+$/, '')
+
+// The picture shown when a page with no photo of its own is shared: the hero poster (1920 x 1082).
+const DEFAULT_SHARE = {
+  shareImage: `${SITE_URL}/assets/video/hero-poster.jpg`,
+  shareImageWidth: 1920,
+  shareImageHeight: 1082,
+  shareImageAlt: 'The Milky Way over a mountain ridge at night',
+}
+
+// sitemap.xml and robots.txt, written last from the pages that really exist in dist/ (added 17 Dec 2026), so
+// they can never list a page that is not there. The 404 page is left out (it is a message, not a page to find).
+function writeSearchFiles() {
+  const urls = []
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+      const full = path.join(dir, entry.name)
+      if (entry.isDirectory()) walk(full)
+      else if (entry.name.endsWith('.html')) urls.push(path.relative(DIST_DIR, full).split(path.sep).join('/'))
+    }
+  }
+  walk(DIST_DIR)
+  const addresses = urls
+    .filter((file) => file !== '404.html')
+    .map((file) => `${SITE_URL}/${file.replace(/(^|\/)index\.html$/, '$1')}`)
+    .sort()
+  const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    addresses.map((address) => `  <url><loc>${escapeHtml(address)}</loc></url>`).join('\n') + '\n</urlset>\n'
+  fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), xml)
+  fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`)
+  return addresses.length
+}
 
 // "2026-07-21" as "21 July 2026"
 function formatPostDate(date) {
@@ -740,8 +772,10 @@ async function main() {
   const sitePages = await import(pathToFileURL(path.join(ROOT, 'studio', 'schemaTypes', 'sitePages.mjs')).href)
   const buttons = {colours: buttonColours.buttonColours, pages: sitePages.sitePages}
   const newsFiles = []
+  // The big "feature" photo is only used by the newest post of each list (see news-pages.js)
+  const featureSlugs = postsNeedingFeaturePhoto(allPosts, POST_CATEGORIES)
   for (const post of allPosts) {
-    const photo = await fetchNewsPhoto(post)
+    const photo = await fetchNewsPhoto(post, {withFeature: featureSlugs.has(post.slug)})
     post.shapes = photo.shapes
     newsFiles.push(...photo.files)
     post.images = await fetchArticleImages(post, newsFiles)
@@ -908,20 +942,32 @@ async function main() {
     fs.writeFileSync(path.join(DIST_DIR, PARTNER_DIR, file.name), file.data)
   }
 
+  // The homepage's search description and share tags: the hero's subheading and affiliation line (both
+  // editable in Sanity), so the description can never disagree with the page.
+  const endSentence = (text) => (/[.!?]$/.test(text.trim()) ? text.trim() : `${text.trim()}.`)
+  const homePage = {
+    title: 'Astrotourism | IAU Office of Astronomy for Development',
+    description: `${endSentence(hero.subheading)} ${endSentence(hero.affiliation)}`,
+    canonical: `${SITE_URL}/`,
+    ...DEFAULT_SHARE,
+  }
+
   // Every page at the top of site/ (index.html, 404.html, ...): insert the
   // partials, then fill the placeholders, overwriting the copies in dist/.
   const pages = fs.readdirSync(DIST_DIR).filter((name) => name.endsWith('.html'))
   for (const name of pages) {
     const page = path.join(DIST_DIR, name)
     const html = insertPartials(fs.readFileSync(page, 'utf8'))
-    // the homepage marks "Home" in the phone menu as the current page
-    fs.writeFileSync(page, renderTemplate(html, name === 'index.html' ? {...data, nav: {...data.nav, homeCurrent: ' aria-current="page"'}} : data))
+    // the homepage marks "Home" in the phone menu as the current page, and has head tags made from the hero's own words
+    const pageData = name === 'index.html' ? {...data, nav: {...data.nav, homeCurrent: ' aria-current="page"'}, page: homePage} : data
+    fs.writeFileSync(page, renderTemplate(html, pageData))
   }
 
   // The News section's list pages: one template, filled in once per page
   const listTemplate = insertPartials(fs.readFileSync(path.join(SITE_DIR, 'templates', 'news-list.html'), 'utf8'))
   const listPages = renderNewsListPages(allPosts, {
     escapeHtml, renderNewsCards, renderNewsPhoto, formatPostDate, POST_CATEGORIES,
+    siteUrl: SITE_URL, share: DEFAULT_SHARE,
   })
   for (const {file, page} of listPages) {
     const target = path.join(DIST_DIR, file)
@@ -1054,6 +1100,7 @@ async function main() {
   }
 
   pruneCache()
+  console.log(`Sitemap: ${writeSearchFiles()} pages in sitemap.xml, robots.txt written (site address ${SITE_URL})`)
   console.log(`Projects: ${projects.length} published projects, 1 directory page, ${projectPages.length} project pages`)
   if (Object.keys(notDrawnInProjects).length) console.log('Blocks not drawn on project pages (check the content):', JSON.stringify(notDrawnInProjects))
   console.log(`Project pages with page content: ${projects.filter((p) => p.body).length}`)

@@ -1,5 +1,7 @@
 # OAD logo files
 
+The reference set of official logo files (moved here from `site/assets/images/logos/` on 17 Dec 2026, so the site no longer ships files it does not use). Only `oad-symbol-colour-transparent-for-dark-bg-300.png` is on the site, in `site/assets/images/logos/` (header link home). To use another file, copy it into `site/assets/images/logos/` and say why in `credits.md`.
+
 Official OAD logo files, copied unaltered from the "OAD Logo" Drive folder. Only the names were changed.
 Never recolour, redraw, stretch or crop these (Corporate Identity 2021, p.10). To use a file, pick it from the table below by background and purpose.
 

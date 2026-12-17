@@ -40,8 +40,7 @@ const PAGE_QUERY =
 // on the map" with a name, place and website (shown by name under its country), or both. The charts count only entries
 // that have a type of initiative; the map lists the ticked ones.
 const RESPONSES_QUERY = '*[_type == "surveyResponse" && defined(type)]{_id, country, type, offers, sustainability}'
-// (the old separate "listedInitiative" documents are also read until the merge script has been run and they are gone)
-const LISTED_QUERY = '*[(_type == "surveyResponse" && listed == true) || _type == "listedInitiative"]{_id, name, country, place, website, offers} | order(name asc)'
+const LISTED_QUERY = '*[_type == "surveyResponse" && listed == true]{_id, name, country, place, website, offers} | order(name asc)'
 
 const clean = (value) => String(value ?? '').replace(/\s+/g, ' ').trim()
 const paragraphs = (value) => String(value ?? '').split(/\n\s*\n/).map(clean).filter(Boolean)

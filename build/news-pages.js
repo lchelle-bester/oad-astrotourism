@@ -93,6 +93,8 @@ function renderFilter(current, h) {
 function renderFeature(post, h) {
   const category = h.POST_CATEGORIES[post.category]
   if (!category) throw new Error(`News post "${post.title}" has an unknown category "${post.category}".`)
+  // The build only makes the big photo for the posts that top a list (see postsNeedingFeaturePhoto)
+  if (!post.shapes.feature) throw new Error(`News post "${post.title}" is featured but has no feature photo. Fix postsNeedingFeaturePhoto in build/news-pages.js.`)
   const photo = h.renderNewsPhoto(post.shapes, {
     shape: 'feature',
     className: 'news-feature__photo',
@@ -189,6 +191,8 @@ function renderNewsListPages(posts, h) {
         file: `${url.slice(1)}index.html`,
         page: {
           title: `${number > 1 ? `${name}, page ${number}` : name} | Astrotourism`,
+          canonical: `${h.siteUrl}${url}`,
+          ...h.share,
           description: INTRO,
           intro: INTRO,
           filter: renderFilter(list.key, h),
@@ -206,4 +210,18 @@ function renderNewsListPages(posts, h) {
   return result
 }
 
-module.exports = {renderNewsListPages, listUrl, splitIntoPages}
+// The posts that are shown big (the "feature" photo): the newest post of the News list and the newest of
+// each category, because each list's page 1 features its first post. Every other post only needs the small
+// card photo, so the build skips the feature sizes for them (added 17 Dec 2026: 58 of 61 posts were
+// getting three feature sizes in two formats that no page used). `posts` is newest first.
+function postsNeedingFeaturePhoto(posts, categories) {
+  const slugs = new Set()
+  if (posts[0]) slugs.add(posts[0].slug)
+  for (const key of Object.keys(categories)) {
+    const first = posts.find((p) => p.category === key)
+    if (first) slugs.add(first.slug)
+  }
+  return slugs
+}
+
+module.exports = {renderNewsListPages, listUrl, splitIntoPages, postsNeedingFeaturePhoto}

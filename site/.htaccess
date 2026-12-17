@@ -1,0 +1,43 @@
+# Settings for the IntelliHost (Apache) server. Copied to the root of the site by the build.
+# Netlify ignores this file; netlify.toml does the same job there (the 404 page and the caching).
+# Every block is wrapped in IfModule, so a module the host does not have is skipped
+# instead of breaking the whole site.
+#
+# NOTE: ErrorDocument uses /404.html, an address from the site's root. If the site is ever
+# uploaded to a folder (the test upload goes to /test/), the 404 page will not be found there.
+
+# The page shown at any address with no page. Apache sends it with status 404.
+ErrorDocument 404 /404.html
+
+# File types some servers do not know. Without them a browser can refuse a video or a font.
+<IfModule mod_mime.c>
+  AddType video/webm .webm
+  AddType video/mp4 .mp4
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+  AddType font/woff2 .woff2
+  AddType application/xml .xml
+</IfModule>
+
+# Smaller pages and stylesheets over the wire (photos and videos are already compressed)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+
+  # Files that keep their name when they are replaced (the hero video, poster and cut-out, the logo,
+  # the design drawings, the map, the goal icons, the favicon): kept for a day, then for a month the
+  # browser shows its copy at once and checks for a new one in the background.
+  <FilesMatch "\.(webm|mp4|jpg|jpeg|png|webp|svg|ico)$">
+    Header set Cache-Control "public, max-age=86400, stale-while-revalidate=2592000"
+  </FilesMatch>
+
+  # Files whose name changes whenever the file changes (the photos the build downloads from Sanity carry
+  # a hash or the Sanity file id in their name, and the fonts never change): kept for a year.
+  # This block comes second so it wins over the one above for these files.
+  <FilesMatch "(-[0-9a-f]{8,10}(-[0-9]+)?\.(jpg|jpeg|png|webp|pdf)|\.woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

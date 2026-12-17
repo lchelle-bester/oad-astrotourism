@@ -9283,8 +9283,7 @@ details > .survey-place__summary {
   padding: 0 0 1rem;
 }
 
-.survey-place__none,
-.survey-panel__none {
+.survey-place__none {
   margin: 0;
   color: var(--survey-text);
   font-size: 1rem;

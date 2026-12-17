@@ -1,5 +1,5 @@
 # Makes the site's tab icons from the official OAD symbol on its black square
-# (site/assets/images/logos/oad-symbol-colour-on-black-300.jpg). Not part of the normal
+# (docs/brand/oad-logos/oad-symbol-colour-on-black-300.jpg, moved there from site/ on 17 Dec 2026). Not part of the normal
 # build: run it by hand to remake them (python build/make-favicon.py).
 # The logo is never recoloured, redrawn or cropped: the file is only scaled down.
 # Made 6 Nov 2026. Writes site/favicon.ico (16, 32 and 48 px in one file),
@@ -8,7 +8,7 @@ import os
 from PIL import Image
 
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
-source = Image.open(os.path.join(root, 'assets', 'images', 'logos', 'oad-symbol-colour-on-black-300.jpg')).convert('RGB')
+source = Image.open(os.path.join(root, '..', 'docs', 'brand', 'oad-logos', 'oad-symbol-colour-on-black-300.jpg')).convert('RGB')
 out = os.path.join(root, 'assets', 'images', 'favicon')
 os.makedirs(out, exist_ok=True)
 
